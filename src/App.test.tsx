@@ -208,4 +208,18 @@ describe("App", () => {
     await userEvent.click(screen.getByRole("button", { name: "Lihat sebaran jawaban soal 2" }));
     expect(screen.getByText("1 siswa (50%) · atas 0, bawah 1")).toBeInTheDocument();
   });
+
+  it("offers downloads with ranking and sheet choices that are remembered", async () => {
+    const { container } = renderApp();
+    await uploadWorkbook(container);
+
+    expect(screen.getByRole("button", { name: "Rekap Excel" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Semua siswa (PDF)" })).toBeEnabled();
+    await userEvent.click(screen.getByRole("button", { name: "Seangkatan" }));
+    await userEvent.click(screen.getByRole("button", { name: "Semua kelas satu sheet" }));
+    expect(JSON.parse(localStorage.getItem("qoreksiin.exportOptions") ?? "{}")).toEqual({
+      rank: "all",
+      layout: "single",
+    });
+  });
 });

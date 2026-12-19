@@ -19,7 +19,8 @@ Saudara Qoreksiin: **Qoreksian**, untuk menilai jawaban esai berdasarkan rubrik.
 - **Soal tersulit:** soal yang paling sedikit dijawab benar, lengkap dengan siapa memilih opsi apa.
 - **Analisis butir soal (ABS):** tingkat kesukaran, daya pembeda (kelompok atas/bawah 27%, atau 50% untuk kelas kecil), point-biserial, efektivitas pengecoh, reliabilitas KR-20 dan KR-21, serta rekomendasi diterima/direvisi/dibuang per soal. Laporan bisa diunduh sebagai Excel, Word, atau PDF.
 - **Analisis per siswa:** jawaban dibandingkan dengan kunci, soal demi soal.
-- **Salin sebagai gambar** untuk ditempel di chat atau dokumen, dan **laporan Word** per siswa (satu file, atau semua siswa dalam satu .zip).
+- **Unduh hasil:** rekap nilai ke Excel (satu sheet per kelas, atau semua kelas dalam satu sheet; plus sheet jawaban per soal), Word, atau PDF, dengan peringkat opsional (per kelas atau seangkatan). Laporan per siswa dalam satu file Word/PDF (satu halaman per siswa) atau ZIP Word per siswa.
+- **Salin sebagai gambar** untuk ditempel di chat atau dokumen.
 - Bahasa Indonesia dan English, tema terang dan gelap.
 
 ## Format file Excel
