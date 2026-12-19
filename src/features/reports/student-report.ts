@@ -23,9 +23,15 @@ export interface StudentReportLabels {
   correct: string;
   wrong: string;
   blank: string;
-  rawMark: string;
-  /** Includes the weighting factor when it is not 1, e.g. "Nilai berbobot (×2,5)". */
-  weightedMark: string;
+  score: string;
+  mark: string;
+  /** One line describing the scoring rules, e.g. "Standar · nilai 0–100 · KKM 75". */
+  rulesNote: string;
+  /** Status row, or null when the exam has no passing mark. */
+  passing: { label: string; passed: string; notPassed: string } | null;
+  points: string;
+  /** Formats numbers for the report's language. */
+  format: (n: number) => string;
   breakdown: string;
   question: string;
   answer: string;
@@ -52,13 +58,20 @@ function cell(text: string, opts: { bold?: boolean; color?: string; fill?: strin
 }
 
 export function buildStudentDocument(result: StudentResult, labels: StudentReportLabels): Document {
-  const summary: [string, number][] = [
-    [labels.correct, result.correct],
-    [labels.wrong, result.wrong],
-    [labels.blank, result.blank],
-    [labels.rawMark, result.rawMark],
-    [labels.weightedMark, result.weightedMark],
+  const f = labels.format;
+  const summary: [string, string][] = [
+    [labels.correct, f(result.correct)],
+    [labels.wrong, f(result.wrong)],
+    [labels.blank, f(result.blank)],
+    [labels.score, `${f(result.score)} / ${f(result.maxScore)}`],
+    [labels.mark, f(result.mark)],
   ];
+  if (labels.passing && result.passed !== null) {
+    summary.push([
+      labels.passing.label,
+      result.passed ? labels.passing.passed : labels.passing.notPassed,
+    ]);
+  }
 
   return new Document({
     creator: "Qoreksiin",
@@ -82,6 +95,10 @@ export function buildStudentDocument(result: StudentResult, labels: StudentRepor
             ],
           }),
           new Paragraph({ text: labels.summary, heading: HeadingLevel.HEADING_2 }),
+          new Paragraph({
+            spacing: { after: 120 },
+            children: [new TextRun({ text: labels.rulesNote, color: "6B7280", size: 18 })],
+          }),
           new Table({
             width: { size: 50, type: WidthType.PERCENTAGE },
             borders: {
@@ -100,7 +117,7 @@ export function buildStudentDocument(result: StudentResult, labels: StudentRepor
                     new TableCell({
                       children: [
                         new Paragraph({
-                          children: [new TextRun({ text: String(value), bold: true })],
+                          children: [new TextRun({ text: value, bold: true })],
                         }),
                       ],
                     }),
@@ -118,9 +135,13 @@ export function buildStudentDocument(result: StudentResult, labels: StudentRepor
             rows: [
               new TableRow({
                 tableHeader: true,
-                children: [labels.question, labels.answer, labels.key, labels.result].map((h) =>
-                  cell(h, { bold: true, fill: "FFEDD5" }),
-                ),
+                children: [
+                  labels.question,
+                  labels.answer,
+                  labels.key,
+                  labels.result,
+                  labels.points,
+                ].map((h) => cell(h, { bold: true, fill: "FFEDD5" })),
               }),
               ...result.answers.map(
                 (a) =>
@@ -134,6 +155,7 @@ export function buildStudentDocument(result: StudentResult, labels: StudentRepor
                         color: STATUS_COLOR[a.status],
                         fill: STATUS_FILL[a.status],
                       }),
+                      cell(f(a.points)),
                     ],
                   }),
               ),

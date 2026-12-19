@@ -1,6 +1,6 @@
 # Qoreksiin: Rencana Pengembangan
 
-> Status: **Fase 1 selesai** (pindah ke Tauri + Vite, fitur lama dipindahkan). Berikutnya: Fase 2.
+> Status: **Fase 2 selesai** (aturan penilaian). Berikutnya: Fase 3.
 >
 > Keputusan yang sudah diambil:
 >
@@ -40,12 +40,14 @@ Aplikasi desktop yang membantu guru **mengoreksi ulangan pilihan ganda** berdasa
 - Tambahan: kolom **Kelas** opsional dan filter per kelas, template Excel dibuat dari app sesuai jumlah soal (dengan dropdown A–E), jawaban kosong dibedakan dari salah.
 - Branding Qoreksiin, lisensi AGPL-3.0, i18n id/en, CI dan build installer.
 
-### Fase 2: Mesin penilaian
+### Fase 2: Mesin penilaian ✅
 
 - **Aturan penilaian** yang bisa diatur: poin per jawaban benar, pengurangan untuk jawaban salah (sistem minus), nilai untuk jawaban kosong, rentang nilai akhir (misalnya 0–100), pembulatan.
 - Default tanpa aturan: benar 1, salah dan kosong 0 (skor mentah).
 - Opsi jumlah pilihan per ujian (A–D atau A–E).
 - Batch: satu siswa, satu kelas, atau antarkelas.
+- Sistem poin pribadi bisa disimpan; aturan terakhir diingat untuk ujian berikutnya.
+- KKM opsional: status tuntas/belum tuntas di rekap, kartu siswa, dan laporan, plus ringkasan rata-rata, tertinggi, terendah, dan jumlah tuntas.
 
 ### Fase 3: Input jawaban
 
