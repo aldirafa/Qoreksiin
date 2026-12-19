@@ -1,6 +1,6 @@
 # Qoreksiin: Rencana Pengembangan
 
-> Status: **Fase 5 selesai** (ekspor hasil). Berikutnya: Fase 6.
+> Status: **Fase 6 selesai** (LJK + OMR offline). Berikutnya: Fase 7.
 >
 > Keputusan yang sudah diambil:
 >
@@ -18,18 +18,18 @@ Aplikasi desktop yang membantu guru **mengoreksi ulangan pilihan ganda** berdasa
 
 ## 2. Stack
 
-| Lapisan       | Pilihan                                            | Catatan                                              |
-| ------------- | -------------------------------------------------- | ---------------------------------------------------- |
-| Shell desktop | **Tauri 2** (Rust)                                 | Installer kecil, ringan untuk laptop sekolah.        |
-| Frontend      | **Vite + React 19 + TypeScript**                   | Tanpa server; semua pemrosesan di perangkat.         |
-| UI            | **Tailwind v4, shadcn/ui (Radix), lucide, Motion** | Sama dengan Qoreksian, plus aksen merah–oranye–ungu. |
-| i18n          | **i18next**: Bahasa Indonesia + English            |                                                      |
-| Excel         | **ExcelJS**                                        | Baca dan tulis, dengan styling dan banyak sheet.     |
-| Word          | **docx**                                           |                                                      |
-| PDF           | **pdfmake** (Fase 4–5)                             |                                                      |
-| Penyimpanan   | **SQLite** via `tauri-plugin-sql` (nanti)          | Kelas, ujian, hasil, agar bisa dibuka lagi.          |
-| OMR           | **OpenCV.js** di Web Worker (Fase 6)               | Offline, deterministik.                              |
-| Tooling       | **bun**, Biome, Vitest, GitHub Actions             |                                                      |
+| Lapisan       | Pilihan                                                                         | Catatan                                                |
+| ------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Shell desktop | **Tauri 2** (Rust)                                                              | Installer kecil, ringan untuk laptop sekolah.          |
+| Frontend      | **Vite + React 19 + TypeScript**                                                | Tanpa server; semua pemrosesan di perangkat.           |
+| UI            | **Tailwind v4, shadcn/ui (Radix), lucide, Motion**                              | Sama dengan Qoreksian, plus aksen merah–oranye–ungu.   |
+| i18n          | **i18next**: Bahasa Indonesia + English                                         |                                                        |
+| Excel         | **ExcelJS**                                                                     | Baca dan tulis, dengan styling dan banyak sheet.       |
+| Word          | **docx**                                                                        |                                                        |
+| PDF           | **pdfmake** (Fase 4–5)                                                          |                                                        |
+| Penyimpanan   | **SQLite** via `tauri-plugin-sql` (nanti)                                       | Kelas, ujian, hasil, agar bisa dibuka lagi.            |
+| OMR           | **Pembaca buatan sendiri** (TypeScript) di Web Worker; pdf.js untuk PDF scanner | Offline, deterministik, ringan (tanpa OpenCV.js 8 MB). |
+| Tooling       | **bun**, Biome, Vitest, GitHub Actions                                          |                                                        |
 
 ## 3. Fase
 
@@ -75,10 +75,15 @@ Pendekatan teori tes klasik, seperti ANATES:
 - Peringkat opsional: tanpa, per kelas, atau seangkatan (nilai sama, peringkat sama).
 - Ekspor ikut filter kelas.
 
-### Fase 6: LJK + OMR offline
+### Fase 6: LJK + OMR offline ✅
 
-- Generator LJK yang bisa dicetak (nama, kelas, nomor soal, bulatan A–E, penanda sudut).
-- Pembaca LJK dari foto atau hasil scan: deteksi sudut, luruskan perspektif, baca bulatan. Hasilnya diverifikasi guru sebelum dinilai.
+- Tab **LJK** di ujian: cetak, baca, periksa.
+- LJK A4 satu halaman, sampai 100 soal (4 kolom × 25), A–D atau A–E, dengan 4 kotak sudut dan penanda arah. Semua koordinat di `src/features/ljk/layout.ts`.
+- **LJK bernama:** nama dan kelas tercetak, plus 16 kotak kode (6 bit tanda ujian, 9 bit nomor siswa, 1 bit paritas). Kode disimpan di ujian (`ljk.tag`, `ljk.codes`) dan ikut file `.qoreksiin`.
+- **LJK kosong:** siswa menghitamkan no. absen 01–99; dicocokkan ke siswa ke-n di kelas yang dipilih guru, atau jadi siswa baru.
+- Pembaca: ambang adaptif → komponen terhubung → 4 kotak sudut → arah (0/90/180/270°) → homografi → kegelapan tiap bulatan dibanding kertas di sekitarnya. Jawaban ganda dan tanda samar (bekas hapus) ditandai.
+- Sumber: banyak foto sekaligus, PDF dari scanner (pdf.js), dan kamera laptop. Semua diproses di Web Worker.
+- Hasil bacaan diperiksa guru (gambar diluruskan dengan tanda bacaan, siswa, jawaban) sebelum disimpan ke jawaban siswa. Peringatan untuk LJK ujian lain, siswa ganda, dan jawaban lama yang tertimpa.
 
 ### Fase 7: AI online untuk foto bebas
 

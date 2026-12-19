@@ -12,6 +12,7 @@ Saudara Qoreksiin: **Qoreksian**, untuk menilai jawaban esai berdasarkan rubrik.
 
 - **Impor dari Excel:** satu file boleh berisi satu kelas atau beberapa kelas sekaligus. Template kosong bisa diunduh dari aplikasi, sesuai jumlah soal. Baris yang bermasalah (kunci kosong, jawaban bukan A–E, nama kosong) tidak ditolak, tapi ditandai supaya bisa dibetulkan langsung di aplikasi.
 - **Ketik jawaban manual:** kunci dan jawaban tiap siswa diketik sebagai deret huruf (`ABCDA-BC`, `-` untuk kosong), dengan kotak per soal untuk mengecek. Enter lanjut ke siswa berikutnya.
+- **LJK + baca otomatis (offline):** cetak LJK A4 sampai 100 soal, bernama (langsung cocok ke siswanya) atau kosong (pakai no. absen). Baca kembali dari banyak foto sekaligus, PDF hasil scanner, atau kamera laptop, tanpa internet. Soal dengan jawaban ganda atau tanda samar ditandai untuk dicek sebelum disimpan.
 - **Ujian tersimpan otomatis** di komputer (SQLite) dan bisa dibuka lagi kapan saja. Ujian juga bisa disimpan sebagai file `.qoreksiin` untuk cadangan, pindah laptop, atau dibagikan ke guru lain.
 - **Aturan penilaian yang bisa diatur:** default benar 1, salah dan kosong 0, lalu diskalakan ke rentang nilai (misalnya 0–100). Tersedia preset +4/−1/0, koreksi tebakan, dan +1/−1/0, atau poin buatan sendiri yang bisa disimpan. Bobot bisa diatur per soal.
 - **KKM opsional:** status tuntas/belum tuntas, plus ringkasan rata-rata, nilai tertinggi, dan terendah.
@@ -88,7 +89,11 @@ src/                  React + TypeScript (Vite)
   features/
     import/           membaca Excel, template
     grading/          penilaian, rekap, soal tersulit, analisis per siswa
-    reports/          laporan Word
+    exams/            ujian tersimpan, editor jawaban, file .qoreksiin
+    ljk/              cetak LJK, pembaca OMR (Web Worker), periksa hasil bacaan
+    analysis/         analisis butir soal (ABS)
+    export/           rekap dan laporan untuk diunduh
+    reports/          tabel laporan ke Excel, Word, PDF
     about/            halaman Tentang
   i18n/               terjemahan UI (id, en)
   lib/                tema, simpan file, salin gambar, Tauri

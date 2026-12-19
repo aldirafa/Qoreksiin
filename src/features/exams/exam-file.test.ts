@@ -25,6 +25,19 @@ function fileError(text: string): string {
 }
 
 describe("exam files", () => {
+  it("keeps answer sheet codes, following sheets to their new ids", () => {
+    const original = { ...doc(), ljk: { tag: 42, codes: { s1: 7, gone: 8 } } };
+    expect(parseExam(serializeExam(original), { keepIds: true }).ljk).toEqual({
+      tag: 42,
+      codes: { s1: 7 },
+    });
+    const copy = parseExam(serializeExam(original));
+    const id = copy.sheets[0]?.id ?? "";
+    expect(id).not.toBe("s1");
+    expect(copy.ljk).toEqual({ tag: 42, codes: { [id]: 7 } });
+    expect(parseExam(serializeExam(doc())).ljk).toBeUndefined();
+  });
+
   it("round-trips with the same ids when kept", () => {
     const original = doc();
     expect(parseExam(serializeExam(original), { keepIds: true })).toEqual(original);
