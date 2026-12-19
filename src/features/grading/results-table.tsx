@@ -2,11 +2,21 @@ import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { CollapsibleSection } from "@/components/collapsible-section";
 import { CopyImageButton } from "@/components/copy-image-button";
-import type { StudentResult } from "@/types/exam";
+import { useNumberFormat } from "@/lib/format";
+import type { ScoringRules, StudentResult } from "@/types/exam";
+import { PassBadge } from "./pass-badge";
 
 /** All students' marks in one table. */
-export function ResultsTable({ results }: { results: StudentResult[] }) {
+export function ResultsTable({
+  results,
+  rules,
+}: {
+  results: StudentResult[];
+  rules: ScoringRules;
+}) {
   const { t } = useTranslation();
+  const fmt = useNumberFormat();
+  const showStatus = rules.passingMark !== null;
   const tableRef = useRef<HTMLDivElement>(null);
   const showClass = results.some((r) => r.className);
 
@@ -27,8 +37,11 @@ export function ResultsTable({ results }: { results: StudentResult[] }) {
               <th className="px-3 py-2.5 text-right font-medium">{t("results.correct")}</th>
               <th className="px-3 py-2.5 text-right font-medium">{t("results.wrong")}</th>
               <th className="px-3 py-2.5 text-right font-medium">{t("results.blank")}</th>
-              <th className="px-3 py-2.5 text-right font-medium">{t("results.rawMark")}</th>
-              <th className="px-3 py-2.5 text-right font-medium">{t("results.weightedMark")}</th>
+              <th className="px-3 py-2.5 text-right font-medium">{t("results.score")}</th>
+              <th className="px-3 py-2.5 text-right font-medium">{t("results.mark")}</th>
+              {showStatus && (
+                <th className="px-3 py-2.5 font-medium">{t("results.status.title")}</th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -46,10 +59,13 @@ export function ResultsTable({ results }: { results: StudentResult[] }) {
                 <td className="px-3 py-2.5 text-right text-muted-foreground tabular-nums">
                   {r.blank}
                 </td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{r.rawMark}</td>
-                <td className="px-3 py-2.5 text-right font-semibold tabular-nums">
-                  {r.weightedMark}
-                </td>
+                <td className="px-3 py-2.5 text-right tabular-nums">{fmt(r.score)}</td>
+                <td className="px-3 py-2.5 text-right font-semibold tabular-nums">{fmt(r.mark)}</td>
+                {showStatus && (
+                  <td className="px-3 py-2.5">
+                    <PassBadge passed={r.passed} />
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

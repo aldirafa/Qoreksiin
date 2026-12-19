@@ -2,7 +2,7 @@
 
 Aplikasi desktop untuk membantu guru **mengoreksi dan menganalisis ulangan pilihan ganda** (A–D atau A–E), langsung di laptop guru. Data siswa tidak pernah meninggalkan perangkat.
 
-> **Status:** awal pengembangan (Fase 1). Sudah bisa membaca jawaban dari Excel, menghitung nilai, menampilkan soal tersulit, dan membuat laporan Word per siswa. Lihat [rencana pengembangan](docs/PLAN.md).
+> **Status:** awal pengembangan (Fase 2). Sudah bisa membaca jawaban dari Excel, menilai dengan aturan penilaian yang bisa diatur, menampilkan soal tersulit, dan membuat laporan Word per siswa. Lihat [rencana pengembangan](docs/PLAN.md).
 
 _A desktop app that helps teachers check and analyze multiple-choice tests, fully on their own laptop. Early development; see [docs/PLAN.md](docs/PLAN.md) (Indonesian)._
 
@@ -11,7 +11,8 @@ Saudara Qoreksiin: **Qoreksian**, untuk menilai jawaban esai berdasarkan rubrik.
 ## Fitur
 
 - **Impor dari Excel:** satu file boleh berisi satu kelas atau beberapa kelas sekaligus. Template kosong bisa diunduh dari aplikasi, sesuai jumlah soal.
-- **Koreksi otomatis:** jawaban benar diberi skor 1, jawaban salah dan kosong 0, dengan faktor bobot opsional (misalnya 40 soal × 2,5 = 100).
+- **Aturan penilaian yang bisa diatur:** default benar 1, salah dan kosong 0, lalu diskalakan ke rentang nilai (misalnya 0–100). Tersedia preset +4/−1/0, koreksi tebakan, dan +1/−1/0, atau poin buatan sendiri yang bisa disimpan. Bobot bisa diatur per soal.
+- **KKM opsional:** status tuntas/belum tuntas, plus ringkasan rata-rata, nilai tertinggi, dan terendah.
 - **Rekap nilai** semua siswa, dengan filter per kelas.
 - **Soal tersulit:** soal yang paling sedikit dijawab benar, lengkap dengan siapa memilih opsi apa.
 - **Analisis per siswa:** jawaban dibandingkan dengan kunci, soal demi soal.

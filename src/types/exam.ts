@@ -36,6 +36,8 @@ export interface CheckedAnswer {
   /** The correct option. */
   key: OptionLetter;
   status: "correct" | "wrong" | "blank";
+  /** Points this answer earned under the scoring rules. */
+  points: number;
 }
 
 /** One student's checked sheet with its marks. */
@@ -47,11 +49,41 @@ export interface StudentResult {
   correct: number;
   wrong: number;
   blank: number;
-  /** Number of correct answers (1 point each, wrong and blank 0). */
-  rawMark: number;
-  /** `rawMark × weightingFactor`, rounded half up to an integer. */
-  weightedMark: number;
+  /** Points earned under the scoring rules; can be negative with a penalty for wrong answers. */
+  score: number;
+  /** Points for answering every question correctly. */
+  maxScore: number;
+  /** Final mark: `score` scaled to the rules' mark range and rounded. */
+  mark: number;
+  /** Whether `mark` reaches the passing mark (KKM), or null when the exam has none. */
+  passed: boolean | null;
   answers: CheckedAnswer[];
+}
+
+/** How a sheet is turned into a score and a final mark. */
+export interface ScoringRules {
+  /** Options per question: 4 (A–D) or 5 (A–E). Answers beyond them count as wrong. */
+  optionCount: 4 | 5;
+  /** Points for a correct answer, multiplied by the question's weight. */
+  correctPoints: number;
+  /** Points for a wrong answer (usually 0 or negative), multiplied by the question's weight. */
+  wrongPoints: number;
+  /** Points for a blank answer, multiplied by the question's weight. */
+  blankPoints: number;
+  /**
+   * Correction for guessing: a wrong answer costs `weight / (optionCount − 1)` and
+   * `wrongPoints` is ignored. Score = correct − wrong ÷ (n − 1).
+   */
+  guessCorrection: boolean;
+  /** Weight of each question, in order; 1 when missing. */
+  questionWeights: number[];
+  /** The final mark runs from `minMark` (score 0 or less) to `maxMark` (full score). */
+  minMark: number;
+  maxMark: number;
+  /** Decimal places of the final mark (rounded half up). */
+  decimals: 0 | 1 | 2;
+  /** Passing mark (KKM/KKTP), or null for marks only. */
+  passingMark: number | null;
 }
 
 /** How many students chose an option of one question, and who. */

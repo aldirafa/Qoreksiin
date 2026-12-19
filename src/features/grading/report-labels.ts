@@ -1,10 +1,14 @@
 import { useTranslation } from "react-i18next";
 import type { StudentReportLabels } from "@/features/reports/student-report";
+import { useNumberFormat } from "@/lib/format";
+import type { ScoringRules } from "@/types/exam";
+import { useRulesSummary } from "./rules-summary";
 
-/** The student report's text in the current language. */
-export function useStudentReportLabels(weightingFactor: number): StudentReportLabels {
-  const { t, i18n } = useTranslation();
-  const factor = new Intl.NumberFormat(i18n.language).format(weightingFactor);
+/** The student report's text in the current language, for the given rules. */
+export function useStudentReportLabels(rules: ScoringRules | null): StudentReportLabels {
+  const { t } = useTranslation();
+  const format = useNumberFormat();
+  const rulesNote = useRulesSummary(rules);
 
   return {
     subtitle: t("report.subtitle"),
@@ -13,11 +17,19 @@ export function useStudentReportLabels(weightingFactor: number): StudentReportLa
     correct: t("results.correct"),
     wrong: t("results.wrong"),
     blank: t("results.blank"),
-    rawMark: t("results.rawMark"),
-    weightedMark:
-      weightingFactor === 1
-        ? t("results.weightedMark")
-        : `${t("results.weightedMark")} (×${factor})`,
+    score: t("results.score"),
+    mark: t("results.mark"),
+    rulesNote: t("report.rules", { rules: rulesNote }),
+    passing:
+      rules?.passingMark == null
+        ? null
+        : {
+            label: t("results.statusWithKkm", { value: format(rules.passingMark) }),
+            passed: t("results.passed"),
+            notPassed: t("results.notPassed"),
+          },
+    points: t("results.points"),
+    format,
     breakdown: t("report.breakdown"),
     question: t("results.question"),
     answer: t("results.answer"),

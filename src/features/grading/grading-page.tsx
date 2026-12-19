@@ -1,12 +1,11 @@
 import { ClipboardList, FileArchive, RotateCcw, School, Users } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LetterBadge } from "@/components/letter-badge";
 import { StatTile } from "@/components/stat-tile";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -17,10 +16,13 @@ import {
 import { TemplateDownload } from "@/features/import/template-download";
 import { UploadDropzone } from "@/features/import/upload-dropzone";
 import { FILE_TYPES, saveFile } from "@/lib/save-file";
-import type { Exam } from "@/types/exam";
+import type { Exam, ScoringRules } from "@/types/exam";
 import { HardestQuestions } from "./hardest-questions";
 import { useStudentReportLabels } from "./report-labels";
+import { ResultStatsCard } from "./result-stats-card";
 import { ResultsTable } from "./results-table";
+import { initialRules, saveLastRules, validateRules } from "./rules";
+import { RulesPanel } from "./rules-panel";
 import { checkExam, sortResults } from "./scoring";
 import { StudentResults } from "./student-results";
 
@@ -45,43 +47,60 @@ function StartCard({ onLoaded }: { onLoaded: (exam: Exam, fileName: string) => v
   );
 }
 
+interface Loaded {
+  exam: Exam;
+  fileName: string;
+  /** Rules as the teacher is editing them; may be invalid while they type. */
+  draft: ScoringRules;
+  /** Last valid rules, used for the results. */
+  rules: ScoringRules;
+}
+
 export function GradingPage() {
   const { t } = useTranslation();
-  const factorId = useId();
-  const [loaded, setLoaded] = useState<{ exam: Exam; fileName: string } | null>(null);
-  const [factorText, setFactorText] = useState("1");
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [classFilter, setClassFilter] = useState(ALL_CLASSES);
   const [zipping, setZipping] = useState(false);
-
-  const factor = Number.parseFloat(factorText.replace(",", "."));
-  const weightingFactor = Number.isFinite(factor) && factor >= 0 ? factor : 1;
-  const labels = useStudentReportLabels(weightingFactor);
+  const labels = useStudentReportLabels(loaded?.rules ?? null);
+  const fullExam = loaded?.exam;
+  const draft = loaded?.draft;
 
   const classes = useMemo(
     () =>
-      [...new Set(loaded?.exam.sheets.map((s) => s.className).filter(Boolean))].sort((a, b) =>
+      [...new Set(fullExam?.sheets.map((s) => s.className).filter(Boolean))].sort((a, b) =>
         a.localeCompare(b, "id", { numeric: true }),
       ),
-    [loaded],
+    [fullExam],
   );
 
   const exam = useMemo<Exam | null>(() => {
-    if (!loaded) return null;
-    if (classFilter === ALL_CLASSES) return loaded.exam;
-    return {
-      ...loaded.exam,
-      sheets: loaded.exam.sheets.filter((s) => s.className === classFilter),
-    };
-  }, [loaded, classFilter]);
+    if (!fullExam) return null;
+    if (classFilter === ALL_CLASSES) return fullExam;
+    return { ...fullExam, sheets: fullExam.sheets.filter((s) => s.className === classFilter) };
+  }, [fullExam, classFilter]);
 
-  const results = useMemo(
-    () => (exam ? sortResults(checkExam(exam, weightingFactor)) : []),
-    [exam, weightingFactor],
+  const issues = useMemo(
+    () => (draft && fullExam ? validateRules(draft, fullExam) : []),
+    [draft, fullExam],
   );
 
-  const reset = () => {
-    setLoaded(null);
+  const rules = loaded?.rules;
+  const results = useMemo(
+    () => (exam && rules ? sortResults(checkExam(exam, rules)) : []),
+    [exam, rules],
+  );
+
+  const load = (e: Exam, fileName: string) => {
+    const r = initialRules(e);
+    setLoaded({ exam: e, fileName, draft: r, rules: r });
     setClassFilter(ALL_CLASSES);
+  };
+
+  const changeRules = (draft: ScoringRules) => {
+    if (!loaded) return;
+    const valid = validateRules(draft, loaded.exam).length === 0;
+    if (valid) saveLastRules(draft);
+    setLoaded({ ...loaded, draft, rules: valid ? draft : loaded.rules });
   };
 
   const downloadAll = async () => {
@@ -113,7 +132,7 @@ export function GradingPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
           >
-            <StartCard onLoaded={(e, fileName) => setLoaded({ exam: e, fileName })} />
+            <StartCard onLoaded={load} />
           </motion.div>
         ) : (
           <motion.div
@@ -159,7 +178,7 @@ export function GradingPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-end gap-4">
+                <div className="flex flex-wrap items-end gap-3">
                   {classes.length > 1 && (
                     <div className="flex flex-col gap-1.5">
                       <span className="font-medium text-sm">{t("grading.classFilter")}</span>
@@ -178,30 +197,16 @@ export function GradingPage() {
                       </Select>
                     </div>
                   )}
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor={factorId} className="font-medium text-sm">
-                      {t("grading.weightingFactor")}
-                    </label>
-                    <Input
-                      id={factorId}
-                      inputMode="decimal"
-                      value={factorText}
-                      aria-invalid={!(Number.isFinite(factor) && factor >= 0)}
-                      onChange={(e) => setFactorText(e.target.value)}
-                      className="h-11 w-28"
-                    />
-                  </div>
-                  <p className="max-w-xs pb-1 text-muted-foreground text-xs">
-                    {t("grading.weightingHint")}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-3">
                   <Button size="lg" className="h-11" onClick={downloadAll} disabled={zipping}>
                     <FileArchive />
                     {zipping ? t("grading.zipping") : t("grading.downloadAll")}
                   </Button>
-                  <Button size="lg" variant="outline" className="h-11" onClick={reset}>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="h-11"
+                    onClick={() => setLoaded(null)}
+                  >
                     <RotateCcw />
                     {t("grading.another")}
                   </Button>
@@ -209,12 +214,19 @@ export function GradingPage() {
               </CardContent>
             </Card>
 
-            <ResultsTable results={results} />
+            <RulesPanel
+              rules={loaded.draft}
+              questionCount={loaded.exam.answerKey.length}
+              issues={issues}
+              onChange={changeRules}
+            />
+            <ResultStatsCard results={results} rules={loaded.rules} />
+            <ResultsTable results={results} rules={loaded.rules} />
             <HardestQuestions key={classFilter} exam={exam} />
             <StudentResults
               results={results}
               questionCount={exam.answerKey.length}
-              weightingFactor={weightingFactor}
+              rules={loaded.rules}
             />
           </motion.div>
         )}

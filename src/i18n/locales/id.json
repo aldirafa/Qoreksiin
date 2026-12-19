@@ -32,8 +32,6 @@
     "answerKey": "Kunci jawaban",
     "classFilter": "Tampilkan kelas",
     "allClasses": "Semua kelas",
-    "weightingFactor": "Faktor bobot",
-    "weightingHint": "Nilai berbobot = jumlah benar × faktor bobot, dibulatkan. Contoh: 40 soal dengan faktor 2,5 menghasilkan nilai maksimal 100.",
     "downloadAll": "Unduh semua laporan Word (.zip)",
     "zipping": "Menyiapkan laporan…",
     "zipName": "Laporan siswa",
@@ -88,18 +86,23 @@
     "correct": "Benar",
     "wrong": "Salah",
     "blank": "Kosong",
-    "rawMark": "Skor",
-    "weightedMark": "Nilai",
     "question": "Soal",
     "questionShort": "No. {{n}}",
     "answer": "Jawaban",
     "key": "Kunci",
-    "factorNote": "Faktor bobot ×{{factor}}",
     "downloadDocx": "Unduh laporan Word",
+    "score": "Skor",
+    "mark": "Nilai",
+    "points": "Poin",
+    "passed": "Tuntas",
+    "notPassed": "Belum tuntas",
+    "statusWithKkm": "Status (KKM {{value}})",
+    "cardSummary": "{{correct}}/{{total}} benar · nilai {{mark}}",
     "status": {
       "correct": "Benar",
       "wrong": "Salah",
-      "blank": "Kosong"
+      "blank": "Kosong",
+      "title": "Status"
     }
   },
   "report": {
@@ -107,7 +110,8 @@
     "summary": "Ringkasan",
     "breakdown": "Rincian per soal",
     "result": "Hasil",
-    "footer": "Dibuat dengan Qoreksiin"
+    "footer": "Dibuat dengan Qoreksiin",
+    "rules": "Aturan: {{rules}}"
   },
   "about": {
     "statusTitle": "Info aplikasi",
@@ -120,5 +124,76 @@
     "license": "Perangkat lunak bebas dengan lisensi GNU AGPL-3.0: boleh dipakai, dipelajari, diubah, dan dibagikan.",
     "source": "Kode sumber di GitHub",
     "sister": "Saudara Qoreksiin: Qoreksian, untuk menilai jawaban esai berdasarkan rubrik."
+  },
+  "stats": {
+    "title": "Ringkasan nilai",
+    "average": "Rata-rata",
+    "highest": "Tertinggi",
+    "lowest": "Terendah",
+    "passed": "Tuntas (KKM {{value}})",
+    "passedSummary": "{{passed}} siswa tuntas, {{notPassed}} belum tuntas ({{percent}}% tuntas)."
+  },
+  "rules": {
+    "title": "Aturan penilaian",
+    "points": "Sistem poin",
+    "presets": {
+      "standard": "Standar (benar 1, salah 0)",
+      "fourMinusOne": "+4 / −1 / 0",
+      "guessCorrection": "Koreksi tebakan",
+      "plusMinusOne": "+1 / −1 / 0",
+      "custom": "Kustom"
+    },
+    "presetHelp": {
+      "standard": "Jawaban benar 1 poin, salah dan kosong 0. Skor lalu diskalakan ke rentang nilai.",
+      "fourMinusOne": "Benar +4, salah −1, kosong 0. Menebak asal-asalan jadi merugikan.",
+      "guessCorrection": "Rumus klasik B − S/(n−1): setiap jawaban salah mengurangi sebagian poin, sesuai jumlah pilihan jawaban. Kosong 0.",
+      "plusMinusOne": "Benar +1, salah −1, kosong 0.",
+      "custom": "Atur sendiri poin untuk jawaban benar, salah, dan kosong. Bisa disimpan sebagai sistem poin pribadi."
+    },
+    "mySystems": "Sistem poin saya",
+    "deleteSystem": "Hapus",
+    "customPoints": "benar {{correct}}, salah {{wrong}}, kosong {{blank}}",
+    "correctPoints": "Poin benar",
+    "wrongPoints": "Poin salah",
+    "blankPoints": "Poin kosong",
+    "guessCorrection": "Koreksi tebakan",
+    "guessCorrectionHelp": "Setiap jawaban salah mengurangi poin benar ÷ (jumlah pilihan − 1). Poin salah diabaikan.",
+    "guessHint": "Otomatis: −poin benar ÷ {{n}}",
+    "saveSystemLabel": "Simpan sistem poin ini",
+    "saveSystemPlaceholder": "Misalnya: Ulangan harian IPA",
+    "saveSystem": "Simpan",
+    "options": "Jumlah pilihan jawaban",
+    "markRange": "Rentang nilai",
+    "minMark": "Nilai terendah",
+    "maxMark": "Nilai tertinggi",
+    "decimals": "Desimal",
+    "markRangeHelp": "Skor penuh menjadi nilai tertinggi, skor 0 atau kurang menjadi nilai terendah. Contoh: benar 30 dari 40 soal → 75.",
+    "rangeShort": "nilai {{min}}–{{max}}",
+    "kkm": "KKM / KKTP",
+    "useKkm": "Pakai batas tuntas (KKM)",
+    "useKkmHelp": "Kalau dipakai, rekap dan laporan menampilkan status tuntas atau belum tuntas.",
+    "kkmValue": "Nilai KKM",
+    "kkmShort": "KKM {{value}}",
+    "weights": "Bobot soal",
+    "weightsHelp": "Poin tiap soal dikalikan bobotnya. Bobot 0 berarti soal tidak dihitung.",
+    "weighted": "bobot per soal",
+    "bulkFrom": "Soal no.",
+    "bulkFromLabel": "Dari soal nomor",
+    "bulkTo": "sampai",
+    "bulkToLabel": "Sampai soal nomor",
+    "bulkWeight": "bobot",
+    "bulkWeightLabel": "Bobot",
+    "bulkApply": "Terapkan",
+    "resetWeights": "Kembalikan semua ke 1",
+    "weightOf": "Bobot soal nomor {{n}}",
+    "errors": {
+      "title": "Aturan ini belum bisa dipakai. Hasil di bawah masih memakai aturan sebelumnya.",
+      "correctPoints": "Poin benar harus lebih dari 0, dan poin salah serta kosong harus berupa angka.",
+      "range": "Nilai tertinggi harus lebih besar dari nilai terendah.",
+      "weight": "Bobot soal nomor {{question}} tidak valid.",
+      "noWeight": "Minimal satu soal harus punya bobot lebih dari 0.",
+      "passingMark": "KKM harus berada di dalam rentang nilai.",
+      "keyBeyondOptions": "Kunci soal nomor {{question}} adalah E, jadi ujian ini memakai pilihan A–E."
+    }
   }
 }

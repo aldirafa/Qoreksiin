@@ -63,4 +63,22 @@ describe("App", () => {
     expect(rows[1]).toHaveTextContent("3");
     expect(rows[2]).toHaveTextContent("Budi");
   });
+
+  it("applies a pass mark from the scoring rules", async () => {
+    const { container } = renderApp();
+    const input = container.querySelector<HTMLInputElement>('input[type="file"]');
+    if (!input) throw new Error("file input missing");
+    await userEvent.upload(input, await answerFile());
+    await screen.findByText("ulangan.xlsx");
+
+    await userEvent.click(screen.getByRole("button", { name: /Aturan penilaian/ }));
+    await userEvent.click(screen.getByRole("checkbox", { name: /Pakai batas tuntas/ }));
+
+    const rows = screen.getAllByRole("row");
+    expect(rows[1]).toHaveTextContent("100");
+    expect(rows[1]).toHaveTextContent("Tuntas");
+    expect(rows[2]).toHaveTextContent("33");
+    expect(rows[2]).toHaveTextContent("Belum tuntas");
+    expect(screen.getByText(/1 siswa tuntas, 1 belum tuntas/)).toBeInTheDocument();
+  });
 });

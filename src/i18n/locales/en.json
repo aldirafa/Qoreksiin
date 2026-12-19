@@ -32,8 +32,6 @@
     "answerKey": "Answer key",
     "classFilter": "Show class",
     "allClasses": "All classes",
-    "weightingFactor": "Weighting factor",
-    "weightingHint": "Weighted mark = correct answers × weighting factor, rounded. For example, 40 questions with a factor of 2.5 give a maximum of 100.",
     "downloadAll": "Download all Word reports (.zip)",
     "zipping": "Preparing reports…",
     "zipName": "Student reports",
@@ -88,18 +86,23 @@
     "correct": "Correct",
     "wrong": "Wrong",
     "blank": "Blank",
-    "rawMark": "Raw mark",
-    "weightedMark": "Mark",
     "question": "Question",
     "questionShort": "Q{{n}}",
     "answer": "Answer",
     "key": "Key",
-    "factorNote": "Weighting factor ×{{factor}}",
     "downloadDocx": "Download Word report",
+    "score": "Score",
+    "mark": "Mark",
+    "points": "Points",
+    "passed": "Passed",
+    "notPassed": "Not passed",
+    "statusWithKkm": "Status (pass mark {{value}})",
+    "cardSummary": "{{correct}}/{{total}} correct · mark {{mark}}",
     "status": {
       "correct": "Correct",
       "wrong": "Wrong",
-      "blank": "Blank"
+      "blank": "Blank",
+      "title": "Status"
     }
   },
   "report": {
@@ -107,7 +110,8 @@
     "summary": "Summary",
     "breakdown": "Question breakdown",
     "result": "Result",
-    "footer": "Made with Qoreksiin"
+    "footer": "Made with Qoreksiin",
+    "rules": "Rules: {{rules}}"
   },
   "about": {
     "statusTitle": "App info",
@@ -120,5 +124,76 @@
     "license": "Free software under the GNU AGPL-3.0: you may use, study, change and share it.",
     "source": "Source code on GitHub",
     "sister": "Qoreksiin's sibling: Qoreksian, for grading essay answers against a rubric."
+  },
+  "stats": {
+    "title": "Marks summary",
+    "average": "Average",
+    "highest": "Highest",
+    "lowest": "Lowest",
+    "passed": "Passed (pass mark {{value}})",
+    "passedSummary": "{{passed}} passed, {{notPassed}} not yet ({{percent}}% passed)."
+  },
+  "rules": {
+    "title": "Scoring rules",
+    "points": "Point system",
+    "presets": {
+      "standard": "Standard (correct 1, wrong 0)",
+      "fourMinusOne": "+4 / −1 / 0",
+      "guessCorrection": "Correction for guessing",
+      "plusMinusOne": "+1 / −1 / 0",
+      "custom": "Custom"
+    },
+    "presetHelp": {
+      "standard": "A correct answer earns 1 point, wrong and blank 0. The score is then scaled to the mark range.",
+      "fourMinusOne": "Correct +4, wrong −1, blank 0. Random guessing does not pay.",
+      "guessCorrection": "The classic R − W/(n−1) formula: each wrong answer takes away part of a point, depending on the number of options. Blank 0.",
+      "plusMinusOne": "Correct +1, wrong −1, blank 0.",
+      "custom": "Set your own points for correct, wrong and blank answers. You can save them as your own point system."
+    },
+    "mySystems": "My point systems",
+    "deleteSystem": "Delete",
+    "customPoints": "correct {{correct}}, wrong {{wrong}}, blank {{blank}}",
+    "correctPoints": "Correct points",
+    "wrongPoints": "Wrong points",
+    "blankPoints": "Blank points",
+    "guessCorrection": "Correction for guessing",
+    "guessCorrectionHelp": "Each wrong answer costs the correct points ÷ (number of options − 1). Wrong points are ignored.",
+    "guessHint": "Automatic: −correct points ÷ {{n}}",
+    "saveSystemLabel": "Save this point system",
+    "saveSystemPlaceholder": "e.g. Science weekly quiz",
+    "saveSystem": "Save",
+    "options": "Answer options",
+    "markRange": "Mark range",
+    "minMark": "Lowest mark",
+    "maxMark": "Highest mark",
+    "decimals": "Decimals",
+    "markRangeHelp": "A full score becomes the highest mark; a score of 0 or less becomes the lowest. Example: 30 of 40 correct → 75.",
+    "rangeShort": "marks {{min}}–{{max}}",
+    "kkm": "Pass mark",
+    "useKkm": "Use a pass mark (KKM)",
+    "useKkmHelp": "When used, the overview and reports show whether each student passed.",
+    "kkmValue": "Pass mark",
+    "kkmShort": "pass mark {{value}}",
+    "weights": "Question weights",
+    "weightsHelp": "Each question's points are multiplied by its weight. Weight 0 leaves the question out.",
+    "weighted": "weighted questions",
+    "bulkFrom": "Questions",
+    "bulkFromLabel": "From question",
+    "bulkTo": "to",
+    "bulkToLabel": "To question",
+    "bulkWeight": "weight",
+    "bulkWeightLabel": "Weight",
+    "bulkApply": "Apply",
+    "resetWeights": "Reset all to 1",
+    "weightOf": "Weight of question {{n}}",
+    "errors": {
+      "title": "These rules can't be used yet. The results below still use the previous rules.",
+      "correctPoints": "Correct points must be above 0, and wrong and blank points must be numbers.",
+      "range": "The highest mark must be above the lowest mark.",
+      "weight": "The weight of question {{question}} is not valid.",
+      "noWeight": "At least one question needs a weight above 0.",
+      "passingMark": "The pass mark must be within the mark range.",
+      "keyBeyondOptions": "The key of question {{question}} is E, so this test uses options A–E."
+    }
   }
 }
