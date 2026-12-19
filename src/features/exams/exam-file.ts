@@ -82,10 +82,14 @@ export function parseExam(text: string, { keepIds = false } = {}): ExamDocument 
     const answers = Array.isArray(s.answers) ? s.answers : [];
     const id = keepIds && typeof s.id === "string" ? s.id : newId();
     if (typeof s.id === "string") renamed.set(s.id, id);
+    const absen = s.absen;
     return {
       id,
       name: str(s.name),
       className: str(s.className),
+      ...(typeof absen === "number" && Number.isInteger(absen) && absen >= 1 && absen <= 99
+        ? { absen }
+        : {}),
       answers: Array.from({ length: count }, (_, i) => normalizeAnswer(str(answers[i]))),
     };
   });

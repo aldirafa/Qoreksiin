@@ -9,12 +9,19 @@ async function loadExcelJS() {
 /** Largest workbook accepted, in bytes. */
 export const MAX_WORKBOOK_SIZE = 10 * 1024 * 1024;
 
-const CLASS_HEADERS = ["kelas", "class", "rombel"];
+export const CLASS_HEADERS = ["kelas", "class", "rombel"];
 
 /** A problem with an uploaded workbook. `code` is an i18n key under `import.errors`. */
 export class ImportError extends Error {
   constructor(
-    readonly code: "tooLarge" | "notXlsx" | "unreadable" | "noSheet" | "tooFewRows" | "noQuestions",
+    readonly code:
+      | "tooLarge"
+      | "notXlsx"
+      | "unreadable"
+      | "noSheet"
+      | "tooFewRows"
+      | "noQuestions"
+      | "noStudents",
     readonly params: Record<string, string | number> = {},
   ) {
     super(code);
@@ -29,17 +36,10 @@ export interface ImportedExam {
 }
 
 /**
- * Reads the first sheet of a workbook in the Qoreksiin template format:
- *
- * - Row 1: `Nama`, optionally `Kelas`, then one column per question.
- * - Row 2: the answer key (column A is a label and ignored).
- * - Row 3 onward: one student per row. Empty rows are skipped; a row with answers but no name is
- *   kept so the teacher can fill the name in.
- *
- * Only problems with the layout throw. Missing or invalid key cells and answers are returned as
- * they are, so they can be shown and fixed in the app.
+ * Reads the text of every cell of a workbook's first sheet, one array per row (empty rows are
+ * empty arrays). Throws an `ImportError` for a file that is not a readable `.xlsx` workbook.
  */
-export async function parseWorkbook(file: File | Blob, fileName?: string): Promise<ImportedExam> {
+export async function readFirstSheet(file: File | Blob, fileName?: string): Promise<string[][]> {
   const name = fileName ?? (file instanceof File ? file.name : "");
   if (name && !name.toLowerCase().endsWith(".xlsx")) throw new ImportError("notXlsx");
   if (file.size > MAX_WORKBOOK_SIZE) throw new ImportError("tooLarge", { max: 10 });
@@ -62,7 +62,22 @@ export async function parseWorkbook(file: File | Blob, fileName?: string): Promi
     rows[rowNumber - 1] = cells;
   });
   for (let i = 0; i < rows.length; i++) rows[i] ??= [];
+  return rows;
+}
 
+/**
+ * Reads the first sheet of a workbook in the Qoreksiin template format:
+ *
+ * - Row 1: `Nama`, optionally `Kelas`, then one column per question.
+ * - Row 2: the answer key (column A is a label and ignored).
+ * - Row 3 onward: one student per row. Empty rows are skipped; a row with answers but no name is
+ *   kept so the teacher can fill the name in.
+ *
+ * Only problems with the layout throw. Missing or invalid key cells and answers are returned as
+ * they are, so they can be shown and fixed in the app.
+ */
+export async function parseWorkbook(file: File | Blob, fileName?: string): Promise<ImportedExam> {
+  const rows = await readFirstSheet(file, fileName);
   if (rows.length < 3) throw new ImportError("tooFewRows");
 
   const header = rows[0] ?? [];

@@ -1,6 +1,6 @@
 # Qoreksiin: Rencana Pengembangan
 
-> Status: **Fase 7 selesai** (AI online untuk foto bebas). Semua fase rencana awal sudah selesai.
+> Status: **Fase 7 selesai** (AI online untuk foto bebas). Semua fase rencana awal sudah selesai. Sedang dikerjakan: fitur lanjutan (daftar kelas tersimpan ✅, analisis per TP, pembaruan otomatis, panduan di wiki).
 >
 > Keputusan yang sudah diambil:
 >
@@ -94,3 +94,12 @@ Pendekatan teori tes klasik, seperti ANATES:
 - Prompt hanya meminta tanda yang dibuat siswa (bukan mengerjakan soal), dalam JSON. Jawaban ganda dan yang tidak terbaca ditandai. Nama yang terbaca dicocokkan ke daftar siswa (persis, atau sebagian kata bila hanya satu siswa yang cocok).
 - Hasil AI masuk ke daftar periksa yang sama dengan LJK, dengan foto aslinya, dan bisa dicoba lagi bila gagal (misalnya kuota habis).
 - Catatan: Qoreksian sudah menjalankan model vision lokal (llama.cpp). Kalau nanti cukup akurat untuk membaca huruf A–E, jalur offline itu bisa ditambahkan sebagai penyedia.
+
+## 4. Fitur lanjutan
+
+### Daftar kelas tersimpan ✅
+
+- Halaman **Kelas** di sidebar. Satu kelas = nama kelas + daftar siswa (nomor absen 1–99 dan nama), disimpan di tabel SQLite `classes` (migrasi v2), atau localStorage di luar aplikasi desktop.
+- Cara mengisi: ketik baris per baris, **tempel** daftar nama (boleh diawali nomor, atau langsung dari Excel), **impor Excel** (kolom No, Nama, Kelas; satu file boleh beberapa kelas; ada template), atau **ambil dari ujian lama** (dikelompokkan per kelas). Kelas dengan nama sama digabung, nama yang sudah ada tidak dobel.
+- Dipakai saat **mulai ketik manual** (centang kelas untuk mengisi daftar siswa) dan di editor ujian lewat **Tambah dari daftar kelas** (siswa yang sudah ada dilewati).
+- Lembar jawaban sekarang bisa menyimpan nomor absen (`absen`). LJK kosong dicocokkan ke siswa dengan nomor absen itu; tanpa nomor, tetap siswa ke-n di kelasnya.

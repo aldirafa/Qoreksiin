@@ -5,6 +5,7 @@
   },
   "nav": {
     "grading": "Koreksi",
+    "classes": "Kelas",
     "about": "Tentang"
   },
   "settings": {
@@ -44,7 +45,8 @@
       "unreadable": "File tidak bisa dibaca. Pastikan ini file Excel .xlsx yang valid.",
       "noSheet": "File Excel ini tidak punya sheet.",
       "tooFewRows": "Minimal harus ada 3 baris: judul kolom, kunci jawaban, dan setidaknya satu siswa.",
-      "noQuestions": "Tidak ada kolom nomor soal di baris pertama."
+      "noQuestions": "Tidak ada kolom nomor soal di baris pertama.",
+      "noStudents": "Tidak ada nama siswa di file ini. Pastikan ada kolom Nama."
     }
   },
   "template": {
@@ -265,6 +267,75 @@
       "duplicateName": "Nama \"{{name}}\" (baris {{row}}) sudah ada di kelas yang sama.",
       "answerInvalid": "Baris {{row}}, soal {{question}}: \"{{value}}\" bukan pilihan A–E, dihitung salah."
     }
+  },
+  "classes": {
+    "title": "Daftar kelas",
+    "subtitle": "Simpan nama siswa per kelas sekali saja, lalu pakai lagi di setiap ujian dan LJK.",
+    "name": "Nama kelas",
+    "namePlaceholder": "mis. VII-A",
+    "unnamed": "Kelas tanpa nama",
+    "studentCount_one": "{{count}} siswa",
+    "studentCount_other": "{{count}} siswa",
+    "add": {
+      "title": "Tambah kelas",
+      "description": "Buat kelas kosong, impor dari Excel, atau ambil nama siswa dari ujian yang sudah tersimpan.",
+      "new": "Kelas baru",
+      "excel": "Impor dari Excel",
+      "exam": "Ambil dari ujian lama",
+      "create": "Buat kelas",
+      "excelHint": "Kolom yang dibaca: No (nomor absen), Nama, dan Kelas. Satu file boleh berisi beberapa kelas kalau ada kolom Kelas.",
+      "chooseExcel": "Pilih file Excel",
+      "examHint": "Siswa dikelompokkan menurut kolom kelas di ujian itu.",
+      "chooseExam": "Pilih ujian",
+      "takeStudents": "Ambil siswa",
+      "noExams": "Belum ada ujian tersimpan yang berisi siswa.",
+      "examEmpty": "Ujian itu belum punya nama siswa.",
+      "found_one": "Ditemukan {{count}} kelas. Periksa namanya, lalu simpan.",
+      "found_other": "Ditemukan {{count}} kelas. Periksa namanya, lalu simpan.",
+      "include": "Simpan kelas {{name}}",
+      "merges": "Digabung ke kelas yang sudah ada",
+      "nameNeeded": "Beri nama setiap kelas yang dipilih.",
+      "saveClasses_one": "Simpan {{count}} kelas",
+      "saveClasses_other": "Simpan {{count}} kelas",
+      "saved_one": "{{count}} kelas tersimpan.",
+      "saved_other": "{{count}} kelas tersimpan."
+    },
+    "template": {
+      "download": "Unduh template",
+      "fileName": "Template daftar kelas Qoreksiin.xlsx",
+      "sheetName": "Daftar kelas",
+      "absen": "No"
+    },
+    "savedTitle": "Kelas tersimpan",
+    "savedDescription": "Klik kelas untuk mengubah nama dan siswanya.",
+    "savedEmpty": "Belum ada kelas. Tambahkan kelas pertama di atas.",
+    "remove": "Hapus kelas",
+    "removeNamed": "Hapus kelas {{name}}",
+    "confirmRemove": "Ya, hapus",
+    "back": "Kembali ke daftar kelas",
+    "editTitle": "Ubah kelas",
+    "editDescription": "Perubahan tersimpan otomatis. Nomor absen dipakai untuk mencocokkan LJK kosong.",
+    "paste": {
+      "open": "Tempel daftar nama",
+      "hint": "Satu siswa per baris. Nomor absen di depan boleh ada, mis. \"1. Ani Rahmawati\". Bisa juga ditempel langsung dari Excel.",
+      "placeholder": "1. Ani Rahmawati\n2. Budi Santoso",
+      "add_one": "Tambahkan {{count}} siswa",
+      "add_other": "Tambahkan {{count}} siswa"
+    },
+    "sort": "Urutkan & isi nomor",
+    "sortHint": "Urutkan menurut nomor absen dan beri nomor pada siswa yang belum punya.",
+    "duplicateAbsen": "Nomor absen dipakai lebih dari satu siswa: {{numbers}}.",
+    "absenOf": "Nomor absen {{name}}",
+    "studentName": "Nama siswa",
+    "studentNameOf": "Nama siswa nomor {{n}}",
+    "removeStudent": "Hapus {{name}}",
+    "addStudent": "Tambah siswa",
+    "fillFrom": "Isi siswa dari kelas",
+    "addFromClasses": "Tambah dari daftar kelas",
+    "addFromClassesHint": "Siswa yang sudah ada di ujian ini tidak ditambahkan lagi.",
+    "addChosen": "Tambahkan siswa",
+    "addedStudents_one": "{{count}} siswa ditambahkan.",
+    "addedStudents_other": "{{count}} siswa ditambahkan."
   },
   "analysis": {
     "title": "Analisis butir soal (ABS)",

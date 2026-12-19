@@ -1,4 +1,4 @@
-import { ChevronDown, CircleAlert, Plus, Trash2, TriangleAlert } from "lucide-react";
+import { ChevronDown, CircleAlert, Plus, Trash2, TriangleAlert, Users } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -7,6 +7,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { RosterChecklist, useSavedRosters } from "@/features/classes/classes-page";
+import { addRosterStudents } from "@/features/classes/roster";
 import { cn } from "@/lib/utils";
 import type { AnswerSheet, ExamDocument } from "@/types/exam";
 import { AnswerGrid, AnswerStringInput } from "./answer-inputs";
@@ -354,6 +356,21 @@ function StudentsCard({
   };
 
   const filled = doc.sheets.filter((s) => !isEmptySheet(s)).length;
+  const rosters = useSavedRosters();
+  const [picking, setPicking] = useState(false);
+  const [chosen, setChosen] = useState<string[]>([]);
+  const [addedNote, setAddedNote] = useState<number | null>(null);
+
+  const addFromClasses = () => {
+    const result = addRosterStudents(
+      doc,
+      rosters.filter((r) => chosen.includes(r.id)),
+    );
+    onChange(result.doc);
+    setAddedNote(result.added);
+    setPicking(false);
+    setChosen([]);
+  };
 
   return (
     <Card>
@@ -383,16 +400,51 @@ function StudentsCard({
             ))}
           </ol>
         )}
-        <Button
-          variant="outline"
-          size="lg"
-          className="h-11 self-start"
-          onClick={() => addStudent(doc.sheets.at(-1))}
-          disabled={count === 0}
-        >
-          <Plus />
-          {t("exams.addStudent")}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            size="lg"
+            className="h-11"
+            onClick={() => addStudent(doc.sheets.at(-1))}
+            disabled={count === 0}
+          >
+            <Plus />
+            {t("exams.addStudent")}
+          </Button>
+          {rosters.length > 0 && (
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-11"
+              aria-expanded={picking}
+              onClick={() => {
+                setPicking((p) => !p);
+                setAddedNote(null);
+              }}
+            >
+              <Users />
+              {t("classes.addFromClasses")}
+            </Button>
+          )}
+        </div>
+        {picking && (
+          <div className="flex flex-col gap-2 rounded-lg bg-muted/50 p-4">
+            <p className="text-sm">{t("classes.addFromClassesHint")}</p>
+            <RosterChecklist rosters={rosters} chosen={chosen} onChange={setChosen} />
+            <Button
+              className="h-11 self-start"
+              disabled={chosen.length === 0}
+              onClick={addFromClasses}
+            >
+              {t("classes.addChosen")}
+            </Button>
+          </div>
+        )}
+        {addedNote !== null && (
+          <p role="status" className="text-muted-foreground text-sm">
+            {t("classes.addedStudents", { count: addedNote })}
+          </p>
+        )}
       </CardContent>
     </Card>
   );

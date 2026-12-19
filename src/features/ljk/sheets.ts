@@ -75,8 +75,9 @@ export type SheetMatch =
   | { kind: "unknownCode" };
 
 /**
- * Finds the student of a reading. A blank sheet's attendance number `n` is the n-th student of
- * `className` in the order of the exam (or of the whole exam when no class is given).
+ * Finds the student of a reading. A blank sheet's attendance number `n` is the student of
+ * `className` (or of the whole exam when no class is given) with that number when the sheets carry
+ * numbers from a saved class list, otherwise the n-th student in the order of the exam.
  */
 export function matchReading(
   doc: ExamDocument,
@@ -99,7 +100,10 @@ export function matchReading(
   const inClass = doc.sheets.filter(
     (s) => !isEmptySheet(s) && (cls === "" || s.className.trim() === cls),
   );
-  const sheet = inClass[absen - 1];
+  // Students from a saved class list carry their attendance number; otherwise the n-th student.
+  const sheet = inClass.some((s) => s.absen !== undefined)
+    ? inClass.find((s) => s.absen === absen)
+    : inClass[absen - 1];
   return sheet ? { kind: "student", sheetId: sheet.id, via: "absen" } : { kind: "new", absen };
 }
 

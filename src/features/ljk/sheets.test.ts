@@ -121,6 +121,23 @@ describe("matchReading", () => {
       absen: null,
     });
   });
+
+  it("uses attendance numbers from a class list when the sheets have them", () => {
+    const numbered: ExamDocument = {
+      ...doc,
+      sheets: [
+        { id: "a", name: "Ani", className: "7A", absen: 1, answers: ["", "", ""] },
+        { id: "c", name: "Cici", className: "7A", absen: 4, answers: ["", "", ""] },
+      ],
+    };
+    expect(matchReading(numbered, reading({ kind: "blank" }, 4), "7A")).toMatchObject({
+      sheetId: "c",
+    });
+    expect(matchReading(numbered, reading({ kind: "blank" }, 2), "7A")).toEqual({
+      kind: "new",
+      absen: 2,
+    });
+  });
 });
 
 describe("applyReadings", () => {
