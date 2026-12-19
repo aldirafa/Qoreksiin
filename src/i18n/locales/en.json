@@ -1,0 +1,124 @@
+{
+  "app": {
+    "name": "Qoreksiin",
+    "tagline": "Check and analyze multiple-choice tests, right on your laptop."
+  },
+  "nav": {
+    "grading": "Check",
+    "about": "About"
+  },
+  "settings": {
+    "language": "Display language",
+    "theme": {
+      "toggle": "Toggle light/dark theme"
+    }
+  },
+  "common": {
+    "copyImage": "Copy image",
+    "copyImageHint": "Copy as an image, ready to paste into a chat or document",
+    "copied": "Copied",
+    "savedImage": "Image saved",
+    "copyFailed": "Copy failed"
+  },
+  "grading": {
+    "title": "Check a test",
+    "subtitle": "Match students' answers against the answer key, then see marks and the hardest questions.",
+    "startTitle": "Start from an Excel file",
+    "startDescription": "Upload the students' answers (.xlsx) in the Qoreksiin template. One file may hold several classes.",
+    "loaded": "File read successfully.",
+    "questions": "Questions",
+    "students": "Students",
+    "classes": "Classes",
+    "answerKey": "Answer key",
+    "classFilter": "Show class",
+    "allClasses": "All classes",
+    "weightingFactor": "Weighting factor",
+    "weightingHint": "Weighted mark = correct answers × weighting factor, rounded. For example, 40 questions with a factor of 2.5 give a maximum of 100.",
+    "downloadAll": "Download all Word reports (.zip)",
+    "zipping": "Preparing reports…",
+    "zipName": "Student reports",
+    "another": "Use another file"
+  },
+  "import": {
+    "dropTitle": "Drop an Excel file here, or click to choose one",
+    "dropHint": ".xlsx files only, up to 10 MB",
+    "reading": "Reading file…",
+    "errors": {
+      "tooLarge": "The file is too large. The limit is {{max}} MB.",
+      "notXlsx": "Only Excel .xlsx files can be read.",
+      "unreadable": "The file could not be read. Make sure it is a valid Excel .xlsx file.",
+      "noSheet": "This workbook has no sheets.",
+      "tooFewRows": "There must be at least 3 rows: column headers, the answer key, and at least one student.",
+      "noQuestions": "The first row has no question-number columns.",
+      "keyMissing": "The answer key for question {{question}} is empty.",
+      "keyInvalid": "The answer key for question {{question}} is \"{{value}}\". It must be one of A, B, C, D or E.",
+      "noStudents": "There are no students yet. Enter student names from the third row on."
+    }
+  },
+  "template": {
+    "hint": "No file yet? Download an empty template, fill in the answer key on the second row, then one student per row.",
+    "questionCount": "Number of questions",
+    "download": "Download template",
+    "fileName": "Qoreksiin template {{count}} questions.xlsx",
+    "sheetName": "Answers",
+    "name": "Name",
+    "className": "Class",
+    "key": "KEY",
+    "exampleStudent": "Example Student (delete this row)",
+    "exampleClass": "7A"
+  },
+  "hardest": {
+    "title": "Hardest questions",
+    "description": "Questions with the fewest correct answers, with the options students chose.",
+    "show": "Show",
+    "ofTotal": "of {{total}} questions",
+    "correctOf": "{{correct}}/{{total}} correct ({{percent}}%)",
+    "students_one": "{{count}} student",
+    "students_other": "{{count}} students",
+    "blank_one": "{{count}} student left it blank",
+    "blank_other": "{{count}} students left it blank"
+  },
+  "results": {
+    "tableTitle": "Marks overview",
+    "tableDescription": "Every student's marks, sorted by class, then name.",
+    "perStudentTitle": "Per-student analysis",
+    "perStudentDescription": "Each student's answers against the key, question by question.",
+    "name": "Name",
+    "class": "Class",
+    "correct": "Correct",
+    "wrong": "Wrong",
+    "blank": "Blank",
+    "rawMark": "Raw mark",
+    "weightedMark": "Mark",
+    "question": "Question",
+    "questionShort": "Q{{n}}",
+    "answer": "Answer",
+    "key": "Key",
+    "factorNote": "Weighting factor ×{{factor}}",
+    "downloadDocx": "Download Word report",
+    "status": {
+      "correct": "Correct",
+      "wrong": "Wrong",
+      "blank": "Blank"
+    }
+  },
+  "report": {
+    "subtitle": "Multiple-choice test report",
+    "summary": "Summary",
+    "breakdown": "Question breakdown",
+    "result": "Result",
+    "footer": "Made with Qoreksiin"
+  },
+  "about": {
+    "statusTitle": "App info",
+    "version": "Version",
+    "platform": "System",
+    "runtime": "Mode",
+    "runtimeDesktop": "Desktop app",
+    "runtimeBrowser": "Browser preview (no desktop features)",
+    "privacy": "All student data is processed and stored on this device only.",
+    "license": "Free software under the GNU AGPL-3.0: you may use, study, change and share it.",
+    "source": "Source code on GitHub",
+    "sister": "Qoreksiin's sibling: Qoreksian, for grading essay answers against a rubric."
+  }
+}

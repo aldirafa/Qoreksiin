@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# testing
+coverage/
+
+# misc
+.DS_Store
+*.pem
+*.log
+.env*
+*.tsbuildinfo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Excel lock files
+~$*

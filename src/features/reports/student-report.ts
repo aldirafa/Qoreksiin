@@ -1,0 +1,184 @@
+import {
+  AlignmentType,
+  BorderStyle,
+  Document,
+  HeadingLevel,
+  Packer,
+  Paragraph,
+  ShadingType,
+  Table,
+  TableCell,
+  TableRow,
+  TextRun,
+  WidthType,
+} from "docx";
+import JSZip from "jszip";
+import type { StudentResult } from "@/types/exam";
+
+/** Text used in the report, already translated. */
+export interface StudentReportLabels {
+  subtitle: string;
+  className: string;
+  summary: string;
+  correct: string;
+  wrong: string;
+  blank: string;
+  rawMark: string;
+  /** Includes the weighting factor when it is not 1, e.g. "Nilai berbobot (×2,5)". */
+  weightedMark: string;
+  breakdown: string;
+  question: string;
+  answer: string;
+  key: string;
+  result: string;
+  status: Record<StudentResult["answers"][number]["status"], string>;
+  footer: string;
+}
+
+const STATUS_COLOR = { correct: "15803D", wrong: "B91C1C", blank: "6B7280" } as const;
+const STATUS_FILL = { correct: "DCFCE7", wrong: "FEE2E2", blank: "F3F4F6" } as const;
+const NO_BORDER = { style: BorderStyle.NONE, size: 0, color: "auto" };
+
+function cell(text: string, opts: { bold?: boolean; color?: string; fill?: string } = {}) {
+  return new TableCell({
+    shading: opts.fill ? { type: ShadingType.CLEAR, color: "auto", fill: opts.fill } : undefined,
+    children: [
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        children: [new TextRun({ text, bold: opts.bold, color: opts.color })],
+      }),
+    ],
+  });
+}
+
+export function buildStudentDocument(result: StudentResult, labels: StudentReportLabels): Document {
+  const summary: [string, number][] = [
+    [labels.correct, result.correct],
+    [labels.wrong, result.wrong],
+    [labels.blank, result.blank],
+    [labels.rawMark, result.rawMark],
+    [labels.weightedMark, result.weightedMark],
+  ];
+
+  return new Document({
+    creator: "Qoreksiin",
+    title: result.name,
+    sections: [
+      {
+        children: [
+          new Paragraph({ text: result.name, heading: HeadingLevel.HEADING_1 }),
+          new Paragraph({
+            spacing: { after: 300 },
+            children: [
+              new TextRun({ text: labels.subtitle, color: "6B7280", italics: true }),
+              ...(result.className
+                ? [
+                    new TextRun({
+                      text: ` · ${labels.className} ${result.className}`,
+                      color: "6B7280",
+                    }),
+                  ]
+                : []),
+            ],
+          }),
+          new Paragraph({ text: labels.summary, heading: HeadingLevel.HEADING_2 }),
+          new Table({
+            width: { size: 50, type: WidthType.PERCENTAGE },
+            borders: {
+              top: NO_BORDER,
+              bottom: NO_BORDER,
+              left: NO_BORDER,
+              right: NO_BORDER,
+              insideHorizontal: NO_BORDER,
+              insideVertical: NO_BORDER,
+            },
+            rows: summary.map(
+              ([label, value]) =>
+                new TableRow({
+                  children: [
+                    new TableCell({ children: [new Paragraph(label)] }),
+                    new TableCell({
+                      children: [
+                        new Paragraph({
+                          children: [new TextRun({ text: String(value), bold: true })],
+                        }),
+                      ],
+                    }),
+                  ],
+                }),
+            ),
+          }),
+          new Paragraph({
+            text: labels.breakdown,
+            heading: HeadingLevel.HEADING_2,
+            spacing: { before: 400, after: 160 },
+          }),
+          new Table({
+            width: { size: 100, type: WidthType.PERCENTAGE },
+            rows: [
+              new TableRow({
+                tableHeader: true,
+                children: [labels.question, labels.answer, labels.key, labels.result].map((h) =>
+                  cell(h, { bold: true, fill: "FFEDD5" }),
+                ),
+              }),
+              ...result.answers.map(
+                (a) =>
+                  new TableRow({
+                    children: [
+                      cell(String(a.questionNumber)),
+                      cell(a.answer || "—"),
+                      cell(a.key),
+                      cell(labels.status[a.status], {
+                        bold: true,
+                        color: STATUS_COLOR[a.status],
+                        fill: STATUS_FILL[a.status],
+                      }),
+                    ],
+                  }),
+              ),
+            ],
+          }),
+          new Paragraph({
+            spacing: { before: 400 },
+            children: [new TextRun({ text: labels.footer, color: "9CA3AF", size: 16 })],
+          }),
+        ],
+      },
+    ],
+  });
+}
+
+export async function studentReportDocx(
+  result: StudentResult,
+  labels: StudentReportLabels,
+): Promise<Blob> {
+  return Packer.toBlob(buildStudentDocument(result, labels));
+}
+
+/**
+ * One .docx per student, zipped. Students of each class go in a folder named after the class
+ * when there is more than one class.
+ */
+export async function studentReportsZip(
+  results: StudentResult[],
+  labels: StudentReportLabels,
+): Promise<Blob> {
+  const zip = new JSZip();
+  const byClass = new Set(results.map((r) => r.className)).size > 1;
+  const used = new Set<string>();
+
+  for (const result of results) {
+    const folder = byClass && result.className ? `${safeName(result.className)}/` : "";
+    let path = `${folder}${safeName(result.name)}.docx`;
+    for (let n = 2; used.has(path); n++) path = `${folder}${safeName(result.name)} (${n}).docx`;
+    used.add(path);
+    zip.file(path, await studentReportDocx(result, labels));
+  }
+
+  return zip.generateAsync({ type: "blob", compression: "DEFLATE" });
+}
+
+function safeName(name: string): string {
+  return name.replace(/[/\\:*?"<>|]+/g, "_").trim() || "_";
+}

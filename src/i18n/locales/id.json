@@ -1,0 +1,124 @@
+{
+  "app": {
+    "name": "Qoreksiin",
+    "tagline": "Koreksi dan analisis ulangan pilihan ganda, langsung di laptop Anda."
+  },
+  "nav": {
+    "grading": "Koreksi",
+    "about": "Tentang"
+  },
+  "settings": {
+    "language": "Bahasa tampilan",
+    "theme": {
+      "toggle": "Ganti tema terang/gelap"
+    }
+  },
+  "common": {
+    "copyImage": "Salin gambar",
+    "copyImageHint": "Salin sebagai gambar, siap ditempel di chat atau dokumen",
+    "copied": "Tersalin",
+    "savedImage": "Gambar disimpan",
+    "copyFailed": "Gagal menyalin"
+  },
+  "grading": {
+    "title": "Koreksi ulangan",
+    "subtitle": "Cocokkan jawaban siswa dengan kunci jawaban, lalu lihat nilai dan soal yang paling sulit.",
+    "startTitle": "Mulai dari file Excel",
+    "startDescription": "Unggah lembar jawaban siswa (.xlsx) yang mengikuti template Qoreksiin. Satu file boleh berisi beberapa kelas.",
+    "loaded": "File berhasil dibaca.",
+    "questions": "Soal",
+    "students": "Siswa",
+    "classes": "Kelas",
+    "answerKey": "Kunci jawaban",
+    "classFilter": "Tampilkan kelas",
+    "allClasses": "Semua kelas",
+    "weightingFactor": "Faktor bobot",
+    "weightingHint": "Nilai berbobot = jumlah benar × faktor bobot, dibulatkan. Contoh: 40 soal dengan faktor 2,5 menghasilkan nilai maksimal 100.",
+    "downloadAll": "Unduh semua laporan Word (.zip)",
+    "zipping": "Menyiapkan laporan…",
+    "zipName": "Laporan siswa",
+    "another": "Ganti file"
+  },
+  "import": {
+    "dropTitle": "Taruh file Excel di sini, atau klik untuk memilih",
+    "dropHint": "Hanya file .xlsx, maksimal 10 MB",
+    "reading": "Membaca file…",
+    "errors": {
+      "tooLarge": "File terlalu besar. Ukuran maksimal {{max}} MB.",
+      "notXlsx": "Hanya file Excel .xlsx yang bisa dibaca.",
+      "unreadable": "File tidak bisa dibaca. Pastikan ini file Excel .xlsx yang valid.",
+      "noSheet": "File Excel ini tidak punya sheet.",
+      "tooFewRows": "Minimal harus ada 3 baris: judul kolom, kunci jawaban, dan setidaknya satu siswa.",
+      "noQuestions": "Tidak ada kolom nomor soal di baris pertama.",
+      "keyMissing": "Kunci jawaban soal nomor {{question}} masih kosong.",
+      "keyInvalid": "Kunci jawaban soal nomor {{question}} adalah \"{{value}}\". Kunci harus salah satu dari A, B, C, D, atau E.",
+      "noStudents": "Belum ada data siswa. Isi nama siswa mulai baris ketiga."
+    }
+  },
+  "template": {
+    "hint": "Belum punya filenya? Unduh template kosong, isi kunci jawaban di baris kedua, lalu satu siswa per baris.",
+    "questionCount": "Jumlah soal",
+    "download": "Unduh template",
+    "fileName": "Template Qoreksiin {{count}} soal.xlsx",
+    "sheetName": "Jawaban",
+    "name": "Nama",
+    "className": "Kelas",
+    "key": "KUNCI",
+    "exampleStudent": "Contoh Siswa (hapus baris ini)",
+    "exampleClass": "VII-A"
+  },
+  "hardest": {
+    "title": "Soal tersulit",
+    "description": "Soal dengan jawaban benar paling sedikit, beserta pilihan jawaban siswa.",
+    "show": "Tampilkan",
+    "ofTotal": "soal dari {{total}}",
+    "correctOf": "{{correct}}/{{total}} benar ({{percent}}%)",
+    "students_one": "{{count}} siswa",
+    "students_other": "{{count}} siswa",
+    "blank_one": "{{count}} siswa tidak menjawab",
+    "blank_other": "{{count}} siswa tidak menjawab"
+  },
+  "results": {
+    "tableTitle": "Rekap nilai",
+    "tableDescription": "Nilai semua siswa, urut per kelas lalu nama.",
+    "perStudentTitle": "Analisis per siswa",
+    "perStudentDescription": "Jawaban tiap siswa dibandingkan dengan kunci, per soal.",
+    "name": "Nama",
+    "class": "Kelas",
+    "correct": "Benar",
+    "wrong": "Salah",
+    "blank": "Kosong",
+    "rawMark": "Skor",
+    "weightedMark": "Nilai",
+    "question": "Soal",
+    "questionShort": "No. {{n}}",
+    "answer": "Jawaban",
+    "key": "Kunci",
+    "factorNote": "Faktor bobot ×{{factor}}",
+    "downloadDocx": "Unduh laporan Word",
+    "status": {
+      "correct": "Benar",
+      "wrong": "Salah",
+      "blank": "Kosong"
+    }
+  },
+  "report": {
+    "subtitle": "Laporan hasil ulangan pilihan ganda",
+    "summary": "Ringkasan",
+    "breakdown": "Rincian per soal",
+    "result": "Hasil",
+    "footer": "Dibuat dengan Qoreksiin"
+  },
+  "about": {
+    "statusTitle": "Info aplikasi",
+    "version": "Versi",
+    "platform": "Sistem",
+    "runtime": "Mode",
+    "runtimeDesktop": "Aplikasi desktop",
+    "runtimeBrowser": "Pratinjau browser (tanpa fitur desktop)",
+    "privacy": "Semua data siswa diproses dan disimpan hanya di perangkat ini.",
+    "license": "Perangkat lunak bebas dengan lisensi GNU AGPL-3.0: boleh dipakai, dipelajari, diubah, dan dibagikan.",
+    "source": "Kode sumber di GitHub",
+    "sister": "Saudara Qoreksiin: Qoreksian, untuk menilai jawaban esai berdasarkan rubrik."
+  }
+}

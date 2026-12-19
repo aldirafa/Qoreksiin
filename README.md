@@ -1,0 +1,104 @@
+# Qoreksiin
+
+Aplikasi desktop untuk membantu guru **mengoreksi dan menganalisis ulangan pilihan ganda** (A–D atau A–E), langsung di laptop guru. Data siswa tidak pernah meninggalkan perangkat.
+
+> **Status:** awal pengembangan (Fase 1). Sudah bisa membaca jawaban dari Excel, menghitung nilai, menampilkan soal tersulit, dan membuat laporan Word per siswa. Lihat [rencana pengembangan](docs/PLAN.md).
+
+_A desktop app that helps teachers check and analyze multiple-choice tests, fully on their own laptop. Early development; see [docs/PLAN.md](docs/PLAN.md) (Indonesian)._
+
+Saudara Qoreksiin: **Qoreksian**, untuk menilai jawaban esai berdasarkan rubrik.
+
+## Fitur
+
+- **Impor dari Excel:** satu file boleh berisi satu kelas atau beberapa kelas sekaligus. Template kosong bisa diunduh dari aplikasi, sesuai jumlah soal.
+- **Koreksi otomatis:** jawaban benar diberi skor 1, jawaban salah dan kosong 0, dengan faktor bobot opsional (misalnya 40 soal × 2,5 = 100).
+- **Rekap nilai** semua siswa, dengan filter per kelas.
+- **Soal tersulit:** soal yang paling sedikit dijawab benar, lengkap dengan siapa memilih opsi apa.
+- **Analisis per siswa:** jawaban dibandingkan dengan kunci, soal demi soal.
+- **Salin sebagai gambar** untuk ditempel di chat atau dokumen, dan **laporan Word** per siswa (satu file, atau semua siswa dalam satu .zip).
+- Bahasa Indonesia dan English, tema terang dan gelap.
+
+## Format file Excel
+
+| Baris  | Kolom A                       | Kolom B (opsional) | Kolom berikutnya     |
+| ------ | ----------------------------- | ------------------ | -------------------- |
+| 1      | `Nama`                        | `Kelas`            | nomor soal: 1, 2, 3… |
+| 2      | label bebas, misalnya `KUNCI` | kosong             | kunci jawaban (A–E)  |
+| 3 dst. | nama siswa                    | kelas siswa        | jawaban siswa        |
+
+Jawaban kosong atau `-` dihitung tidak menjawab. Huruf kecil otomatis dianggap huruf besar.
+
+## Platform
+
+| OS                                | Format installer            |
+| --------------------------------- | --------------------------- |
+| Windows 10/11                     | `.exe` (NSIS), `.msi`       |
+| macOS 11+ (Intel & Apple Silicon) | `.dmg`                      |
+| Linux                             | `.AppImage`, `.deb`, `.rpm` |
+
+### Membuka app yang belum di-sign
+
+Installer belum memakai code signing, jadi sistem operasi akan memberi peringatan:
+
+- **Windows:** saat muncul layar SmartScreen, klik **More info** → **Run anyway**.
+- **macOS:** setelah app dipindah ke folder Applications, buka **Terminal** dan jalankan:
+
+  ```sh
+  xattr -cr "/Applications/Qoreksiin.app"
+  ```
+
+  Tanpa langkah ini macOS akan bilang app "rusak" (_damaged_). Perintah ini hanya menghapus tanda "diunduh dari internet"; lakukan hanya untuk installer dari halaman rilis resmi repo ini.
+
+## Pengembangan
+
+### Prasyarat
+
+- [bun](https://bun.sh) 1.3+
+- [Rust](https://rustup.rs) 1.92+ (stable)
+- Library sistem untuk Tauri: lihat [prasyarat Tauri](https://tauri.app/start/prerequisites/). Di Ubuntu/Debian:
+
+  ```sh
+  sudo apt install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev build-essential
+  ```
+
+### Perintah
+
+```sh
+bun install          # pasang dependency
+bun run app:dev      # jalankan app desktop (hot reload)
+bun run dev          # pratinjau UI saja di browser (http://localhost:1420), tanpa fitur desktop
+bun run check        # lint + typecheck + test
+bun run format       # rapikan kode (Biome)
+bun run app:build    # buat installer untuk OS saat ini
+```
+
+Untuk Rust: `cd src-tauri && cargo fmt && cargo clippy --all-targets -- -D warnings`.
+
+### Struktur
+
+```
+src/                  React + TypeScript (Vite)
+  components/         komponen app yang dipakai ulang (kartu lipat, badge huruf, salin gambar…)
+  components/ui/      komponen dasar shadcn/ui
+  features/
+    import/           membaca Excel, template
+    grading/          penilaian, rekap, soal tersulit, analisis per siswa
+    reports/          laporan Word
+    about/            halaman Tentang
+  i18n/               terjemahan UI (id, en)
+  lib/                tema, simpan file, salin gambar, Tauri
+  types/              tipe data (ujian, lembar jawaban, hasil)
+src-tauri/            backend Rust (Tauri 2)
+docs/PLAN.md          rencana & arsitektur
+```
+
+### CI
+
+- **CI** (`.github/workflows/ci.yml`): lint, typecheck, test, build frontend; `fmt`, `clippy`, dan `test` untuk Rust.
+- **Build installers** (`.github/workflows/build.yml`): jalankan manual dari tab _Actions_ untuk mendapatkan installer Windows/macOS/Linux sebagai artifact, atau push tag `v*` untuk membuat draft release.
+
+## Lisensi
+
+Hak cipta © 2026 [Aldian Hudaya](https://github.com/aldirafa).
+
+Qoreksiin adalah perangkat lunak bebas: Anda boleh menyebarkan dan/atau mengubahnya di bawah ketentuan [GNU Affero General Public License versi 3](LICENSE) yang diterbitkan oleh Free Software Foundation. Program ini disebarkan dengan harapan bermanfaat, tetapi **tanpa jaminan apa pun**. Jika Anda mengubah Qoreksiin lalu menyediakannya untuk orang lain, termasuk lewat jaringan, kode sumber versi ubahan tersebut juga wajib dibuka dengan lisensi yang sama.
