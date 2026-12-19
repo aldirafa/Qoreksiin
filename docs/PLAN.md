@@ -1,6 +1,6 @@
 # Qoreksiin: Rencana Pengembangan
 
-> Status: **Fase 6 selesai** (LJK + OMR offline). Berikutnya: Fase 7.
+> Status: **Fase 7 selesai** (AI online untuk foto bebas). Semua fase rencana awal sudah selesai.
 >
 > Keputusan yang sudah diambil:
 >
@@ -85,8 +85,12 @@ Pendekatan teori tes klasik, seperti ANATES:
 - Sumber: banyak foto sekaligus, PDF dari scanner (pdf.js), dan kamera laptop. Semua diproses di Web Worker.
 - Hasil bacaan diperiksa guru (gambar diluruskan dengan tanda bacaan, siswa, jawaban) sebelum disimpan ke jawaban siswa. Peringatan untuk LJK ujian lain, siswa ganda, dan jawaban lama yang tertimpa.
 
-### Fase 7: AI online untuk foto bebas
+### Fase 7: AI online untuk foto bebas ✅
 
-- Foto lembar jawaban tulisan tangan dibaca oleh model vision online (misalnya Gemini atau model gratis di OpenRouter) dengan API key milik guru, disimpan aman di perangkat.
-- Hasil selalu ditampilkan untuk dicek guru sebelum dinilai.
-- Catatan: Qoreksian sudah menjalankan model vision lokal (llama.cpp). Kalau nanti cukup akurat untuk membaca huruf A–E, jalur offline itu bisa dipakai bersama.
+- Kartu **Baca foto bebas dengan AI** di tab LJK & Foto. Untuk jawaban tulisan tangan, LJK format lain, atau lembar soal yang dilingkari.
+- Penyedia: **Google Gemini** (bawaan `gemini-3.8-flash`, ada kuota gratis), **OpenRouter** (bawaan `openrouter/free`), **Anthropic** (bawaan `claude-opus-5-5`, dengan fallback server-side), dan **OpenAI-compatible** (alamat server sendiri, termasuk Ollama/LM Studio di komputer ini). Model bisa diganti.
+- **API key di keychain sistem** (crate `keyring`): Windows Credential Manager, macOS Keychain, Secret Service di Linux. Key tidak pernah masuk ke webview. Frontend menyusun request tanpa key, lalu perintah Rust `ai_send` menambahkan key dan mengirimnya, hanya ke host milik penyedia itu. Server kustom wajib https, kecuali localhost.
+- **Persetujuan sekali per penyedia** sebelum foto pertama dikirim, dan bisa dicabut.
+- Prompt hanya meminta tanda yang dibuat siswa (bukan mengerjakan soal), dalam JSON. Jawaban ganda dan yang tidak terbaca ditandai. Nama yang terbaca dicocokkan ke daftar siswa (persis, atau sebagian kata bila hanya satu siswa yang cocok).
+- Hasil AI masuk ke daftar periksa yang sama dengan LJK, dengan foto aslinya, dan bisa dicoba lagi bila gagal (misalnya kuota habis).
+- Catatan: Qoreksian sudah menjalankan model vision lokal (llama.cpp). Kalau nanti cukup akurat untuk membaca huruf A–E, jalur offline itu bisa ditambahkan sebagai penyedia.

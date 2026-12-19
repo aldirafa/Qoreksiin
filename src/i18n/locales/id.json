@@ -114,7 +114,7 @@
     "runtime": "Mode",
     "runtimeDesktop": "Aplikasi desktop",
     "runtimeBrowser": "Pratinjau browser (tanpa fitur desktop)",
-    "privacy": "Semua data siswa diproses dan disimpan hanya di perangkat ini.",
+    "privacy": "Semua data siswa diproses dan disimpan hanya di perangkat ini. Pengecualiannya hanya kalau Anda memakai fitur baca foto dengan AI: foto dikirim ke layanan AI yang Anda pilih, setelah Anda setujui.",
     "license": "Perangkat lunak bebas dengan lisensi GNU AGPL-3.0: boleh dipakai, dipelajari, diubah, dan dibagikan.",
     "source": "Kode sumber di GitHub",
     "sister": "Saudara Qoreksiin: Qoreksian, untuk menilai jawaban esai berdasarkan rubrik."
@@ -225,7 +225,7 @@
       "label": "Tampilan ujian",
       "answers": "Jawaban",
       "results": "Hasil",
-      "ljk": "LJK"
+      "ljk": "LJK & Foto"
     },
     "notReady": "Hasil belum bisa dihitung",
     "goToAnswers": "Buka tab Jawaban",
@@ -501,11 +501,68 @@
     "flag": {
       "faint": "samar",
       "multiple": "ganda",
-      "ok": "jelas"
+      "ok": "jelas",
+      "unclear": "tidak terbaca"
     },
     "allClear": "Semua jawaban terbaca jelas.",
     "showGrid": "Periksa per soal",
     "hideGrid": "Sembunyikan per soal",
     "questionAnswer": "Jawaban soal {{q}}"
+  },
+  "ai": {
+    "title": "Baca foto bebas dengan AI",
+    "description": "Untuk jawaban tulisan tangan, LJK format lain, atau lembar soal yang dilingkari. Foto dikirim ke layanan AI pilihan Anda dengan API key milik Anda sendiri.",
+    "desktopOnly": "Fitur ini hanya ada di aplikasi desktop Qoreksiin, karena API key disimpan di keychain komputer.",
+    "provider": "Layanan AI",
+    "model": "Model",
+    "modelPlaceholder": "mis. gpt-4.1-mini atau llava",
+    "baseUrl": "Alamat server",
+    "hint": {
+      "gemini": "Google AI Studio memberi kuota gratis harian. Cukup masuk dengan akun Google lalu buat API key.",
+      "openrouter": "Satu key untuk banyak model. Model \"openrouter/free\" memilih model gratis yang bisa membaca gambar.",
+      "anthropic": "Claude sangat akurat membaca tulisan tangan, tetapi berbayar per pemakaian.",
+      "custom": "Server apa pun yang mengikuti format OpenAI: OpenAI, Groq, atau server di komputer ini seperti Ollama dan LM Studio. Model harus bisa membaca gambar."
+    },
+    "key": "API key",
+    "keyOptional": "API key (kalau server memintanya)",
+    "keyPlaceholder": "Tempel API key di sini",
+    "keySave": "Simpan key",
+    "keySaved": "API key tersimpan di keychain komputer ini.",
+    "keyDelete": "Hapus key",
+    "keyPrivacy": "Key disimpan di keychain sistem (Windows Credential Manager, macOS Keychain, atau Secret Service di Linux) dan hanya dikirim ke layanan ini.",
+    "getKey": "Dapatkan API key",
+    "done": "Selesai",
+    "summary": "{{provider}} · {{model}} · key tersimpan",
+    "change": "Ubah",
+    "consentTitle": "Izinkan foto dikirim ke {{provider}}?",
+    "consentText": "Foto lembar jawaban, termasuk nama siswa yang tertulis di sana, akan dikirim ke {{provider}} untuk dibaca. Layanan itu tunduk pada kebijakan privasinya sendiri. Fitur LJK di atas tetap sepenuhnya offline. Persetujuan ini bisa dicabut kapan saja.",
+    "consentAgree": "Saya setuju, pakai {{provider}}",
+    "consentGiven": "Anda sudah mengizinkan foto dikirim ke {{provider}}.",
+    "consentRevoke": "Cabut izin",
+    "pickFiles": "Pilih foto atau PDF untuk dibaca AI",
+    "dropTitle": "Tarik foto ke sini untuk dibaca AI",
+    "dropHint": "Satu foto atau satu halaman PDF untuk satu siswa. Foto yang terang dan tegak memberi hasil terbaik.",
+    "reading": "Sedang dibaca {{provider}}…",
+    "readBy": "Dibaca {{provider}}",
+    "matchedName": "Cocok lewat nama",
+    "readName": "Nama terbaca: {{name}}.",
+    "noName": "Nama tidak terbaca, pilih siswanya.",
+    "checkAll": "AI bisa salah baca: cocokkan dengan fotonya.",
+    "retry": "Coba lagi",
+    "error": {
+      "desktopOnly": "Hanya tersedia di aplikasi desktop.",
+      "noKey": "API key belum disimpan untuk layanan ini.",
+      "badKey": "API key tidak valid.",
+      "badUrl": "Alamat server tidak diizinkan. Gunakan https://, atau http:// hanya untuk server di komputer ini.",
+      "keychain": "Keychain komputer tidak bisa dibuka. Di Linux, pastikan GNOME Keyring atau KWallet berjalan.",
+      "network": "Tidak bisa tersambung. Periksa koneksi internet.",
+      "timeout": "Layanan terlalu lama menjawab. Coba lagi.",
+      "auth": "API key ditolak. Periksa atau ganti key-nya.",
+      "rateLimit": "Batas pemakaian tercapai (biasanya kuota gratis). Tunggu sebentar, lalu coba lagi.",
+      "model": "Model tidak ditemukan atau tidak bisa membaca gambar. Periksa nama modelnya.",
+      "refusal": "Layanan menolak membaca foto ini.",
+      "server": "Layanan AI mengembalikan galat.",
+      "badReply": "Jawaban AI tidak bisa dibaca. Coba lagi atau pakai model lain."
+    }
   }
 }

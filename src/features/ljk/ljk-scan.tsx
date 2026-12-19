@@ -4,7 +4,9 @@ import {
   CircleCheck,
   ImageUp,
   LoaderCircle,
+  RotateCw,
   ScanLine,
+  Sparkles,
   Trash2,
   TriangleAlert,
 } from "lucide-react";
@@ -23,19 +25,33 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { AiPhotoCard } from "@/features/ai/ai-photo-card";
+import { readPhotoWithAi } from "@/features/ai/client";
+import type { AnswerFlag } from "@/features/ai/prompt";
+import { AiError, type AiProvider, PROVIDERS } from "@/features/ai/providers";
+import { type AiSettings, loadAiSettings, saveAiSettings } from "@/features/ai/settings";
 import { AnswerGrid, AnswerStringInput } from "@/features/exams/answer-inputs";
 import { classNamesOf, isOption } from "@/features/exams/document";
 import { cn } from "@/lib/utils";
 import type { ExamDocument } from "@/types/exam";
 import { ANSWERS, bubbleCenter, MAX_SHEET_QUESTIONS, PAGE } from "./layout";
 import type { MarkFlag } from "./omr";
-import { applyReadings, hasAnswers, matchReading, type SheetMatch } from "./sheets";
+import {
+  applyReadings,
+  findStudentByName,
+  hasAnswers,
+  matchReading,
+  type SheetMatch,
+} from "./sheets";
 import {
   grayToUrl,
+  imageFileJpeg,
   imageFilePage,
   isPdf,
+  type Jpeg,
   OmrReader,
   type PageImage,
+  pageJpeg,
   pdfPages,
   videoFramePage,
 } from "./sources";
@@ -47,12 +63,21 @@ const NONE = "\u0000none";
 export interface ScanItem {
   key: number;
   label: string;
+  /** Read by the offline LJK reader, or by an online AI from a free-form photo. */
+  source: "omr" | "ai";
+  provider?: AiProvider;
   status: "reading" | "read" | "failed";
-  failure?: "noMarkers" | "orientation" | "unreadable";
+  /** i18n key of the reason it failed, and the service's own words when there are any. */
+  failure?: string;
+  failureDetail?: string;
   previewUrl?: string;
+  /** The photo sent to the AI, kept to try again. */
+  photo?: Jpeg;
   match?: SheetMatch;
   absen?: number | null;
-  flags: MarkFlag[];
+  /** Name the AI read from the photo. */
+  readName?: string | null;
+  flags: (MarkFlag | AnswerFlag)[];
   /** Sheet to fill, NEW for a new student, NONE while not chosen. */
   target: string;
   newName: string;
@@ -111,7 +136,7 @@ export function LjkScanCard({
     reader.current ??= new OmrReader();
     const { reading, preview } = await reader.current.read(page, questionCount, optionCount);
     if (!reading.ok) {
-      update(key, { status: "failed", failure: reading.reason });
+      update(key, { status: "failed", failure: `ljk.failure.${reading.reason}` });
       return;
     }
     const { doc: current, blankClass: cls } = latest.current;
@@ -133,13 +158,14 @@ export function LjkScanCard({
     });
   };
 
-  const addPage = (label: string): number => {
+  const addPage = (label: string, source: ScanItem["source"] = "omr"): number => {
     const key = nextKey.current++;
     setItems((list) => [
       ...list,
       {
         key,
         label,
+        source,
         status: "reading",
         flags: [],
         target: NONE,
@@ -165,7 +191,7 @@ export function LjkScanCard({
             for await (const page of pdfPages(file)) await readPage(page, addPage(page.label));
           } catch {
             const key = addPage(file.name);
-            update(key, { status: "failed", failure: "unreadable" });
+            update(key, { status: "failed", failure: "ljk.failure.unreadable" });
           }
         });
       } else {
@@ -174,7 +200,7 @@ export function LjkScanCard({
           try {
             await readPage(await imageFilePage(file), key);
           } catch {
-            update(key, { status: "failed", failure: "unreadable" });
+            update(key, { status: "failed", failure: "ljk.failure.unreadable" });
           }
         });
       }
@@ -187,6 +213,84 @@ export function LjkScanCard({
     const key = addPage(t("ljk.cameraShot", { n }));
     const page = videoFramePage(video, "");
     enqueue(() => readPage(page, key));
+  };
+
+  const [aiSettings, setAiSettings] = useState<AiSettings>(() => loadAiSettings());
+  const changeAiSettings = (next: AiSettings) => {
+    setAiSettings(next);
+    saveAiSettings(next);
+  };
+  const latestAi = useRef(aiSettings);
+  latestAi.current = aiSettings;
+
+  const readWithAi = async (photo: Jpeg, key: number) => {
+    const settings = latestAi.current;
+    update(key, {
+      status: "reading",
+      provider: settings.provider,
+      previewUrl: photo.dataUrl,
+      photo,
+    });
+    try {
+      const r = await readPhotoWithAi(settings, photo.base64, questionCount, optionCount);
+      const { doc: current, blankClass: cls } = latest.current;
+      const id = r.name ? findStudentByName(current, r.name, r.className) : null;
+      update(key, {
+        status: "read",
+        match: id ? { kind: "student", sheetId: id, via: "name" } : undefined,
+        readName: r.name,
+        flags: r.flags,
+        answers: r.answers,
+        target: id ?? (r.name ? NEW : NONE),
+        newName: r.name ?? t("ljk.scanName", { n: key }),
+        newClass: r.className ?? cls,
+      });
+    } catch (e) {
+      update(key, {
+        status: "failed",
+        failure: `ai.error.${e instanceof AiError ? e.code : "server"}`,
+        failureDetail: e instanceof AiError ? e.detail : String(e),
+      });
+    }
+  };
+
+  const addAiFiles = (files: File[]) => {
+    setSaved(null);
+    for (const file of files) {
+      if (isPdf(file)) {
+        enqueue(async () => {
+          try {
+            for await (const page of pdfPages(file)) {
+              await readWithAi(pageJpeg(page), addPage(page.label, "ai"));
+            }
+          } catch {
+            update(addPage(file.name, "ai"), {
+              status: "failed",
+              failure: "ljk.failure.unreadable",
+            });
+          }
+        });
+      } else {
+        const key = addPage(file.name, "ai");
+        enqueue(async () => {
+          let photo: Jpeg;
+          try {
+            photo = await imageFileJpeg(file);
+          } catch {
+            update(key, { status: "failed", failure: "ljk.failure.unreadable" });
+            return;
+          }
+          await readWithAi(photo, key);
+        });
+      }
+    }
+  };
+
+  const retry = (item: ScanItem) => {
+    const photo = item.photo;
+    if (!photo) return;
+    update(item.key, { status: "reading", failure: undefined, failureDetail: undefined });
+    enqueue(() => readWithAi(photo, item.key));
   };
 
   const onDrop = (e: DragEvent) => {
@@ -332,6 +436,13 @@ export function LjkScanCard({
         </CardContent>
       </Card>
 
+      <AiPhotoCard
+        settings={aiSettings}
+        onSettingsChange={changeAiSettings}
+        onFiles={addAiFiles}
+        disabled={questionCount === 0 ? t("ljk.noQuestions") : null}
+      />
+
       {items.length > 0 && (
         <Card>
           <CardHeader className="flex flex-wrap items-start justify-between gap-3">
@@ -366,6 +477,7 @@ export function LjkScanCard({
                 items={items}
                 onChange={(patch) => update(item.key, patch)}
                 onRemove={() => setItems((list) => list.filter((it) => it.key !== item.key))}
+                onRetry={() => retry(item)}
               />
             ))}
           </CardContent>
@@ -461,12 +573,14 @@ function ScanRow({
   items,
   onChange,
   onRemove,
+  onRetry,
 }: {
   item: ScanItem;
   doc: ExamDocument;
   items: ScanItem[];
   onChange: (patch: Partial<ScanItem>) => void;
   onRemove: () => void;
+  onRetry: () => void;
 }) {
   const { t } = useTranslation();
   const [large, setLarge] = useState(false);
@@ -505,10 +619,21 @@ function ScanRow({
             )}
           >
             {item.status === "reading"
-              ? t("ljk.reading")
-              : t(`ljk.failure.${item.failure ?? "unreadable"}`)}
+              ? item.source === "ai" && item.provider
+                ? t("ai.reading", { provider: PROVIDERS[item.provider].label })
+                : t("ljk.reading")
+              : t(item.failure ?? "ljk.failure.unreadable")}
           </span>
+          {item.failureDetail && (
+            <span className="line-clamp-2 text-muted-foreground text-xs">{item.failureDetail}</span>
+          )}
         </div>
+        {item.status === "failed" && item.photo && (
+          <Button variant="outline" className="h-11" onClick={onRetry}>
+            <RotateCw />
+            {t("ai.retry")}
+          </Button>
+        )}
         {item.status === "failed" && (
           <Button
             variant="ghost"
@@ -536,19 +661,33 @@ function ScanRow({
         )}
       >
         {item.previewUrl && <img src={item.previewUrl} alt="" className="block w-full" />}
-        <ReadingOverlay
-          answers={item.answers}
-          flags={item.flags}
-          optionCount={doc.rules.optionCount}
-        />
+        {item.source === "omr" && (
+          <ReadingOverlay
+            answers={item.answers}
+            flags={item.flags}
+            optionCount={doc.rules.optionCount}
+          />
+        )}
       </button>
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="truncate font-medium text-sm">{item.label}</span>
+          {item.source === "ai" && item.provider && (
+            <Badge variant="secondary">
+              <Sparkles className="size-3" aria-hidden />
+              {t("ai.readBy", { provider: PROVIDERS[item.provider].label })}
+            </Badge>
+          )}
           {item.match?.kind === "student" && (
             <Badge variant="success">
-              {t(item.match.via === "code" ? "ljk.matchedCode" : "ljk.matchedAbsen")}
+              {t(
+                item.match.via === "code"
+                  ? "ljk.matchedCode"
+                  : item.match.via === "name"
+                    ? "ai.matchedName"
+                    : "ljk.matchedAbsen",
+              )}
             </Badge>
           )}
           {item.absen != null && (
@@ -613,6 +752,12 @@ function ScanRow({
           )}
         </div>
 
+        {item.source === "ai" && (
+          <p className="text-muted-foreground text-sm">
+            {item.readName ? t("ai.readName", { name: item.readName }) : t("ai.noName")}{" "}
+            {t("ai.checkAll")}
+          </p>
+        )}
         <AnswerStringInput
           answers={item.answers}
           onChange={(answers) => onChange({ answers })}
@@ -669,7 +814,7 @@ function ReadingOverlay({
   optionCount,
 }: {
   answers: string[];
-  flags: MarkFlag[];
+  flags: (MarkFlag | AnswerFlag)[];
   optionCount: 4 | 5;
 }) {
   const r = ANSWERS.diameter / 2 + 0.6;

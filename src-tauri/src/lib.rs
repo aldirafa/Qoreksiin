@@ -1,3 +1,5 @@
+mod ai;
+
 use serde::Serialize;
 use tauri_plugin_sql::{Migration, MigrationKind};
 
@@ -55,7 +57,13 @@ pub fn run() {
                 .add_migrations(DATABASE_URL, migrations())
                 .build(),
         )
-        .invoke_handler(tauri::generate_handler![app_info])
+        .invoke_handler(tauri::generate_handler![
+            app_info,
+            ai::ai_key_status,
+            ai::ai_key_save,
+            ai::ai_key_delete,
+            ai::ai_send
+        ])
         .run(tauri::generate_context!())
         .expect("error while running Qoreksiin");
 }

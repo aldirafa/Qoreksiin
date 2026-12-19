@@ -150,3 +150,51 @@ export function grayToUrl(image: { width: number; height: number; data: Uint8Arr
   ctx.putImageData(out, 0, 0);
   return canvas.toDataURL("image/jpeg", 0.8);
 }
+
+/** A photo prepared for an online AI: JPEG, at most `AI_MAX_SIDE` pixels on the long side. */
+export interface Jpeg {
+  base64: string;
+  dataUrl: string;
+}
+
+/** Enough to read handwriting, small enough to upload quickly. */
+const AI_MAX_SIDE = 1600;
+
+function canvasJpeg(canvas: HTMLCanvasElement): Jpeg {
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+  return { dataUrl, base64: dataUrl.slice(dataUrl.indexOf(",") + 1) };
+}
+
+export async function imageFileJpeg(file: File): Promise<Jpeg> {
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  try {
+    const { width, height } = scaled(bitmap.width, bitmap.height, AI_MAX_SIDE);
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("No 2D canvas");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    return canvasJpeg(canvas);
+  } finally {
+    bitmap.close();
+  }
+}
+
+/** A rendered PDF page as JPEG, scaled down for the AI. */
+export function pageJpeg(page: PageImage): Jpeg {
+  const full = document.createElement("canvas");
+  full.width = page.width;
+  full.height = page.height;
+  full
+    .getContext("2d")
+    ?.putImageData(new ImageData(new Uint8ClampedArray(page.rgba), page.width, page.height), 0, 0);
+  const { width, height } = scaled(page.width, page.height, AI_MAX_SIDE);
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  canvas.getContext("2d")?.drawImage(full, 0, 0, width, height);
+  return canvasJpeg(canvas);
+}
