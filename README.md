@@ -10,7 +10,9 @@ Saudara Qoreksiin: **Qoreksian**, untuk menilai jawaban esai berdasarkan rubrik.
 
 ## Fitur
 
-- **Impor dari Excel:** satu file boleh berisi satu kelas atau beberapa kelas sekaligus. Template kosong bisa diunduh dari aplikasi, sesuai jumlah soal.
+- **Impor dari Excel:** satu file boleh berisi satu kelas atau beberapa kelas sekaligus. Template kosong bisa diunduh dari aplikasi, sesuai jumlah soal. Baris yang bermasalah (kunci kosong, jawaban bukan A–E, nama kosong) tidak ditolak, tapi ditandai supaya bisa dibetulkan langsung di aplikasi.
+- **Ketik jawaban manual:** kunci dan jawaban tiap siswa diketik sebagai deret huruf (`ABCDA-BC`, `-` untuk kosong), dengan kotak per soal untuk mengecek. Enter lanjut ke siswa berikutnya.
+- **Ujian tersimpan otomatis** di komputer (SQLite) dan bisa dibuka lagi kapan saja. Ujian juga bisa disimpan sebagai file `.qoreksiin` untuk cadangan, pindah laptop, atau dibagikan ke guru lain.
 - **Aturan penilaian yang bisa diatur:** default benar 1, salah dan kosong 0, lalu diskalakan ke rentang nilai (misalnya 0–100). Tersedia preset +4/−1/0, koreksi tebakan, dan +1/−1/0, atau poin buatan sendiri yang bisa disimpan. Bobot bisa diatur per soal.
 - **KKM opsional:** status tuntas/belum tuntas, plus ringkasan rata-rata, nilai tertinggi, dan terendah.
 - **Rekap nilai** semua siswa, dengan filter per kelas.

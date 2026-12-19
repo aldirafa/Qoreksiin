@@ -5,7 +5,7 @@ import { BrandMark } from "@/components/brand-mark";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type AppInfo, getAppInfo, inDesktop } from "@/lib/tauri";
 
-export const REPO_URL = "https://github.com/aldirafa/qoreksiin";
+export const REPO_URL = "https://github.com/aldirafa/Qoreksiin";
 
 export function AboutPage() {
   const { t } = useTranslation();

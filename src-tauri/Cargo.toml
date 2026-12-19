@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Multiple-choice test checking and item analysis for teachers"
 authors = ["Aldian Hudaya"]
 license = "AGPL-3.0-only"
-repository = "https://github.com/aldirafa/qoreksiin"
+repository = "https://github.com/aldirafa/Qoreksiin"
 edition = "2024"
 rust-version = "1.92"
 publish = false
@@ -24,6 +24,7 @@ serde_json = "1"
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
 tauri-plugin-opener = "2"
+tauri-plugin-sql = { version = "2.6.0", features = ["sqlite"] }
 
 [profile.release]
 codegen-units = 1

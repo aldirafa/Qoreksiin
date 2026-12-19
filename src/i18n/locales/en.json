@@ -23,9 +23,8 @@
   "grading": {
     "title": "Check a test",
     "subtitle": "Match students' answers against the answer key, then see marks and the hardest questions.",
-    "startTitle": "Start from an Excel file",
-    "startDescription": "Upload the students' answers (.xlsx) in the Qoreksiin template. One file may hold several classes.",
-    "loaded": "File read successfully.",
+    "startTitle": "Start checking",
+    "startDescription": "Upload the students' answer sheet (.xlsx) in the Qoreksiin template, type the answers in, or open a test file. One test can hold several classes.",
     "questions": "Questions",
     "students": "Students",
     "classes": "Classes",
@@ -34,8 +33,7 @@
     "allClasses": "All classes",
     "downloadAll": "Download all Word reports (.zip)",
     "zipping": "Preparing reports…",
-    "zipName": "Student reports",
-    "another": "Use another file"
+    "zipName": "Student reports"
   },
   "import": {
     "dropTitle": "Drop an Excel file here, or click to choose one",
@@ -47,10 +45,7 @@
       "unreadable": "The file could not be read. Make sure it is a valid Excel .xlsx file.",
       "noSheet": "This workbook has no sheets.",
       "tooFewRows": "There must be at least 3 rows: column headers, the answer key, and at least one student.",
-      "noQuestions": "The first row has no question-number columns.",
-      "keyMissing": "The answer key for question {{question}} is empty.",
-      "keyInvalid": "The answer key for question {{question}} is \"{{value}}\". It must be one of A, B, C, D or E.",
-      "noStudents": "There are no students yet. Enter student names from the third row on."
+      "noQuestions": "The first row has no question-number columns."
     }
   },
   "template": {
@@ -194,6 +189,81 @@
       "noWeight": "At least one question needs a weight above 0.",
       "passingMark": "The pass mark must be within the mark range.",
       "keyBeyondOptions": "The key of question {{question}} is E, so this test uses options A–E."
+    }
+  },
+  "exams": {
+    "untitled": "Untitled test",
+    "unnamed": "Student in row {{row}}",
+    "manualTitle": "Type answers by hand",
+    "manualHint": "No Excel needed: type the key, then each student's answers as letters such as ABCDA-BC.",
+    "manualStart": "Start typing",
+    "openFileTitle": "Open a test file",
+    "openFileHint": "A .qoreksiin file from another computer or another teacher.",
+    "openFile": "Choose a .qoreksiin file",
+    "fileErrors": {
+      "notExamFile": "This is not a Qoreksiin test file.",
+      "newerVersion": "This file was made by a newer version of Qoreksiin. Update the app first.",
+      "invalid": "This test file is damaged or incomplete.",
+      "tooLarge": "The file is too large."
+    },
+    "savedTitle": "Saved tests",
+    "savedDescription": "Saved automatically on this computer. Click one to open it again.",
+    "savedEmpty": "No saved tests yet. Tests you open or type will appear here.",
+    "summaryCounts": "{{questions}} questions, {{students}} students",
+    "exportFile": "Save as file",
+    "exportNamed": "Save {{title}} as a file",
+    "remove": "Delete",
+    "removeNamed": "Delete {{title}}",
+    "confirmRemove": "Yes, delete",
+    "cancel": "Cancel",
+    "close": "Close",
+    "saveState": {
+      "saved": "Saved automatically",
+      "saving": "Saving…",
+      "failed": "Could not save"
+    },
+    "tabs": {
+      "label": "Test view",
+      "answers": "Answers",
+      "results": "Results"
+    },
+    "notReady": "Results can't be worked out yet",
+    "goToAnswers": "Open the Answers tab",
+    "infoTitle": "Test details",
+    "infoDescription": "The title, subject and date appear in the test list and in file names.",
+    "examTitle": "Test title",
+    "subject": "Subject",
+    "subjectPlaceholder": "e.g. Science",
+    "date": "Date",
+    "questionCount": "Number of questions",
+    "applyCount": "Change to {{count}} questions",
+    "applyCountLosing": "Change and clear questions {{questions}}",
+    "keyDescription": "Type the whole key as one string (e.g. ABCDA), or fill in the boxes below.",
+    "keyString": "Answer key as a string of letters",
+    "keyCell": "Key for question {{question}}",
+    "studentsTitle_one": "Student answers ({{count}})",
+    "studentsTitle_other": "Student answers ({{count}})",
+    "studentsDescription": "Type answers as letters, one per question; use - for a blank. Press Enter to go to the next student. Open the arrow to check question by question.",
+    "studentName": "Name of the student in row {{row}}",
+    "studentClass": "Class of the student in row {{row}}",
+    "studentAnswers": "Answers of {{name}}",
+    "answerCell": "{{name}}'s answer to question {{question}}",
+    "toggleGrid": "Check {{name}}'s answers one by one",
+    "removeStudent": "Remove {{name}}",
+    "addStudent": "Add student",
+    "blockingTitle": "Complete these before marks can be worked out",
+    "warningsTitle_one": "{{count}} thing to check",
+    "warningsTitle_other": "{{count}} things to check",
+    "moreIssues_one": "and {{count}} more; see the yellow marks in the student list.",
+    "moreIssues_other": "and {{count}} more; see the yellow marks in the student list.",
+    "issues": {
+      "noQuestions": "The test has no questions yet.",
+      "keyMissing": "The key for question {{questions}} is still empty.",
+      "keyInvalid": "The key for question {{question}} is \"{{value}}\". It must be A, B, C, D or E.",
+      "noStudents": "No student answers yet.",
+      "noName": "The student in row {{row}} has no name.",
+      "duplicateName": "The name \"{{name}}\" (row {{row}}) is already in the same class.",
+      "answerInvalid": "Row {{row}}, question {{question}}: \"{{value}}\" is not an option A–E and counts as wrong."
     }
   }
 }
