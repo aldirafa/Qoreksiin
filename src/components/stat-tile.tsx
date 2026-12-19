@@ -5,10 +5,13 @@ export function StatTile({
   label,
   value,
   icon: Icon,
+  hint,
   className,
 }: {
   label: string;
   value: string | number;
+  /** Small text under the value. */
+  hint?: string;
   icon?: LucideIcon;
   className?: string;
 }) {
@@ -19,6 +22,7 @@ export function StatTile({
         {label}
       </span>
       <span className="font-semibold text-2xl tabular-nums">{value}</span>
+      {hint && <span className="text-muted-foreground text-xs">{hint}</span>}
     </div>
   );
 }

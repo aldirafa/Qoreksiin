@@ -196,4 +196,16 @@ describe("App", () => {
     await userEvent.upload(fileInput(container, ".qoreksiin"), new File(["{}"], "lain.qoreksiin"));
     expect(await screen.findByText("Ini bukan file ujian Qoreksiin.")).toBeInTheDocument();
   });
+
+  it("shows the item analysis of the results", async () => {
+    const { container } = renderApp();
+    await uploadWorkbook(container);
+
+    await userEvent.click(screen.getByRole("button", { name: /Analisis butir soal \(ABS\)/ }));
+    expect(screen.getByText(/Hanya 2 siswa/)).toBeInTheDocument();
+    expect(screen.getByText("Reliabilitas KR-20")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Lihat sebaran jawaban soal 2" }));
+    expect(screen.getByText("1 siswa (50%) · atas 0, bawah 1")).toBeInTheDocument();
+  });
 });

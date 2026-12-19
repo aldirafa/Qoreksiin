@@ -265,5 +265,114 @@
       "duplicateName": "Nama \"{{name}}\" (baris {{row}}) sudah ada di kelas yang sama.",
       "answerInvalid": "Baris {{row}}, soal {{question}}: \"{{value}}\" bukan pilihan A–E, dihitung salah."
     }
+  },
+  "analysis": {
+    "title": "Analisis butir soal (ABS)",
+    "reportTitle": "Analisis Butir Soal",
+    "fileName": "ABS",
+    "footer": "Dibuat dengan Qoreksiin. Analisis memakai teori tes klasik.",
+    "noteTitle": "Catatan",
+    "fewStudents": "Hanya {{count}} siswa. Hasil analisis kurang stabil; sebaiknya dianalisis dengan minimal 10 siswa, idealnya 30 atau lebih.",
+    "summaryTitle": "Ringkasan rekomendasi",
+    "itemsTitle": "Analisis per butir soal",
+    "itemsSheet": "Butir soal",
+    "optionsTitle": "Sebaran jawaban dan efektivitas pengecoh",
+    "optionsSheet": "Pengecoh",
+    "criteriaTitle": "Kriteria yang dipakai",
+    "groups27": "{{count}} siswa (27%)",
+    "groupsHalves": "{{count}} siswa (50%, kelas kecil)",
+    "groups27Short": "siswa per kelompok, 27%",
+    "groupsHalvesShort": "siswa per kelompok, 50%",
+    "sdHint": "simpangan baku {{sd}}",
+    "countsLine": "{{accept}} diterima, {{revise}} direvisi, {{discard}} dibuang",
+    "reliabilityBadge": "Reliabilitas {{level}}",
+    "preparing": "Menyiapkan…",
+    "download": {
+      "xlsx": "Unduh Excel",
+      "docx": "Unduh Word",
+      "pdf": "Unduh PDF"
+    },
+    "toggleOptions": "Lihat sebaran jawaban soal {{question}}",
+    "optionLine": "{{count}} siswa ({{percent}}%) · atas {{upper}}, bawah {{lower}}",
+    "blankLine": "Kosong: {{blank}} · jawaban di luar pilihan: {{invalid}}",
+    "facts": {
+      "exam": "Ujian",
+      "subject": "Mata pelajaran",
+      "date": "Tanggal",
+      "class": "Kelas",
+      "allClasses": "Semua kelas",
+      "students": "Jumlah siswa",
+      "questions": "Jumlah soal",
+      "groups": "Kelompok atas/bawah",
+      "mean": "Rata-rata benar",
+      "sd": "Simpangan baku",
+      "kr20": "Reliabilitas KR-20",
+      "kr21": "Reliabilitas KR-21"
+    },
+    "columns": {
+      "recommendation": "Rekomendasi",
+      "count": "Jumlah",
+      "questions": "Nomor soal",
+      "question": "No.",
+      "key": "Kunci",
+      "correct": "Benar",
+      "blank": "Kosong",
+      "p": "Kesukaran (p)",
+      "difficulty": "Kategori p",
+      "d": "Daya beda (D)",
+      "discrimination": "Kategori D",
+      "rpbis": "r pbis",
+      "notes": "Catatan",
+      "option": "Opsi",
+      "chosen": "Dipilih",
+      "percent": "%",
+      "upper": "Atas",
+      "lower": "Bawah",
+      "status": "Status",
+      "keyMark": "Kunci"
+    },
+    "difficulty": {
+      "hard": "Sukar",
+      "medium": "Sedang",
+      "easy": "Mudah"
+    },
+    "discrimination": {
+      "excellent": "Baik sekali",
+      "good": "Baik",
+      "fair": "Cukup",
+      "poor": "Jelek",
+      "negative": "Negatif"
+    },
+    "recommendation": {
+      "accept": "Diterima",
+      "revise": "Direvisi",
+      "discard": "Dibuang"
+    },
+    "distractor": {
+      "works": "Berfungsi",
+      "rarelyChosen": "Kurang dipilih (< 5%)",
+      "attractsUpper": "Lebih banyak dipilih kelompok atas"
+    },
+    "reliability": {
+      "high": "tinggi",
+      "fair": "cukup",
+      "low": "rendah"
+    },
+    "reasons": {
+      "fairDiscrimination": "daya beda baru cukup",
+      "tooHard": "terlalu sukar",
+      "tooEasy": "terlalu mudah",
+      "distractors": "pengecoh {{options}} perlu diganti"
+    },
+    "criteria": {
+      "scoring": "Setiap soal dihitung benar (1) atau salah (0); sistem poin dan bobot di aturan penilaian tidak dipakai.",
+      "groups27": "Kelompok atas dan bawah: 27% siswa dengan jumlah benar tertinggi dan terendah.",
+      "groupsHalves": "Kelompok atas dan bawah: siswa kurang dari 30, jadi dibagi dua (50% atas, 50% bawah).",
+      "difficulty": "Kesukaran p = benar ÷ jumlah siswa: sukar < 0,30; sedang 0,30–0,70; mudah > 0,70.",
+      "discrimination": "Daya beda D = p kelompok atas − p kelompok bawah: baik sekali ≥ 0,40; baik 0,30–0,39; cukup 0,20–0,29; jelek 0,00–0,19; negatif < 0.",
+      "distractors": "Pengecoh berfungsi bila dipilih minimal 5% siswa dan tidak lebih banyak dipilih kelompok atas daripada kelompok bawah.",
+      "recommendation": "Diterima: D ≥ 0,30, p 0,30–0,70 (0,20–0,80 bila D ≥ 0,40), dan semua pengecoh berfungsi. Dibuang: D < 0,20. Selain itu direvisi.",
+      "reliability": "Reliabilitas KR-20/KR-21: tinggi ≥ 0,70; cukup 0,50–0,69; rendah < 0,50."
+    }
   }
 }
