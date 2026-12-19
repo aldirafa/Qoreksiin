@@ -9,7 +9,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ItemAnalysisSection } from "@/features/analysis/item-analysis-section";
 import { classNamesOf } from "@/features/exams/document";
+import { useDateFormat } from "@/lib/format";
 import { FILE_TYPES, saveFile } from "@/lib/save-file";
 import type { Exam, ScoringRules } from "@/types/exam";
 import { HardestQuestions } from "./hardest-questions";
@@ -26,14 +28,14 @@ const ALL_CLASSES = "__all__";
 /** Marks, statistics and reports of a checked exam. */
 export function ResultsView({
   exam,
-  title,
+  info,
   rules,
   draft,
   onRulesChange,
 }: {
   exam: Exam;
-  /** Exam title, used in file names. */
-  title: string;
+  /** Exam details, used in reports and file names. */
+  info: { title: string; subject: string; date: string };
   /** Last valid rules, used for the results. */
   rules: ScoringRules;
   /** Rules as the teacher is editing them; may be invalid while they type. */
@@ -44,6 +46,8 @@ export function ResultsView({
   const [classFilter, setClassFilter] = useState(ALL_CLASSES);
   const [zipping, setZipping] = useState(false);
   const labels = useStudentReportLabels(rules);
+  const formatDate = useDateFormat();
+  const title = info.title.trim() || t("exams.untitled");
 
   const classes = useMemo(() => classNamesOf(exam.sheets), [exam]);
   const filter = classes.includes(classFilter) ? classFilter : ALL_CLASSES;
@@ -61,7 +65,7 @@ export function ResultsView({
   const downloadAll = async () => {
     setZipping(true);
     try {
-      const base = title.trim() || t("grading.zipName");
+      const base = info.title.trim() || t("grading.zipName");
       const name = filter === ALL_CLASSES ? base : `${base} ${filter}`;
       const { studentReportsZip } = await import("@/features/reports/student-report");
       await saveFile(await studentReportsZip(results, labels), `${name}.zip`, FILE_TYPES.zip);
@@ -106,6 +110,17 @@ export function ResultsView({
       <ResultStatsCard results={results} rules={rules} />
       <ResultsTable results={results} rules={rules} />
       <HardestQuestions key={filter} exam={shown} />
+      <ItemAnalysisSection
+        key={`analysis-${filter}`}
+        exam={shown}
+        optionCount={rules.optionCount}
+        meta={{
+          title,
+          subject: info.subject,
+          date: info.date && formatDate(info.date),
+          className: filter === ALL_CLASSES ? null : filter,
+        }}
+      />
       <StudentResults results={results} questionCount={exam.answerKey.length} rules={rules} />
     </div>
   );

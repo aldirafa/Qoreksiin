@@ -1,6 +1,6 @@
 # Qoreksiin: Rencana Pengembangan
 
-> Status: **Fase 3 selesai** (input jawaban dan ujian tersimpan). Berikutnya: Fase 4.
+> Status: **Fase 4 selesai** (analisis butir soal). Berikutnya: Fase 5.
 >
 > Keputusan yang sudah diambil:
 >
@@ -55,15 +55,17 @@ Aplikasi desktop yang membantu guru **mengoreksi ulangan pilihan ganda** berdasa
 - Impor Excel (sudah ada), plus validasi yang lebih ramah (baris bermasalah ditandai, bukan ditolak semua).
 - Simpan ujian dan hasil (SQLite) agar bisa dibuka lagi.
 
-### Fase 4: Analisis Butir Soal (ABS)
+### Fase 4: Analisis Butir Soal (ABS) ✅
 
 Pendekatan teori tes klasik, seperti ANATES:
 
 - **Tingkat kesukaran (p):** proporsi siswa yang menjawab benar; kategori sukar, sedang, mudah.
-- **Daya pembeda:** selisih proporsi benar antara kelompok atas dan bawah (27%), ditambah korelasi point-biserial; kategori baik sekali, baik, cukup, jelek.
-- **Efektivitas pengecoh:** pengecoh dianggap berfungsi bila dipilih minimal 5% peserta, dan lebih banyak dipilih kelompok bawah.
+- **Daya pembeda:** selisih proporsi benar antara kelompok atas dan bawah (27%; dibagi dua 50% bila siswa kurang dari 30), ditambah korelasi point-biserial; kategori baik sekali, baik, cukup, jelek, negatif.
+- **Efektivitas pengecoh:** pengecoh dianggap berfungsi bila dipilih minimal 5% peserta, dan tidak lebih banyak dipilih kelompok atas daripada kelompok bawah.
 - **Reliabilitas tes:** KR-20 dan KR-21.
-- **Rekomendasi per butir:** diterima, direvisi, atau dibuang.
+- **Rekomendasi per butir:** diterima (D ≥ 0,30, p 0,30–0,70 atau 0,20–0,80 bila D ≥ 0,40, semua pengecoh berfungsi), dibuang (D < 0,20), selain itu direvisi.
+- ABS ikut filter kelas: default semua siswa, atau satu kelas saja.
+- ABS memakai skor benar/salah; sistem poin dan bobot aturan penilaian tidak dipakai.
 - Laporan ABS bisa disimpan ke **Excel, Word, atau PDF**.
 
 ### Fase 5: Ekspor hasil koreksi

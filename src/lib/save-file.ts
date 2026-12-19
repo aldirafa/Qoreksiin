@@ -10,6 +10,7 @@ export interface FileType {
 export const FILE_TYPES = {
   xlsx: { name: "Excel", extensions: ["xlsx"] },
   docx: { name: "Word", extensions: ["docx"] },
+  pdf: { name: "PDF", extensions: ["pdf"] },
   zip: { name: "ZIP", extensions: ["zip"] },
   png: { name: "PNG", extensions: ["png"] },
   exam: { name: "Qoreksiin", extensions: ["qoreksiin"] },

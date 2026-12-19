@@ -176,7 +176,7 @@ export function ExamWorkspace({
       ) : exam ? (
         <ResultsView
           exam={exam}
-          title={doc.title}
+          info={doc}
           rules={doc.rules}
           draft={rulesDraft}
           onRulesChange={changeRules}

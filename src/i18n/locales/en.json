@@ -265,5 +265,114 @@
       "duplicateName": "The name \"{{name}}\" (row {{row}}) is already in the same class.",
       "answerInvalid": "Row {{row}}, question {{question}}: \"{{value}}\" is not an option A–E and counts as wrong."
     }
+  },
+  "analysis": {
+    "title": "Item analysis",
+    "reportTitle": "Item Analysis",
+    "fileName": "Item analysis",
+    "footer": "Made with Qoreksiin. The analysis uses classical test theory.",
+    "noteTitle": "Note",
+    "fewStudents": "Only {{count}} students. The results are not very stable; analyze at least 10 students, ideally 30 or more.",
+    "summaryTitle": "Recommendations at a glance",
+    "itemsTitle": "Analysis by item",
+    "itemsSheet": "Items",
+    "optionsTitle": "Answer spread and distractor effectiveness",
+    "optionsSheet": "Distractors",
+    "criteriaTitle": "Criteria used",
+    "groups27": "{{count}} students (27%)",
+    "groupsHalves": "{{count}} students (50%, small class)",
+    "groups27Short": "students per group, 27%",
+    "groupsHalvesShort": "students per group, 50%",
+    "sdHint": "standard deviation {{sd}}",
+    "countsLine": "{{accept}} accepted, {{revise}} to revise, {{discard}} to discard",
+    "reliabilityBadge": "{{level}} reliability",
+    "preparing": "Preparing…",
+    "download": {
+      "xlsx": "Download Excel",
+      "docx": "Download Word",
+      "pdf": "Download PDF"
+    },
+    "toggleOptions": "Show the answer spread of question {{question}}",
+    "optionLine": "{{count}} students ({{percent}}%) · upper {{upper}}, lower {{lower}}",
+    "blankLine": "Blank: {{blank}} · answers outside the options: {{invalid}}",
+    "facts": {
+      "exam": "Test",
+      "subject": "Subject",
+      "date": "Date",
+      "class": "Class",
+      "allClasses": "All classes",
+      "students": "Students",
+      "questions": "Questions",
+      "groups": "Upper/lower groups",
+      "mean": "Mean correct",
+      "sd": "Standard deviation",
+      "kr20": "KR-20 reliability",
+      "kr21": "KR-21 reliability"
+    },
+    "columns": {
+      "recommendation": "Recommendation",
+      "count": "Count",
+      "questions": "Questions",
+      "question": "No.",
+      "key": "Key",
+      "correct": "Correct",
+      "blank": "Blank",
+      "p": "Difficulty (p)",
+      "difficulty": "p level",
+      "d": "Discrimination (D)",
+      "discrimination": "D level",
+      "rpbis": "r pbis",
+      "notes": "Notes",
+      "option": "Option",
+      "chosen": "Chosen",
+      "percent": "%",
+      "upper": "Upper",
+      "lower": "Lower",
+      "status": "Status",
+      "keyMark": "Key"
+    },
+    "difficulty": {
+      "hard": "Hard",
+      "medium": "Medium",
+      "easy": "Easy"
+    },
+    "discrimination": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "poor": "Poor",
+      "negative": "Negative"
+    },
+    "recommendation": {
+      "accept": "Accept",
+      "revise": "Revise",
+      "discard": "Discard"
+    },
+    "distractor": {
+      "works": "Works",
+      "rarelyChosen": "Rarely chosen (< 5%)",
+      "attractsUpper": "Chosen more by the upper group"
+    },
+    "reliability": {
+      "high": "high",
+      "fair": "fair",
+      "low": "low"
+    },
+    "reasons": {
+      "fairDiscrimination": "discrimination only fair",
+      "tooHard": "too hard",
+      "tooEasy": "too easy",
+      "distractors": "replace distractors {{options}}"
+    },
+    "criteria": {
+      "scoring": "Each question counts as right (1) or wrong (0); the point system and weights of the scoring rules are not used.",
+      "groups27": "Upper and lower groups: the 27% of students with the most and the fewest correct answers.",
+      "groupsHalves": "Upper and lower groups: fewer than 30 students, so they are split in halves (50% upper, 50% lower).",
+      "difficulty": "Difficulty p = correct ÷ students: hard < 0.30; medium 0.30–0.70; easy > 0.70.",
+      "discrimination": "Discrimination D = upper-group p − lower-group p: excellent ≥ 0.40; good 0.30–0.39; fair 0.20–0.29; poor 0.00–0.19; negative < 0.",
+      "distractors": "A distractor works when at least 5% of students choose it and the upper group does not choose it more than the lower group.",
+      "recommendation": "Accept: D ≥ 0.30, p 0.30–0.70 (0.20–0.80 when D ≥ 0.40), and every distractor works. Discard: D < 0.20. Otherwise revise.",
+      "reliability": "KR-20/KR-21 reliability: high ≥ 0.70; fair 0.50–0.69; low < 0.50."
+    }
   }
 }
