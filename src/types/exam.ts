@@ -127,6 +127,16 @@ export interface ExamDocument {
   sheets: AnswerSheet[];
   /** Last valid scoring rules. */
   rules: ScoringRules;
+  /** Codes printed on answer sheets (LJK) made for this exam; absent until sheets are printed. */
+  ljk?: LjkCodes;
+}
+
+/** Identifies printed answer sheets: a tag for the exam and a number per student. */
+export interface LjkCodes {
+  /** 1–63, printed on every sheet so sheets of another exam are noticed. */
+  tag: number;
+  /** Student number by `AnswerSheet.id`, 1–511. */
+  codes: Record<string, number>;
 }
 
 /** What the saved-exam list shows for one exam, without its answers. */

@@ -222,4 +222,22 @@ describe("App", () => {
       layout: "single",
     });
   });
+
+  it("offers answer sheets to print and to read on the LJK tab", async () => {
+    const { container } = renderApp();
+    await uploadWorkbook(container);
+
+    await userEvent.click(screen.getByRole("button", { name: "LJK" }));
+    expect(screen.getByText("Cetak LJK")).toBeVisible();
+    expect(screen.getByRole("checkbox", { name: /LJK bernama untuk 2 siswa/ })).toBeChecked();
+    expect(screen.getByRole("button", { name: "Unduh 2 LJK (PDF)" })).toBeEnabled();
+
+    await userEvent.click(screen.getByRole("checkbox", { name: /LJK bernama/ }));
+    expect(screen.getByRole("button", { name: "Unduh 0 LJK (PDF)" })).toBeDisabled();
+    await userEvent.clear(screen.getByRole("textbox", { name: "LJK kosong" }));
+    await userEvent.type(screen.getByRole("textbox", { name: "LJK kosong" }), "30");
+    expect(screen.getByRole("button", { name: "Unduh 30 LJK (PDF)" })).toBeEnabled();
+    expect(screen.getByLabelText("Pilih foto atau PDF LJK")).toHaveAttribute("multiple");
+    expect(screen.getByRole("combobox", { name: "Kelas untuk LJK kosong" })).toHaveValue("VII-A");
+  });
 });

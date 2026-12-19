@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ResultsView } from "@/features/grading/results-view";
 import { saveLastRules, validateRules } from "@/features/grading/rules";
+import { LjkPanel } from "@/features/ljk/ljk-panel";
 import { useDateFormat } from "@/lib/format";
 import { FILE_TYPES, saveFile } from "@/lib/save-file";
 import type { ExamDocument, ScoringRules } from "@/types/exam";
@@ -16,7 +17,7 @@ import { ExamEditor, useIssueText } from "./exam-editor";
 import { serializeExam } from "./exam-file";
 import { examStore } from "./store";
 
-export type WorkspaceTab = "answers" | "results";
+export type WorkspaceTab = "answers" | "ljk" | "results";
 
 /** How long edits wait before they are saved. */
 const SAVE_DELAY_MS = 500;
@@ -165,6 +166,7 @@ export function ExamWorkspace({
             onChange={setTab}
             options={[
               { value: "answers", label: t("exams.tabs.answers") },
+              { value: "ljk", label: t("exams.tabs.ljk") },
               { value: "results", label: t("exams.tabs.results") },
             ]}
           />
@@ -173,7 +175,7 @@ export function ExamWorkspace({
 
       {tab === "answers" ? (
         <ExamEditor doc={doc} issues={issues} onChange={changeDoc} />
-      ) : exam ? (
+      ) : tab === "ljk" ? null : exam ? (
         <ResultsView
           exam={exam}
           info={doc}
@@ -197,6 +199,15 @@ export function ExamWorkspace({
           </AlertDescription>
         </Alert>
       )}
+      {/* Kept mounted so pages still being read are not lost when switching tabs. */}
+      <div hidden={tab !== "ljk"}>
+        <LjkPanel
+          doc={doc}
+          onChange={changeDoc}
+          onSaved={() => setTab("answers")}
+          active={tab === "ljk"}
+        />
+      </div>
     </div>
   );
 }

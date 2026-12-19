@@ -1,5 +1,5 @@
 import { defaultRules } from "@/features/grading/rules";
-import type { AnswerSheet, ExamDocument, ScoringRules } from "@/types/exam";
+import type { AnswerSheet, ExamDocument, LjkCodes, ScoringRules } from "@/types/exam";
 import { MAX_QUESTIONS, newId, normalizeAnswer } from "./document";
 
 /** Extension of exam files, without the dot. */
@@ -76,10 +76,14 @@ export function parseExam(text: string, { keepIds = false } = {}): ExamDocument 
 
   const answerKey = exam.answerKey.map((k) => normalizeAnswer(str(k)));
   const count = answerKey.length;
+  // Sheet ids change on import, so remember which new id each old one became.
+  const renamed = new Map<string, string>();
   const sheets: AnswerSheet[] = exam.sheets.filter(isObject).map((s) => {
     const answers = Array.isArray(s.answers) ? s.answers : [];
+    const id = keepIds && typeof s.id === "string" ? s.id : newId();
+    if (typeof s.id === "string") renamed.set(s.id, id);
     return {
-      id: keepIds && typeof s.id === "string" ? s.id : newId(),
+      id,
       name: str(s.name),
       className: str(s.className),
       answers: Array.from({ length: count }, (_, i) => normalizeAnswer(str(answers[i]))),
@@ -97,7 +101,18 @@ export function parseExam(text: string, { keepIds = false } = {}): ExamDocument 
     answerKey,
     sheets,
     rules: readRules(exam.rules, defaultRules({ answerKey, sheets }), count),
+    ...readLjk(exam.ljk, renamed),
   };
+}
+
+function readLjk(raw: unknown, renamed: Map<string, string>): { ljk?: LjkCodes } {
+  if (!isObject(raw) || typeof raw.tag !== "number" || !isObject(raw.codes)) return {};
+  const codes: Record<string, number> = {};
+  for (const [oldId, code] of Object.entries(raw.codes)) {
+    const id = renamed.get(oldId);
+    if (id && typeof code === "number" && Number.isInteger(code) && code > 0) codes[id] = code;
+  }
+  return { ljk: { tag: raw.tag, codes } };
 }
 
 /** Reads an exam file the teacher picked. */
