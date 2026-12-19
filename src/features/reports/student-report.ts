@@ -39,6 +39,19 @@ export interface StudentReportLabels {
   result: string;
   status: Record<StudentResult["answers"][number]["status"], string>;
   footer: string;
+  /** Achievement per learning objective, when the exam has objectives. */
+  objectives?: ObjectiveLabels | null;
+}
+
+/** The learning objective part of a student report. */
+export interface ObjectiveLabels {
+  title: string;
+  /** Column headers: code, objective, achievement, status. */
+  headers: [string, string, string, string];
+  /** One row per objective, already formatted; `achieved` colours the status. */
+  rows: (
+    result: StudentResult,
+  ) => { cells: [string, string, string, string]; achieved: boolean | null }[];
 }
 
 const STATUS_COLOR = { correct: "15803D", wrong: "B91C1C", blank: "6B7280" } as const;
@@ -164,9 +177,53 @@ function studentChildren(
         ),
       ],
     }),
+    ...objectiveChildren(result, labels),
     new Paragraph({
       spacing: { before: 400 },
       children: [new TextRun({ text: labels.footer, color: "9CA3AF", size: 16 })],
+    }),
+  ];
+}
+
+function objectiveChildren(
+  result: StudentResult,
+  labels: StudentReportLabels,
+): (Paragraph | Table)[] {
+  const o = labels.objectives;
+  if (!o) return [];
+  const rows = o.rows(result);
+  if (rows.length === 0) return [];
+  const left = (text: string, bold = false) =>
+    new TableCell({ children: [new Paragraph({ children: [new TextRun({ text, bold })] })] });
+  return [
+    new Paragraph({
+      text: o.title,
+      heading: HeadingLevel.HEADING_2,
+      spacing: { before: 400, after: 160 },
+    }),
+    new Table({
+      width: { size: 100, type: WidthType.PERCENTAGE },
+      rows: [
+        new TableRow({
+          tableHeader: true,
+          children: o.headers.map((h) => cell(h, { bold: true, fill: "FFEDD5" })),
+        }),
+        ...rows.map(
+          ({ cells: [code, description, percent, status], achieved }) =>
+            new TableRow({
+              children: [
+                left(code, true),
+                left(description),
+                cell(percent),
+                cell(status, {
+                  bold: true,
+                  color: achieved === null ? undefined : achieved ? "15803D" : "B91C1C",
+                  fill: achieved === null ? undefined : achieved ? "DCFCE7" : "FEE2E2",
+                }),
+              ],
+            }),
+        ),
+      ],
     }),
   ];
 }

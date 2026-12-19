@@ -108,6 +108,9 @@ export function resizeQuestions(doc: ExamDocument, count: number): ExamDocument 
     answerKey: resize(doc.answerKey, n, ""),
     sheets: doc.sheets.map((s) => ({ ...s, answers: resize(s.answers, n, "") })),
     rules: { ...doc.rules, questionWeights: resize(doc.rules.questionWeights, n, 1) },
+    ...(doc.objectives
+      ? { objectives: { ...doc.objectives, byQuestion: resize(doc.objectives.byQuestion, n, "") } }
+      : {}),
   };
 }
 

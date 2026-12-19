@@ -1,3 +1,5 @@
+import type { ExamObjectives } from "./objectives";
+
 /** Answer options of a traditional single-answer MCQ. Four (A–D) or five (A–E) are used. */
 export const OPTION_LETTERS = ["A", "B", "C", "D", "E"] as const;
 
@@ -134,6 +136,8 @@ export interface ExamDocument {
   rules: ScoringRules;
   /** Codes printed on answer sheets (LJK) made for this exam; absent until sheets are printed. */
   ljk?: LjkCodes;
+  /** Learning objectives (TP) measured by the questions; absent until the teacher adds them. */
+  objectives?: ExamObjectives;
 }
 
 /** Identifies printed answer sheets: a tag for the exam and a number per student. */

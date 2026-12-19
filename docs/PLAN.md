@@ -1,6 +1,6 @@
 # Qoreksiin: Rencana Pengembangan
 
-> Status: **Fase 7 selesai** (AI online untuk foto bebas). Semua fase rencana awal sudah selesai. Sedang dikerjakan: fitur lanjutan (daftar kelas tersimpan ✅, analisis per TP, pembaruan otomatis, panduan di wiki).
+> Status: **Fase 7 selesai** (AI online untuk foto bebas). Semua fase rencana awal sudah selesai. Sedang dikerjakan: fitur lanjutan (daftar kelas tersimpan ✅, analisis per TP ✅, pembaruan otomatis, panduan di wiki).
 >
 > Keputusan yang sudah diambil:
 >
@@ -103,3 +103,13 @@ Pendekatan teori tes klasik, seperti ANATES:
 - Cara mengisi: ketik baris per baris, **tempel** daftar nama (boleh diawali nomor, atau langsung dari Excel), **impor Excel** (kolom No, Nama, Kelas; satu file boleh beberapa kelas; ada template), atau **ambil dari ujian lama** (dikelompokkan per kelas). Kelas dengan nama sama digabung, nama yang sudah ada tidak dobel.
 - Dipakai saat **mulai ketik manual** (centang kelas untuk mengisi daftar siswa) dan di editor ujian lewat **Tambah dari daftar kelas** (siswa yang sudah ada dilewati).
 - Lembar jawaban sekarang bisa menyimpan nomor absen (`absen`). LJK kosong dicocokkan ke siswa dengan nomor absen itu; tanpa nomor, tetap siswa ke-n di kelasnya.
+
+### Analisis per TP (Kurikulum Merdeka) ✅
+
+- Halaman **Bank TP**: daftar tujuan pembelajaran (kode + deskripsi) per mapel dan kelas/fase, disimpan di tabel SQLite `objective_banks` (migrasi v3). TP bisa diketik atau ditempel (dari teks atau Excel).
+- Di tab Jawaban, kartu **Tujuan pembelajaran (TP)**: ambil TP dari bank (disalin ke ujian), lalu isi nomor soal tiap TP sebagai rentang (`1-5, 9`, `1 s.d. 5`), atau pilih TP di setiap nomor soal. Satu soal untuk satu TP; soal tanpa TP diberi peringatan dan tidak dihitung.
+- Ketercapaian siswa per TP = bagian bobot soal TP itu yang dijawab benar (penalti salah tidak dihitung). **Tercapai** bila ≥ batas; batas bawaan = KKM ujian sebagai persentase rentang nilai (75% bila tanpa KKM), bisa diubah per ujian.
+- **Predikat** dari rata-rata kelas: perlu bimbingan 0–40, cukup 41–65, baik 66–85, sangat baik 86–100 (batasnya bisa diubah).
+- Di tab Hasil, bagian **Analisis per TP**: rekap per TP (rata-rata, predikat, tercapai/belum, nama yang belum), tabel siswa × TP, dan kolom TP yang perlu remedial. Mengikuti filter kelas. Bisa diunduh sebagai Excel, Word, dan PDF.
+- Laporan per siswa (Word/PDF/ZIP) mendapat tabel ketercapaian TP bila ujian punya TP.
+- Penyimpanan bank dan daftar kelas memakai satu modul bersama (`src/lib/record-store.ts`).

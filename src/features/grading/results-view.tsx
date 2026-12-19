@@ -10,8 +10,12 @@ import {
 import { ItemAnalysisSection } from "@/features/analysis/item-analysis-section";
 import { classNamesOf } from "@/features/exams/document";
 import { ExportPanel } from "@/features/export/export-panel";
+import { ObjectivesContext } from "@/features/objectives/context";
+import { hasObjectives } from "@/features/objectives/objectives";
+import { ObjectivesSection } from "@/features/objectives/objectives-section";
 import { useDateFormat } from "@/lib/format";
 import type { Exam, ScoringRules } from "@/types/exam";
+import type { ExamObjectives } from "@/types/objectives";
 import { HardestQuestions } from "./hardest-questions";
 import { ResultStatsCard } from "./result-stats-card";
 import { ResultsTable } from "./results-table";
@@ -29,6 +33,8 @@ export function ResultsView({
   rules,
   draft,
   onRulesChange,
+  objectives,
+  onObjectivesChange,
 }: {
   exam: Exam;
   /** Exam details, used in reports and file names. */
@@ -38,6 +44,9 @@ export function ResultsView({
   /** Rules as the teacher is editing them; may be invalid while they type. */
   draft: ScoringRules;
   onRulesChange: (draft: ScoringRules) => void;
+  /** The exam's learning objectives, when the teacher has set them. */
+  objectives?: ExamObjectives;
+  onObjectivesChange?: (objectives: ExamObjectives) => void;
 }) {
   const { t } = useTranslation();
   const [classFilter, setClassFilter] = useState(ALL_CLASSES);
@@ -58,60 +67,64 @@ export function ResultsView({
   const results = useMemo(() => sortResults(checkExam(shown, rules)), [shown, rules]);
   const issues: RulesIssue[] = useMemo(() => validateRules(draft, exam), [draft, exam]);
 
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end gap-3">
-        {classes.length > 1 && (
-          <div className="flex flex-col gap-1.5">
-            <span className="font-medium text-sm">{t("grading.classFilter")}</span>
-            <Select value={filter} onValueChange={setClassFilter}>
-              <SelectTrigger className="h-11 w-48" aria-label={t("grading.classFilter")}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL_CLASSES}>{t("grading.allClasses")}</SelectItem>
-                {classes.map((c) => (
-                  <SelectItem key={c} value={c}>
-                    {c}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        )}
-      </div>
+  const meta = {
+    title,
+    subject: info.subject,
+    date,
+    className: filter === ALL_CLASSES ? null : filter,
+  };
 
-      <RulesPanel
-        rules={draft}
-        questionCount={exam.answerKey.length}
-        issues={issues}
-        onChange={onRulesChange}
-      />
-      <ResultStatsCard results={results} rules={rules} />
-      <ResultsTable results={results} rules={rules} />
-      <ExportPanel
-        results={results}
-        rules={rules}
-        meta={{
-          title,
-          subject: info.subject,
-          date,
-          className: filter === ALL_CLASSES ? null : filter,
-        }}
-      />
-      <HardestQuestions key={filter} exam={shown} />
-      <ItemAnalysisSection
-        key={`analysis-${filter}`}
-        exam={shown}
-        optionCount={rules.optionCount}
-        meta={{
-          title,
-          subject: info.subject,
-          date,
-          className: filter === ALL_CLASSES ? null : filter,
-        }}
-      />
-      <StudentResults results={results} questionCount={exam.answerKey.length} rules={rules} />
-    </div>
+  return (
+    <ObjectivesContext.Provider value={objectives}>
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-end gap-3">
+          {classes.length > 1 && (
+            <div className="flex flex-col gap-1.5">
+              <span className="font-medium text-sm">{t("grading.classFilter")}</span>
+              <Select value={filter} onValueChange={setClassFilter}>
+                <SelectTrigger className="h-11 w-48" aria-label={t("grading.classFilter")}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL_CLASSES}>{t("grading.allClasses")}</SelectItem>
+                  {classes.map((c) => (
+                    <SelectItem key={c} value={c}>
+                      {c}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+        </div>
+
+        <RulesPanel
+          rules={draft}
+          questionCount={exam.answerKey.length}
+          issues={issues}
+          onChange={onRulesChange}
+        />
+        <ResultStatsCard results={results} rules={rules} />
+        <ResultsTable results={results} rules={rules} />
+        <ExportPanel results={results} rules={rules} meta={meta} />
+        <HardestQuestions key={filter} exam={shown} />
+        <ItemAnalysisSection
+          key={`analysis-${filter}`}
+          exam={shown}
+          optionCount={rules.optionCount}
+          meta={meta}
+        />
+        {hasObjectives(objectives) && onObjectivesChange && (
+          <ObjectivesSection
+            results={results}
+            objectives={objectives}
+            rules={rules}
+            meta={meta}
+            onChange={onObjectivesChange}
+          />
+        )}
+        <StudentResults results={results} questionCount={exam.answerKey.length} rules={rules} />
+      </div>
+    </ObjectivesContext.Provider>
   );
 }

@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { RosterChecklist, useSavedRosters } from "@/features/classes/classes-page";
 import { addRosterStudents } from "@/features/classes/roster";
+import { ObjectivesCard } from "@/features/objectives/objectives-card";
 import { cn } from "@/lib/utils";
 import type { AnswerSheet, ExamDocument } from "@/types/exam";
 import { AnswerGrid, AnswerStringInput } from "./answer-inputs";
@@ -465,6 +466,7 @@ export function ExamEditor({
       {issues.length > 0 && <IssueList issues={issues} />}
       <InfoCard key={doc.answerKey.length} doc={doc} onChange={onChange} />
       <KeyCard doc={doc} onChange={onChange} />
+      <ObjectivesCard doc={doc} onChange={onChange} />
       <StudentsCard doc={doc} issues={issues} onChange={onChange} />
     </div>
   );

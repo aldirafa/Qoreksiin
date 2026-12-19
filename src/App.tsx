@@ -1,4 +1,4 @@
-import { ClipboardCheck, Info, Users } from "lucide-react";
+import { ClipboardCheck, Info, Target, Users } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BrandMark } from "@/components/brand-mark";
@@ -7,13 +7,15 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { AboutPage } from "@/features/about/about-page";
 import { ClassesPage } from "@/features/classes/classes-page";
 import { GradingPage } from "@/features/grading/grading-page";
+import { BanksPage } from "@/features/objectives/banks-page";
 import { cn } from "@/lib/utils";
 
-export type Page = "grading" | "classes" | "about";
+export type Page = "grading" | "classes" | "banks" | "about";
 
 const NAV: { page: Page; icon: typeof Info }[] = [
   { page: "grading", icon: ClipboardCheck },
   { page: "classes", icon: Users },
+  { page: "banks", icon: Target },
   { page: "about", icon: Info },
 ];
 
@@ -59,6 +61,8 @@ export default function App() {
               <GradingPage />
             ) : page === "classes" ? (
               <ClassesPage />
+            ) : page === "banks" ? (
+              <BanksPage />
             ) : (
               <AboutPage />
             )}
