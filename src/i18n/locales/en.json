@@ -114,7 +114,7 @@
     "runtime": "Mode",
     "runtimeDesktop": "Desktop app",
     "runtimeBrowser": "Browser preview (no desktop features)",
-    "privacy": "All student data is processed and stored on this device only.",
+    "privacy": "All student data is processed and stored on this device only. The one exception is reading photos with AI: photos go to the AI service you choose, after you agree.",
     "license": "Free software under the GNU AGPL-3.0: you may use, study, change and share it.",
     "source": "Source code on GitHub",
     "sister": "Qoreksiin's sibling: Qoreksian, for grading essay answers against a rubric."
@@ -225,7 +225,7 @@
       "label": "Test view",
       "answers": "Answers",
       "results": "Results",
-      "ljk": "Answer sheets"
+      "ljk": "Sheets & photos"
     },
     "notReady": "Results can't be worked out yet",
     "goToAnswers": "Open the Answers tab",
@@ -501,11 +501,68 @@
     "flag": {
       "faint": "faint",
       "multiple": "several marks",
-      "ok": "clear"
+      "ok": "clear",
+      "unclear": "unreadable"
     },
     "allClear": "Every answer was read clearly.",
     "showGrid": "Check per question",
     "hideGrid": "Hide per question",
     "questionAnswer": "Answer to question {{q}}"
+  },
+  "ai": {
+    "title": "Read free-form photos with AI",
+    "description": "For handwritten answers, other answer sheets, or question papers with options circled. Photos go to the AI service you choose, with your own API key.",
+    "desktopOnly": "This is only available in the Qoreksiin desktop app, since API keys are kept in the computer's keychain.",
+    "provider": "AI service",
+    "model": "Model",
+    "modelPlaceholder": "e.g. gpt-4.1-mini or llava",
+    "baseUrl": "Server address",
+    "hint": {
+      "gemini": "Google AI Studio has a free daily quota. Sign in with a Google account and create an API key.",
+      "openrouter": "One key for many models. The \"openrouter/free\" model picks a free model that reads images.",
+      "anthropic": "Claude reads handwriting very accurately, but is paid per use.",
+      "custom": "Any server with the OpenAI format: OpenAI, Groq, or a server on this computer such as Ollama or LM Studio. The model must read images."
+    },
+    "key": "API key",
+    "keyOptional": "API key (if the server asks for one)",
+    "keyPlaceholder": "Paste the API key here",
+    "keySave": "Save key",
+    "keySaved": "The API key is saved in this computer's keychain.",
+    "keyDelete": "Delete key",
+    "keyPrivacy": "The key is kept in the system keychain (Windows Credential Manager, macOS Keychain, or Secret Service on Linux) and only sent to this service.",
+    "getKey": "Get an API key",
+    "done": "Done",
+    "summary": "{{provider}} · {{model}} · key saved",
+    "change": "Change",
+    "consentTitle": "Allow photos to be sent to {{provider}}?",
+    "consentText": "Photos of answer sheets, including any student names written on them, will be sent to {{provider}} to be read. That service has its own privacy policy. The answer sheet reader above stays fully offline. You can withdraw this at any time.",
+    "consentAgree": "I agree, use {{provider}}",
+    "consentGiven": "You allowed photos to be sent to {{provider}}.",
+    "consentRevoke": "Withdraw",
+    "pickFiles": "Choose photos or PDFs for the AI to read",
+    "dropTitle": "Drop photos here for the AI to read",
+    "dropHint": "One photo or one PDF page per student. Bright, upright photos work best.",
+    "reading": "Being read by {{provider}}…",
+    "readBy": "Read by {{provider}}",
+    "matchedName": "Matched by name",
+    "readName": "Name read: {{name}}.",
+    "noName": "No name could be read; choose the student.",
+    "checkAll": "AI can misread: compare with the photo.",
+    "retry": "Try again",
+    "error": {
+      "desktopOnly": "Only available in the desktop app.",
+      "noKey": "No API key is saved for this service.",
+      "badKey": "That API key is not valid.",
+      "badUrl": "That server address is not allowed. Use https://, or http:// only for a server on this computer.",
+      "keychain": "The computer's keychain could not be opened. On Linux, make sure GNOME Keyring or KWallet is running.",
+      "network": "Could not connect. Check the internet connection.",
+      "timeout": "The service took too long to answer. Try again.",
+      "auth": "The API key was refused. Check or replace it.",
+      "rateLimit": "Usage limit reached (often the free quota). Wait a moment, then try again.",
+      "model": "Model not found, or it cannot read images. Check the model name.",
+      "refusal": "The service declined to read this photo.",
+      "server": "The AI service returned an error.",
+      "badReply": "The AI's answer could not be read. Try again or use another model."
+    }
   }
 }

@@ -4,7 +4,13 @@ import type { ExamDocument } from "@/types/exam";
 import { decodeSheetCode, encodeSheetCode } from "./layout";
 import { ljkDefinition } from "./ljk-pdf";
 import type { SheetReading } from "./omr";
-import { applyReadings, assignSheetCodes, matchReading, sheetsToPrint } from "./sheets";
+import {
+  applyReadings,
+  assignSheetCodes,
+  findStudentByName,
+  matchReading,
+  sheetsToPrint,
+} from "./sheets";
 
 function exam(): ExamDocument {
   return createDocument({
@@ -136,5 +142,26 @@ it("encodes codes the reader decodes", () => {
     kind: "student",
     tag: 63,
     code: 511,
+  });
+});
+
+describe("findStudentByName", () => {
+  const doc = exam();
+  doc.sheets.push(
+    { id: "s4", name: "Ani Rahmawati", className: "7B", answers: ["", "", ""] },
+    { id: "s5", name: "Budi", className: "7B", answers: ["", "", ""] },
+  );
+
+  it("prefers exact names, using the class to tell twins apart", () => {
+    expect(findStudentByName(doc, "  ani ", null)).toBe("s1");
+    expect(findStudentByName(doc, "BUDI", "7b")).toBe("s5");
+    expect(findStudentByName(doc, "Budi", null)).toBeNull();
+  });
+
+  it("matches a shortened name only when one student fits", () => {
+    expect(findStudentByName(doc, "Ani Rahma", null)).toBe("s4");
+    expect(findStudentByName(doc, "Cit", null)).toBe("s3");
+    expect(findStudentByName(doc, "Dewi", null)).toBeNull();
+    expect(findStudentByName(doc, "", null)).toBeNull();
   });
 });

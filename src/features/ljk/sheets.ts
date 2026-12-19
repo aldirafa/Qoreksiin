@@ -66,7 +66,7 @@ export function sheetsToPrint(
 /** Who a scanned sheet belongs to. */
 export type SheetMatch =
   /** A personalised sheet of this exam, or a blank one matched by attendance number. */
-  | { kind: "student"; sheetId: string; via: "code" | "absen" }
+  | { kind: "student"; sheetId: string; via: "code" | "absen" | "name" }
   /** A blank sheet whose attendance number has no student yet: becomes a new sheet. */
   | { kind: "new"; absen: number | null }
   /** A personalised sheet printed for another exam. */
@@ -146,4 +146,46 @@ export function applyReadings(
 /** Whether a sheet already holds answers (so a scan would overwrite them). */
 export function hasAnswers(sheet: AnswerSheet): boolean {
   return sheet.answers.some((a) => a !== "");
+}
+
+/** Lower case letters and digits only, single spaces: "Ani  R." and "ani r" compare equal. */
+function nameKey(name: string): string {
+  return name
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+/**
+ * Finds the student whose name was read from a photo. An exact name wins (in the given class when
+ * there are several); otherwise a single student whose name contains every word read, where a
+ * word of three letters or more may be the start of a longer one ("Ani Rahma" finds "Ani
+ * Rahmawati"). Null when nobody, or more than one student, fits.
+ */
+export function findStudentByName(
+  doc: ExamDocument,
+  name: string,
+  className: string | null,
+): string | null {
+  const key = nameKey(name);
+  if (!key) return null;
+  const cls = className ? nameKey(className) : "";
+  const named = doc.sheets.filter((s) => nameKey(s.name) !== "");
+  const pick = (list: AnswerSheet[]) => {
+    if (list.length === 1) return list[0]?.id ?? null;
+    if (list.length > 1 && cls) {
+      const inClass = list.filter((s) => nameKey(s.className) === cls);
+      if (inClass.length === 1) return inClass[0]?.id ?? null;
+    }
+    return null;
+  };
+  const exact = named.filter((s) => nameKey(s.name) === key);
+  if (exact.length > 0) return pick(exact);
+  const words = key.split(" ");
+  const partial = named.filter((s) => {
+    const theirs = nameKey(s.name).split(" ");
+    return words.every((w) => theirs.some((t) => t === w || (w.length >= 3 && t.startsWith(w))));
+  });
+  return pick(partial);
 }

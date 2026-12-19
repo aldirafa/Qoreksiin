@@ -227,7 +227,7 @@ describe("App", () => {
     const { container } = renderApp();
     await uploadWorkbook(container);
 
-    await userEvent.click(screen.getByRole("button", { name: "LJK" }));
+    await userEvent.click(screen.getByRole("button", { name: "LJK & Foto" }));
     expect(screen.getByText("Cetak LJK")).toBeVisible();
     expect(screen.getByRole("checkbox", { name: /LJK bernama untuk 2 siswa/ })).toBeChecked();
     expect(screen.getByRole("button", { name: "Unduh 2 LJK (PDF)" })).toBeEnabled();
@@ -239,5 +239,8 @@ describe("App", () => {
     expect(screen.getByRole("button", { name: "Unduh 30 LJK (PDF)" })).toBeEnabled();
     expect(screen.getByLabelText("Pilih foto atau PDF LJK")).toHaveAttribute("multiple");
     expect(screen.getByRole("combobox", { name: "Kelas untuk LJK kosong" })).toHaveValue("VII-A");
+    // Outside the desktop app the AI card explains why it cannot be used.
+    expect(screen.getByText("Baca foto bebas dengan AI")).toBeVisible();
+    expect(screen.getByText(/hanya ada di aplikasi desktop/)).toBeVisible();
   });
 });
