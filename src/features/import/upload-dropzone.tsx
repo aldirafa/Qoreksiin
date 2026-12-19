@@ -4,11 +4,14 @@ import { type DragEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
-import type { Exam } from "@/types/exam";
-import { ImportError, parseWorkbook } from "./workbook";
+import { ImportError, type ImportedExam, parseWorkbook } from "./workbook";
 
 /** Drop zone that reads an answer workbook (.xlsx) and hands back the exam. */
-export function UploadDropzone({ onLoaded }: { onLoaded: (exam: Exam, fileName: string) => void }) {
+export function UploadDropzone({
+  onLoaded,
+}: {
+  onLoaded: (exam: ImportedExam, fileName: string) => void;
+}) {
   const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);

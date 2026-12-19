@@ -12,6 +12,7 @@ export const FILE_TYPES = {
   docx: { name: "Word", extensions: ["docx"] },
   zip: { name: "ZIP", extensions: ["zip"] },
   png: { name: "PNG", extensions: ["png"] },
+  exam: { name: "Qoreksiin", extensions: ["qoreksiin"] },
 } satisfies Record<string, FileType>;
 
 /** Replaces characters that are not allowed in file names. */

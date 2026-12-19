@@ -23,9 +23,8 @@
   "grading": {
     "title": "Koreksi ulangan",
     "subtitle": "Cocokkan jawaban siswa dengan kunci jawaban, lalu lihat nilai dan soal yang paling sulit.",
-    "startTitle": "Mulai dari file Excel",
-    "startDescription": "Unggah lembar jawaban siswa (.xlsx) yang mengikuti template Qoreksiin. Satu file boleh berisi beberapa kelas.",
-    "loaded": "File berhasil dibaca.",
+    "startTitle": "Mulai koreksi",
+    "startDescription": "Unggah lembar jawaban siswa (.xlsx) yang mengikuti template Qoreksiin, ketik jawaban langsung, atau buka file ujian. Satu ujian boleh berisi beberapa kelas.",
     "questions": "Soal",
     "students": "Siswa",
     "classes": "Kelas",
@@ -34,8 +33,7 @@
     "allClasses": "Semua kelas",
     "downloadAll": "Unduh semua laporan Word (.zip)",
     "zipping": "Menyiapkan laporan…",
-    "zipName": "Laporan siswa",
-    "another": "Ganti file"
+    "zipName": "Laporan siswa"
   },
   "import": {
     "dropTitle": "Taruh file Excel di sini, atau klik untuk memilih",
@@ -47,10 +45,7 @@
       "unreadable": "File tidak bisa dibaca. Pastikan ini file Excel .xlsx yang valid.",
       "noSheet": "File Excel ini tidak punya sheet.",
       "tooFewRows": "Minimal harus ada 3 baris: judul kolom, kunci jawaban, dan setidaknya satu siswa.",
-      "noQuestions": "Tidak ada kolom nomor soal di baris pertama.",
-      "keyMissing": "Kunci jawaban soal nomor {{question}} masih kosong.",
-      "keyInvalid": "Kunci jawaban soal nomor {{question}} adalah \"{{value}}\". Kunci harus salah satu dari A, B, C, D, atau E.",
-      "noStudents": "Belum ada data siswa. Isi nama siswa mulai baris ketiga."
+      "noQuestions": "Tidak ada kolom nomor soal di baris pertama."
     }
   },
   "template": {
@@ -194,6 +189,81 @@
       "noWeight": "Minimal satu soal harus punya bobot lebih dari 0.",
       "passingMark": "KKM harus berada di dalam rentang nilai.",
       "keyBeyondOptions": "Kunci soal nomor {{question}} adalah E, jadi ujian ini memakai pilihan A–E."
+    }
+  },
+  "exams": {
+    "untitled": "Ujian tanpa judul",
+    "unnamed": "Siswa baris {{row}}",
+    "manualTitle": "Ketik jawaban manual",
+    "manualHint": "Tanpa Excel: ketik kunci, lalu jawaban tiap siswa sebagai deret huruf seperti ABCDA-BC.",
+    "manualStart": "Mulai ketik",
+    "openFileTitle": "Buka file ujian",
+    "openFileHint": "File .qoreksiin dari komputer lain atau dari guru lain.",
+    "openFile": "Pilih file .qoreksiin",
+    "fileErrors": {
+      "notExamFile": "Ini bukan file ujian Qoreksiin.",
+      "newerVersion": "File ini dibuat Qoreksiin versi lebih baru. Perbarui aplikasinya dulu.",
+      "invalid": "File ujian ini rusak atau tidak lengkap.",
+      "tooLarge": "File terlalu besar."
+    },
+    "savedTitle": "Ujian tersimpan",
+    "savedDescription": "Tersimpan otomatis di komputer ini. Klik untuk membuka lagi.",
+    "savedEmpty": "Belum ada ujian tersimpan. Ujian yang Anda buka atau ketik akan muncul di sini.",
+    "summaryCounts": "{{questions}} soal, {{students}} siswa",
+    "exportFile": "Simpan sebagai file",
+    "exportNamed": "Simpan {{title}} sebagai file",
+    "remove": "Hapus",
+    "removeNamed": "Hapus {{title}}",
+    "confirmRemove": "Ya, hapus",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "saveState": {
+      "saved": "Tersimpan otomatis",
+      "saving": "Menyimpan…",
+      "failed": "Gagal menyimpan"
+    },
+    "tabs": {
+      "label": "Tampilan ujian",
+      "answers": "Jawaban",
+      "results": "Hasil"
+    },
+    "notReady": "Hasil belum bisa dihitung",
+    "goToAnswers": "Buka tab Jawaban",
+    "infoTitle": "Data ujian",
+    "infoDescription": "Judul, mata pelajaran, dan tanggal dipakai di daftar ujian dan nama file.",
+    "examTitle": "Judul ujian",
+    "subject": "Mata pelajaran",
+    "subjectPlaceholder": "mis. IPA",
+    "date": "Tanggal",
+    "questionCount": "Jumlah soal",
+    "applyCount": "Ubah jadi {{count}} soal",
+    "applyCountLosing": "Ubah dan hapus isian soal {{questions}}",
+    "keyDescription": "Ketik semua kunci sebagai satu deret (mis. ABCDA), atau isi per kotak di bawah.",
+    "keyString": "Kunci jawaban sebagai deret huruf",
+    "keyCell": "Kunci soal {{question}}",
+    "studentsTitle_one": "Jawaban siswa ({{count}})",
+    "studentsTitle_other": "Jawaban siswa ({{count}})",
+    "studentsDescription": "Ketik jawaban sebagai deret huruf, satu huruf per soal; pakai - untuk soal yang dikosongkan. Tekan Enter untuk lanjut ke siswa berikutnya. Buka panah untuk mengecek per soal.",
+    "studentName": "Nama siswa baris {{row}}",
+    "studentClass": "Kelas siswa baris {{row}}",
+    "studentAnswers": "Jawaban {{name}}",
+    "answerCell": "Jawaban {{name}} soal {{question}}",
+    "toggleGrid": "Cek jawaban {{name}} per soal",
+    "removeStudent": "Hapus {{name}}",
+    "addStudent": "Tambah siswa",
+    "blockingTitle": "Lengkapi dulu sebelum menghitung nilai",
+    "warningsTitle_one": "{{count}} hal perlu dicek",
+    "warningsTitle_other": "{{count}} hal perlu dicek",
+    "moreIssues_one": "dan {{count}} lainnya, lihat tanda kuning di daftar siswa.",
+    "moreIssues_other": "dan {{count}} lainnya, lihat tanda kuning di daftar siswa.",
+    "issues": {
+      "noQuestions": "Ujian belum punya soal.",
+      "keyMissing": "Kunci jawaban soal {{questions}} masih kosong.",
+      "keyInvalid": "Kunci soal {{question}} tertulis \"{{value}}\". Kunci harus A, B, C, D, atau E.",
+      "noStudents": "Belum ada jawaban siswa.",
+      "noName": "Siswa baris {{row}} belum punya nama.",
+      "duplicateName": "Nama \"{{name}}\" (baris {{row}}) sudah ada di kelas yang sama.",
+      "answerInvalid": "Baris {{row}}, soal {{question}}: \"{{value}}\" bukan pilihan A–E, dihitung salah."
     }
   }
 }

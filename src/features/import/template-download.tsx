@@ -3,10 +3,9 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { MAX_QUESTIONS } from "@/features/exams/document";
 import { FILE_TYPES, saveFile } from "@/lib/save-file";
 import { buildTemplate } from "./workbook";
-
-const MAX_QUESTIONS = 200;
 
 /** Lets the teacher download an empty answer workbook for a chosen number of questions. */
 export function TemplateDownload() {

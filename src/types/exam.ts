@@ -106,3 +106,38 @@ export interface QuestionSummary {
   options: OptionTally[];
   blankCount: number;
 }
+
+/**
+ * A saved exam as the teacher edits it. Unlike `Exam`, the answer key may still be incomplete or
+ * hold invalid values while it is typed; `toGradableExam` turns it into an `Exam` once it is valid.
+ */
+export interface ExamDocument {
+  id: string;
+  title: string;
+  /** Subject, e.g. "IPA". May be empty. */
+  subject: string;
+  /** Date the test was taken, as `YYYY-MM-DD`. May be empty. */
+  date: string;
+  /** ISO timestamps. */
+  createdAt: string;
+  updatedAt: string;
+  /** One entry per question: an option letter, "" while not filled in, or an invalid value. */
+  answerKey: string[];
+  /** Answer sheets; each has one answer per question. */
+  sheets: AnswerSheet[];
+  /** Last valid scoring rules. */
+  rules: ScoringRules;
+}
+
+/** What the saved-exam list shows for one exam, without its answers. */
+export interface ExamSummary {
+  id: string;
+  title: string;
+  subject: string;
+  date: string;
+  updatedAt: string;
+  questionCount: number;
+  studentCount: number;
+  /** Class names used in the exam, sorted. */
+  classNames: string[];
+}

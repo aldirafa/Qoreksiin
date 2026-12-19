@@ -1,4 +1,5 @@
-import { type AnswerSheet, type Exam, OPTION_LETTERS, type OptionLetter } from "@/types/exam";
+import { newId, normalizeAnswer } from "@/features/exams/document";
+import { type AnswerSheet, OPTION_LETTERS } from "@/types/exam";
 
 /** ExcelJS is large, so it is loaded only when a workbook is read or written. */
 async function loadExcelJS() {
@@ -9,21 +10,11 @@ async function loadExcelJS() {
 export const MAX_WORKBOOK_SIZE = 10 * 1024 * 1024;
 
 const CLASS_HEADERS = ["kelas", "class", "rombel"];
-const BLANK_MARKS = new Set(["", "-", "–", "—"]);
 
 /** A problem with an uploaded workbook. `code` is an i18n key under `import.errors`. */
 export class ImportError extends Error {
   constructor(
-    readonly code:
-      | "tooLarge"
-      | "notXlsx"
-      | "unreadable"
-      | "noSheet"
-      | "tooFewRows"
-      | "noQuestions"
-      | "keyMissing"
-      | "keyInvalid"
-      | "noStudents",
+    readonly code: "tooLarge" | "notXlsx" | "unreadable" | "noSheet" | "tooFewRows" | "noQuestions",
     readonly params: Record<string, string | number> = {},
   ) {
     super(code);
@@ -31,13 +22,10 @@ export class ImportError extends Error {
   }
 }
 
-function isOption(value: string): value is OptionLetter {
-  return (OPTION_LETTERS as readonly string[]).includes(value);
-}
-
-function normalizeAnswer(value: string): string {
-  const v = value.trim().toUpperCase();
-  return BLANK_MARKS.has(v) ? "" : v;
+/** What a workbook holds. The key and answers are not checked here; see `documentIssues`. */
+export interface ImportedExam {
+  answerKey: string[];
+  sheets: AnswerSheet[];
 }
 
 /**
@@ -45,9 +33,13 @@ function normalizeAnswer(value: string): string {
  *
  * - Row 1: `Nama`, optionally `Kelas`, then one column per question.
  * - Row 2: the answer key (column A is a label and ignored).
- * - Row 3 onward: one student per row. Rows without a name are skipped.
+ * - Row 3 onward: one student per row. Empty rows are skipped; a row with answers but no name is
+ *   kept so the teacher can fill the name in.
+ *
+ * Only problems with the layout throw. Missing or invalid key cells and answers are returned as
+ * they are, so they can be shown and fixed in the app.
  */
-export async function parseWorkbook(file: File | Blob, fileName?: string): Promise<Exam> {
+export async function parseWorkbook(file: File | Blob, fileName?: string): Promise<ImportedExam> {
   const name = fileName ?? (file instanceof File ? file.name : "");
   if (name && !name.toLowerCase().endsWith(".xlsx")) throw new ImportError("notXlsx");
   if (file.size > MAX_WORKBOOK_SIZE) throw new ImportError("tooLarge", { max: 10 });
@@ -84,29 +76,23 @@ export async function parseWorkbook(file: File | Blob, fileName?: string): Promi
   if (questionCount < 1) throw new ImportError("noQuestions");
 
   const keyRow = rows[1] ?? [];
-  const answerKey: OptionLetter[] = [];
-  for (let q = 0; q < questionCount; q++) {
-    const value = normalizeAnswer(keyRow[firstQuestionCol + q] ?? "");
-    if (value === "") throw new ImportError("keyMissing", { question: q + 1 });
-    if (!isOption(value)) throw new ImportError("keyInvalid", { question: q + 1, value });
-    answerKey.push(value);
-  }
+  const answerKey = Array.from({ length: questionCount }, (_, q) =>
+    normalizeAnswer(keyRow[firstQuestionCol + q] ?? ""),
+  );
 
   const sheets: AnswerSheet[] = [];
   for (const [i, row] of rows.entries()) {
     if (i < 2) continue;
-    const studentName = (row[0] ?? "").trim();
-    if (!studentName) continue;
-    sheets.push({
-      id: `row-${i + 1}`,
-      name: studentName,
+    const sheet: AnswerSheet = {
+      id: newId(),
+      name: (row[0] ?? "").trim(),
       className: hasClass ? (row[1] ?? "").trim() : "",
       answers: Array.from({ length: questionCount }, (_, q) =>
         normalizeAnswer(row[firstQuestionCol + q] ?? ""),
       ),
-    });
+    };
+    if (sheet.name || sheet.className || sheet.answers.some((a) => a !== "")) sheets.push(sheet);
   }
-  if (sheets.length === 0) throw new ImportError("noStudents");
 
   return { answerKey, sheets };
 }

@@ -1,6 +1,6 @@
 # Qoreksiin: Rencana Pengembangan
 
-> Status: **Fase 2 selesai** (aturan penilaian). Berikutnya: Fase 3.
+> Status: **Fase 3 selesai** (input jawaban dan ujian tersimpan). Berikutnya: Fase 4.
 >
 > Keputusan yang sudah diambil:
 >
@@ -49,7 +49,7 @@ Aplikasi desktop yang membantu guru **mengoreksi ulangan pilihan ganda** berdasa
 - Sistem poin pribadi bisa disimpan; aturan terakhir diingat untuk ujian berikutnya.
 - KKM opsional: status tuntas/belum tuntas di rekap, kartu siswa, dan laporan, plus ringkasan rata-rata, tertinggi, terendah, dan jumlah tuntas.
 
-### Fase 3: Input jawaban
+### Fase 3: Input jawaban ✅
 
 - Ketik manual: tabel cepat untuk kunci dan jawaban, bisa dengan keyboard saja.
 - Impor Excel (sudah ada), plus validasi yang lebih ramah (baris bermasalah ditandai, bukan ditolak semua).

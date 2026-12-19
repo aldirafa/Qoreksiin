@@ -1,6 +1,10 @@
 import ExcelJS from "exceljs";
 import { describe, expect, it } from "vitest";
+import type { AnswerSheet } from "@/types/exam";
 import { buildTemplate, ImportError, parseWorkbook } from "./workbook";
+
+/** Sheets without their generated ids. */
+const withoutIds = (sheets: AnswerSheet[]) => sheets.map(({ id: _id, ...rest }) => rest);
 
 const labels = {
   name: "Nama",
@@ -41,10 +45,11 @@ describe("parseWorkbook", () => {
       "x.xlsx",
     );
     expect(exam.answerKey).toEqual(["A", "B", "C"]);
-    expect(exam.sheets).toEqual([
-      { id: "row-3", name: "Ani", className: "", answers: ["A", "B", ""] },
-      { id: "row-5", name: "Budi", className: "", answers: ["C", "", "C"] },
+    expect(withoutIds(exam.sheets)).toEqual([
+      { name: "Ani", className: "", answers: ["A", "B", ""] },
+      { name: "Budi", className: "", answers: ["C", "", "C"] },
     ]);
+    expect(new Set(exam.sheets.map((s) => s.id)).size).toBe(2);
   });
 
   it("reads the class column", async () => {
@@ -57,43 +62,40 @@ describe("parseWorkbook", () => {
       "x.xlsx",
     );
     expect(exam.answerKey).toEqual(["D", "E"]);
-    expect(exam.sheets[0]).toEqual({
-      id: "row-3",
+    expect(withoutIds(exam.sheets)[0]).toEqual({
       name: "Ani",
       className: "VII-A",
       answers: ["D", "A"],
     });
   });
 
-  it("rejects a key that is missing or not A–E", async () => {
-    const missing = await importError(
+  it("keeps a missing or invalid key and rows without a name, for fixing in the app", async () => {
+    const exam = await parseWorkbook(
       await xlsx([
         ["Nama", 1, 2],
-        [null, "A", null],
-        ["Ani", "A", "B"],
+        [null, "F", null],
+        ["Ani", "A", "X"],
+        [null, "B", "C"],
+        [null, null, null],
       ]),
+      "x.xlsx",
     );
-    expect(missing).toMatchObject({ code: "keyMissing", params: { question: 2 } });
-
-    const invalid = await importError(
-      await xlsx([
-        ["Nama", 1],
-        [null, "F"],
-        ["Ani", "A"],
-      ]),
-    );
-    expect(invalid).toMatchObject({ code: "keyInvalid", params: { question: 1, value: "F" } });
+    expect(exam.answerKey).toEqual(["F", ""]);
+    expect(withoutIds(exam.sheets)).toEqual([
+      { name: "Ani", className: "", answers: ["A", "X"] },
+      { name: "", className: "", answers: ["B", "C"] },
+    ]);
   });
 
-  it("rejects a workbook without students", async () => {
+  it("rejects a workbook without question columns", async () => {
     const e = await importError(
       await xlsx([
-        ["Nama", 1],
+        ["Nama", null],
         [null, "A"],
-        [null, "B"],
+        ["Ani", "B"],
       ]),
     );
-    expect(e.code).toBe("noStudents");
+    expect(e.code).toBe("noQuestions");
   });
 
   it("rejects other file types", async () => {
@@ -114,8 +116,8 @@ describe("parseWorkbook", () => {
 
     const exam = await parseWorkbook(new Blob([await wb.xlsx.writeBuffer()]), "t.xlsx");
     expect(exam.answerKey).toEqual(["A", "B", "C"]);
-    expect(exam.sheets).toEqual([
-      { id: "row-3", name: "Contoh Siswa", className: "VII-A", answers: ["A", "", ""] },
+    expect(withoutIds(exam.sheets)).toEqual([
+      { name: "Contoh Siswa", className: "VII-A", answers: ["A", "", ""] },
     ]);
   });
 });

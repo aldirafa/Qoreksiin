@@ -1,4 +1,10 @@
-import type { Exam, ScoringRules } from "@/types/exam";
+import type { ScoringRules } from "@/types/exam";
+
+/** What the rules need to know about an exam: its key and, for the option count, its answers. */
+export interface RulesExam {
+  answerKey: readonly string[];
+  sheets: readonly { answers: readonly string[] }[];
+}
 
 /** The part of the rules that decides how many points an answer earns. */
 export type PointSystem = Pick<
@@ -40,13 +46,13 @@ export function samePoints(a: PointSystem, b: PointSystem): boolean {
 }
 
 /** 5 when the key or any answer uses E, else 4. */
-export function detectOptionCount(exam: Exam): 4 | 5 {
+export function detectOptionCount(exam: RulesExam): 4 | 5 {
   const usesE = exam.answerKey.includes("E") || exam.sheets.some((s) => s.answers.includes("E"));
   return usesE ? 5 : 4;
 }
 
 /** Standard rules: 1 point per correct answer, marks 0–100, no passing mark. */
-export function defaultRules(exam: Exam): ScoringRules {
+export function defaultRules(exam: RulesExam): ScoringRules {
   return {
     optionCount: detectOptionCount(exam),
     correctPoints: 1,
@@ -70,7 +76,7 @@ export type RulesIssue =
   | { code: "passingMark" }
   | { code: "keyBeyondOptions"; question: number };
 
-export function validateRules(rules: ScoringRules, exam: Exam): RulesIssue[] {
+export function validateRules(rules: ScoringRules, exam: RulesExam): RulesIssue[] {
   const issues: RulesIssue[] = [];
   const finite = Number.isFinite;
 
@@ -157,7 +163,7 @@ export function saveLastRules(rules: ScoringRules): void {
 }
 
 /** Default rules for `exam`, with the teacher's last settings applied when they are valid. */
-export function initialRules(exam: Exam): ScoringRules {
+export function initialRules(exam: RulesExam): ScoringRules {
   const base = defaultRules(exam);
   const last = loadLastRules();
   if (!last) return base;

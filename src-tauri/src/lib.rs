@@ -1,4 +1,8 @@
 use serde::Serialize;
+use tauri_plugin_sql::{Migration, MigrationKind};
+
+/// SQLite database for saved exams, in the app's config folder.
+const DATABASE_URL: &str = "sqlite:qoreksiin.db";
 
 #[derive(Debug, Serialize)]
 pub struct AppInfo {
@@ -17,13 +21,53 @@ fn app_info(app: tauri::AppHandle) -> AppInfo {
     }
 }
 
+/// Database schema changes, applied in order when the frontend opens the database.
+fn migrations() -> Vec<Migration> {
+    vec![Migration {
+        version: 1,
+        description: "create exams",
+        // Columns other than `data` are copies of fields in it, kept for listing and sorting.
+        sql: "CREATE TABLE exams (
+            id TEXT PRIMARY KEY NOT NULL,
+            title TEXT NOT NULL,
+            subject TEXT NOT NULL DEFAULT '',
+            exam_date TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            question_count INTEGER NOT NULL DEFAULT 0,
+            student_count INTEGER NOT NULL DEFAULT 0,
+            class_names TEXT NOT NULL DEFAULT '[]',
+            data TEXT NOT NULL
+        );
+        CREATE INDEX exams_updated_at ON exams (updated_at);",
+        kind: MigrationKind::Up,
+    }]
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(
+            tauri_plugin_sql::Builder::default()
+                .add_migrations(DATABASE_URL, migrations())
+                .build(),
+        )
         .invoke_handler(tauri::generate_handler![app_info])
         .run(tauri::generate_context!())
         .expect("error while running Qoreksiin");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn migrations_are_numbered_in_order() {
+        let versions: Vec<i64> = migrations().iter().map(|m| m.version).collect();
+        let expected: Vec<i64> = (1..=versions.len() as i64).collect();
+        assert_eq!(versions, expected);
+    }
 }
