@@ -95,9 +95,20 @@ export async function reportToXlsx(report: TableReport): Promise<Uint8Array> {
   first.getColumn(1).width = 28;
   first.getColumn(2).width = 24;
 
+  const used = new Set([first.name.toLowerCase()]);
+  const uniqueName = (name: string) => {
+    let candidate = sheetName(name);
+    for (let n = 2; used.has(candidate.toLowerCase()); n++) {
+      const suffix = ` (${n})`;
+      candidate = sheetName(name).slice(0, 31 - suffix.length) + suffix;
+    }
+    used.add(candidate.toLowerCase());
+    return candidate;
+  };
+
   for (const section of report.sections) {
     if (section.kind === "table" && section.sheet) {
-      const ws = workbook.addWorksheet(sheetName(section.sheet), {
+      const ws = workbook.addWorksheet(uniqueName(section.sheet), {
         views: [{ state: "frozen", ySplit: 2 }],
       });
       writeTable(ws, section, 1);

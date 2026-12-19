@@ -1,6 +1,6 @@
 # Qoreksiin: Rencana Pengembangan
 
-> Status: **Fase 4 selesai** (analisis butir soal). Berikutnya: Fase 5.
+> Status: **Fase 5 selesai** (ekspor hasil). Berikutnya: Fase 6.
 >
 > Keputusan yang sudah diambil:
 >
@@ -68,10 +68,12 @@ Pendekatan teori tes klasik, seperti ANATES:
 - ABS memakai skor benar/salah; sistem poin dan bobot aturan penilaian tidak dipakai.
 - Laporan ABS bisa disimpan ke **Excel, Word, atau PDF**.
 
-### Fase 5: Ekspor hasil koreksi
+### Fase 5: Ekspor hasil koreksi ✅
 
-- **Excel:** pilihan satu kelas satu sheet, atau semua kelas dalam satu sheet dengan Kelas sebagai kolom.
-- **Word** dan **PDF**: rekap dan laporan per siswa.
+- **Excel:** pilihan satu kelas satu sheet, atau semua kelas dalam satu sheet dengan Kelas sebagai kolom. Ada sheet jawaban per soal (warna benar/salah/kosong).
+- **Word** dan **PDF**: rekap (tabel per kelas) dan laporan per siswa dalam satu file, satu halaman per siswa. ZIP Word per siswa tetap ada.
+- Peringkat opsional: tanpa, per kelas, atau seangkatan (nilai sama, peringkat sama).
+- Ekspor ikut filter kelas.
 
 ### Fase 6: LJK + OMR offline
 

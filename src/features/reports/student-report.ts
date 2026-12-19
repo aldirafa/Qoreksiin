@@ -57,7 +57,11 @@ function cell(text: string, opts: { bold?: boolean; color?: string; fill?: strin
   });
 }
 
-export function buildStudentDocument(result: StudentResult, labels: StudentReportLabels): Document {
+/** Summary rows of a student report: label and value. */
+export function studentSummary(
+  result: StudentResult,
+  labels: StudentReportLabels,
+): [string, string][] {
   const f = labels.format;
   const summary: [string, string][] = [
     [labels.correct, f(result.correct)],
@@ -72,103 +76,128 @@ export function buildStudentDocument(result: StudentResult, labels: StudentRepor
       result.passed ? labels.passing.passed : labels.passing.notPassed,
     ]);
   }
+  return summary;
+}
 
+function studentChildren(
+  result: StudentResult,
+  labels: StudentReportLabels,
+): (Paragraph | Table)[] {
+  const f = labels.format;
+  const summary = studentSummary(result, labels);
+  return [
+    new Paragraph({ text: result.name, heading: HeadingLevel.HEADING_1 }),
+    new Paragraph({
+      spacing: { after: 300 },
+      children: [
+        new TextRun({ text: labels.subtitle, color: "6B7280", italics: true }),
+        ...(result.className
+          ? [
+              new TextRun({
+                text: ` · ${labels.className} ${result.className}`,
+                color: "6B7280",
+              }),
+            ]
+          : []),
+      ],
+    }),
+    new Paragraph({ text: labels.summary, heading: HeadingLevel.HEADING_2 }),
+    new Paragraph({
+      spacing: { after: 120 },
+      children: [new TextRun({ text: labels.rulesNote, color: "6B7280", size: 18 })],
+    }),
+    new Table({
+      width: { size: 50, type: WidthType.PERCENTAGE },
+      borders: {
+        top: NO_BORDER,
+        bottom: NO_BORDER,
+        left: NO_BORDER,
+        right: NO_BORDER,
+        insideHorizontal: NO_BORDER,
+        insideVertical: NO_BORDER,
+      },
+      rows: summary.map(
+        ([label, value]) =>
+          new TableRow({
+            children: [
+              new TableCell({ children: [new Paragraph(label)] }),
+              new TableCell({
+                children: [
+                  new Paragraph({
+                    children: [new TextRun({ text: value, bold: true })],
+                  }),
+                ],
+              }),
+            ],
+          }),
+      ),
+    }),
+    new Paragraph({
+      text: labels.breakdown,
+      heading: HeadingLevel.HEADING_2,
+      spacing: { before: 400, after: 160 },
+    }),
+    new Table({
+      width: { size: 100, type: WidthType.PERCENTAGE },
+      rows: [
+        new TableRow({
+          tableHeader: true,
+          children: [labels.question, labels.answer, labels.key, labels.result, labels.points].map(
+            (h) => cell(h, { bold: true, fill: "FFEDD5" }),
+          ),
+        }),
+        ...result.answers.map(
+          (a) =>
+            new TableRow({
+              children: [
+                cell(String(a.questionNumber)),
+                cell(a.answer || "—"),
+                cell(a.key),
+                cell(labels.status[a.status], {
+                  bold: true,
+                  color: STATUS_COLOR[a.status],
+                  fill: STATUS_FILL[a.status],
+                }),
+                cell(f(a.points)),
+              ],
+            }),
+        ),
+      ],
+    }),
+    new Paragraph({
+      spacing: { before: 400 },
+      children: [new TextRun({ text: labels.footer, color: "9CA3AF", size: 16 })],
+    }),
+  ];
+}
+
+export function buildStudentDocument(result: StudentResult, labels: StudentReportLabels): Document {
   return new Document({
     creator: "Qoreksiin",
     title: result.name,
-    sections: [
-      {
-        children: [
-          new Paragraph({ text: result.name, heading: HeadingLevel.HEADING_1 }),
-          new Paragraph({
-            spacing: { after: 300 },
-            children: [
-              new TextRun({ text: labels.subtitle, color: "6B7280", italics: true }),
-              ...(result.className
-                ? [
-                    new TextRun({
-                      text: ` · ${labels.className} ${result.className}`,
-                      color: "6B7280",
-                    }),
-                  ]
-                : []),
-            ],
-          }),
-          new Paragraph({ text: labels.summary, heading: HeadingLevel.HEADING_2 }),
-          new Paragraph({
-            spacing: { after: 120 },
-            children: [new TextRun({ text: labels.rulesNote, color: "6B7280", size: 18 })],
-          }),
-          new Table({
-            width: { size: 50, type: WidthType.PERCENTAGE },
-            borders: {
-              top: NO_BORDER,
-              bottom: NO_BORDER,
-              left: NO_BORDER,
-              right: NO_BORDER,
-              insideHorizontal: NO_BORDER,
-              insideVertical: NO_BORDER,
-            },
-            rows: summary.map(
-              ([label, value]) =>
-                new TableRow({
-                  children: [
-                    new TableCell({ children: [new Paragraph(label)] }),
-                    new TableCell({
-                      children: [
-                        new Paragraph({
-                          children: [new TextRun({ text: value, bold: true })],
-                        }),
-                      ],
-                    }),
-                  ],
-                }),
-            ),
-          }),
-          new Paragraph({
-            text: labels.breakdown,
-            heading: HeadingLevel.HEADING_2,
-            spacing: { before: 400, after: 160 },
-          }),
-          new Table({
-            width: { size: 100, type: WidthType.PERCENTAGE },
-            rows: [
-              new TableRow({
-                tableHeader: true,
-                children: [
-                  labels.question,
-                  labels.answer,
-                  labels.key,
-                  labels.result,
-                  labels.points,
-                ].map((h) => cell(h, { bold: true, fill: "FFEDD5" })),
-              }),
-              ...result.answers.map(
-                (a) =>
-                  new TableRow({
-                    children: [
-                      cell(String(a.questionNumber)),
-                      cell(a.answer || "—"),
-                      cell(a.key),
-                      cell(labels.status[a.status], {
-                        bold: true,
-                        color: STATUS_COLOR[a.status],
-                        fill: STATUS_FILL[a.status],
-                      }),
-                      cell(f(a.points)),
-                    ],
-                  }),
-              ),
-            ],
-          }),
-          new Paragraph({
-            spacing: { before: 400 },
-            children: [new TextRun({ text: labels.footer, color: "9CA3AF", size: 16 })],
-          }),
-        ],
-      },
-    ],
+    sections: [{ children: studentChildren(result, labels) }],
   });
+}
+
+/** Every student's report in one document, each on a new page. */
+export function buildStudentsDocument(
+  results: readonly StudentResult[],
+  labels: StudentReportLabels,
+  title: string,
+): Document {
+  return new Document({
+    creator: "Qoreksiin",
+    title,
+    sections: results.map((r) => ({ children: studentChildren(r, labels) })),
+  });
+}
+
+export async function studentsReportDocx(
+  results: readonly StudentResult[],
+  labels: StudentReportLabels,
+  title: string,
+): Promise<Blob> {
+  return Packer.toBlob(buildStudentsDocument(results, labels, title));
 }
 
 export async function studentReportDocx(

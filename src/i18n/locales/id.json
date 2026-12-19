@@ -31,8 +31,7 @@
     "answerKey": "Kunci jawaban",
     "classFilter": "Tampilkan kelas",
     "allClasses": "Semua kelas",
-    "downloadAll": "Unduh semua laporan Word (.zip)",
-    "zipping": "Menyiapkan laporan…",
+    "downloadAll": "Word per siswa (.zip)",
     "zipName": "Laporan siswa"
   },
   "import": {
@@ -373,6 +372,56 @@
       "distractors": "Pengecoh berfungsi bila dipilih minimal 5% siswa dan tidak lebih banyak dipilih kelompok atas daripada kelompok bawah.",
       "recommendation": "Diterima: D ≥ 0,30, p 0,30–0,70 (0,20–0,80 bila D ≥ 0,40), dan semua pengecoh berfungsi. Dibuang: D < 0,20. Selain itu direvisi.",
       "reliability": "Reliabilitas KR-20/KR-21: tinggi ≥ 0,70; cukup 0,50–0,69; rendah < 0,50."
+    }
+  },
+  "export": {
+    "title": "Unduh hasil",
+    "description": "Semua siswa yang tampil. Pilih satu kelas di atas untuk mengunduh kelas itu saja.",
+    "descriptionClass": "Hanya kelas {{name}}, sesuai filter di atas.",
+    "recapTitle": "Rekap nilai",
+    "recapHint": "Tabel nilai semua siswa, urut per kelas lalu nama. Versi Excel juga memuat sheet jawaban per soal.",
+    "recapFile": "Rekap nilai",
+    "recapSheet": "Rekap",
+    "recapXlsx": "Rekap Excel",
+    "recapDocx": "Rekap Word",
+    "recapPdf": "Rekap PDF",
+    "reportTitle": "Rekap Nilai",
+    "classTitle": "Kelas {{name}}",
+    "noClass": "Tanpa kelas",
+    "answersTitle": "Jawaban kelas {{name}}",
+    "answersSheet": "Jawaban {{name}}",
+    "answersAllTitle": "Jawaban per soal",
+    "answersAllSheet": "Jawaban",
+    "rankLabel": "Peringkat",
+    "rank": {
+      "none": "Tanpa",
+      "class": "Per kelas",
+      "all": "Seangkatan"
+    },
+    "layoutLabel": "Sheet Excel",
+    "layout": {
+      "perClass": "Satu sheet per kelas",
+      "single": "Semua kelas satu sheet"
+    },
+    "studentsTitle": "Laporan per siswa",
+    "studentsHint": "Satu file berisi semua siswa, satu halaman per siswa, siap dicetak. Atau satu file Word per siswa dalam ZIP.",
+    "studentsFile": "Laporan siswa",
+    "studentsDocx": "Semua siswa (Word)",
+    "studentsPdf": "Semua siswa (PDF)",
+    "columns": {
+      "number": "No.",
+      "name": "Nama",
+      "class": "Kelas",
+      "status": "Status",
+      "rank": {
+        "class": "Peringkat kelas",
+        "all": "Peringkat seangkatan"
+      }
+    },
+    "facts": {
+      "rules": "Aturan penilaian",
+      "passed": "Tuntas",
+      "passedValue": "{{passed}} dari {{count}} siswa"
     }
   }
 }

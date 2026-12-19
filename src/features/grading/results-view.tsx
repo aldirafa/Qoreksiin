@@ -1,7 +1,5 @@
-import { FileArchive } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -11,11 +9,10 @@ import {
 } from "@/components/ui/select";
 import { ItemAnalysisSection } from "@/features/analysis/item-analysis-section";
 import { classNamesOf } from "@/features/exams/document";
+import { ExportPanel } from "@/features/export/export-panel";
 import { useDateFormat } from "@/lib/format";
-import { FILE_TYPES, saveFile } from "@/lib/save-file";
 import type { Exam, ScoringRules } from "@/types/exam";
 import { HardestQuestions } from "./hardest-questions";
-import { useStudentReportLabels } from "./report-labels";
 import { ResultStatsCard } from "./result-stats-card";
 import { ResultsTable } from "./results-table";
 import { type RulesIssue, validateRules } from "./rules";
@@ -44,10 +41,9 @@ export function ResultsView({
 }) {
   const { t } = useTranslation();
   const [classFilter, setClassFilter] = useState(ALL_CLASSES);
-  const [zipping, setZipping] = useState(false);
-  const labels = useStudentReportLabels(rules);
   const formatDate = useDateFormat();
   const title = info.title.trim() || t("exams.untitled");
+  const date = info.date && formatDate(info.date);
 
   const classes = useMemo(() => classNamesOf(exam.sheets), [exam]);
   const filter = classes.includes(classFilter) ? classFilter : ALL_CLASSES;
@@ -61,18 +57,6 @@ export function ResultsView({
   );
   const results = useMemo(() => sortResults(checkExam(shown, rules)), [shown, rules]);
   const issues: RulesIssue[] = useMemo(() => validateRules(draft, exam), [draft, exam]);
-
-  const downloadAll = async () => {
-    setZipping(true);
-    try {
-      const base = info.title.trim() || t("grading.zipName");
-      const name = filter === ALL_CLASSES ? base : `${base} ${filter}`;
-      const { studentReportsZip } = await import("@/features/reports/student-report");
-      await saveFile(await studentReportsZip(results, labels), `${name}.zip`, FILE_TYPES.zip);
-    } finally {
-      setZipping(false);
-    }
-  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -95,10 +79,6 @@ export function ResultsView({
             </Select>
           </div>
         )}
-        <Button size="lg" className="h-11" onClick={downloadAll} disabled={zipping}>
-          <FileArchive />
-          {zipping ? t("grading.zipping") : t("grading.downloadAll")}
-        </Button>
       </div>
 
       <RulesPanel
@@ -109,6 +89,16 @@ export function ResultsView({
       />
       <ResultStatsCard results={results} rules={rules} />
       <ResultsTable results={results} rules={rules} />
+      <ExportPanel
+        results={results}
+        rules={rules}
+        meta={{
+          title,
+          subject: info.subject,
+          date,
+          className: filter === ALL_CLASSES ? null : filter,
+        }}
+      />
       <HardestQuestions key={filter} exam={shown} />
       <ItemAnalysisSection
         key={`analysis-${filter}`}
@@ -117,7 +107,7 @@ export function ResultsView({
         meta={{
           title,
           subject: info.subject,
-          date: info.date && formatDate(info.date),
+          date,
           className: filter === ALL_CLASSES ? null : filter,
         }}
       />

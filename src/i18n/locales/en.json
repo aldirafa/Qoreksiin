@@ -31,8 +31,7 @@
     "answerKey": "Answer key",
     "classFilter": "Show class",
     "allClasses": "All classes",
-    "downloadAll": "Download all Word reports (.zip)",
-    "zipping": "Preparing reports…",
+    "downloadAll": "Word per student (.zip)",
     "zipName": "Student reports"
   },
   "import": {
@@ -373,6 +372,56 @@
       "distractors": "A distractor works when at least 5% of students choose it and the upper group does not choose it more than the lower group.",
       "recommendation": "Accept: D ≥ 0.30, p 0.30–0.70 (0.20–0.80 when D ≥ 0.40), and every distractor works. Discard: D < 0.20. Otherwise revise.",
       "reliability": "KR-20/KR-21 reliability: high ≥ 0.70; fair 0.50–0.69; low < 0.50."
+    }
+  },
+  "export": {
+    "title": "Download results",
+    "description": "All students shown. Pick one class above to download only that class.",
+    "descriptionClass": "Class {{name}} only, as filtered above.",
+    "recapTitle": "Marks summary",
+    "recapHint": "Every student's marks, by class then name. The Excel version also has a sheet of answers by question.",
+    "recapFile": "Marks summary",
+    "recapSheet": "Summary",
+    "recapXlsx": "Summary as Excel",
+    "recapDocx": "Summary as Word",
+    "recapPdf": "Summary as PDF",
+    "reportTitle": "Marks Summary",
+    "classTitle": "Class {{name}}",
+    "noClass": "No class",
+    "answersTitle": "Answers of class {{name}}",
+    "answersSheet": "Answers {{name}}",
+    "answersAllTitle": "Answers by question",
+    "answersAllSheet": "Answers",
+    "rankLabel": "Ranking",
+    "rank": {
+      "none": "None",
+      "class": "By class",
+      "all": "Whole year"
+    },
+    "layoutLabel": "Excel sheets",
+    "layout": {
+      "perClass": "One sheet per class",
+      "single": "All classes on one sheet"
+    },
+    "studentsTitle": "Student reports",
+    "studentsHint": "One file with every student, one page each, ready to print. Or one Word file per student in a ZIP.",
+    "studentsFile": "Student reports",
+    "studentsDocx": "All students (Word)",
+    "studentsPdf": "All students (PDF)",
+    "columns": {
+      "number": "No.",
+      "name": "Name",
+      "class": "Class",
+      "status": "Status",
+      "rank": {
+        "class": "Class rank",
+        "all": "Year rank"
+      }
+    },
+    "facts": {
+      "rules": "Scoring rules",
+      "passed": "Passed",
+      "passedValue": "{{passed}} of {{count}} students"
     }
   }
 }

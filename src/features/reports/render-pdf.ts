@@ -102,12 +102,17 @@ export function reportToPdfDefinition(report: TableReport): TDocumentDefinitions
   };
 }
 
-/** Builds the report as a PDF. pdfmake and its fonts are loaded only when needed. */
-export async function reportToPdf(report: TableReport): Promise<Blob> {
+/** Renders a pdfmake document. pdfmake and its fonts are loaded only when needed. */
+export async function createPdf(definition: TDocumentDefinitions): Promise<Blob> {
   const [{ default: pdfMake }, { default: vfs }] = await Promise.all([
     import("pdfmake/build/pdfmake"),
     import("pdfmake/build/vfs_fonts"),
   ]);
   pdfMake.addVirtualFileSystem(vfs);
-  return pdfMake.createPdf(reportToPdfDefinition(report)).getBlob();
+  return pdfMake.createPdf(definition).getBlob();
+}
+
+/** Builds the report as a PDF. */
+export async function reportToPdf(report: TableReport): Promise<Blob> {
+  return createPdf(reportToPdfDefinition(report));
 }
