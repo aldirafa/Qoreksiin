@@ -6,6 +6,8 @@ import { NumberField } from "@/components/number-field";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { RosterChecklist, useSavedRosters } from "@/features/classes/classes-page";
+import { sheetsFromRosters } from "@/features/classes/roster";
 import {
   createDocument,
   documentIssues,
@@ -21,6 +23,7 @@ import { UploadDropzone } from "@/features/import/upload-dropzone";
 import type { ImportedExam } from "@/features/import/workbook";
 import { FILE_TYPES, saveFile } from "@/lib/save-file";
 import type { ExamDocument, ExamSummary } from "@/types/exam";
+import type { ClassRoster } from "@/types/roster";
 
 function StartCard({
   onImported,
@@ -29,12 +32,14 @@ function StartCard({
   fileError,
 }: {
   onImported: (exam: ImportedExam, fileName: string) => void;
-  onManual: (questionCount: number) => void;
+  onManual: (questionCount: number, rosters: ClassRoster[]) => void;
   onOpenFile: (file: File) => void;
   fileError: string | null;
 }) {
   const { t } = useTranslation();
   const [count, setCount] = useState(20);
+  const rosters = useSavedRosters();
+  const [chosen, setChosen] = useState<string[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
   const countId = useId();
 
@@ -57,6 +62,12 @@ function StartCard({
               <p className="font-medium">{t("exams.manualTitle")}</p>
               <p className="text-muted-foreground text-sm">{t("exams.manualHint")}</p>
             </div>
+            {rosters.length > 0 && (
+              <fieldset className="flex flex-col gap-1">
+                <legend className="mb-1 font-medium text-sm">{t("classes.fillFrom")}</legend>
+                <RosterChecklist rosters={rosters} chosen={chosen} onChange={setChosen} />
+              </fieldset>
+            )}
             <div className="mt-auto flex flex-wrap items-end gap-3">
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={countId} className="font-medium text-sm">
@@ -72,7 +83,16 @@ function StartCard({
                   onValueChange={(n) => setCount(Math.trunc(n))}
                 />
               </div>
-              <Button size="lg" className="h-11" onClick={() => onManual(count)}>
+              <Button
+                size="lg"
+                className="h-11"
+                onClick={() =>
+                  onManual(
+                    count,
+                    rosters.filter((r) => chosen.includes(r.id)),
+                  )
+                }
+              >
                 <Keyboard />
                 {t("exams.manualStart")}
               </Button>
@@ -155,9 +175,11 @@ export function GradingPage() {
   const onImported = (exam: ImportedExam, fileName: string) =>
     void start(createDocument({ title: fileName.replace(/\.xlsx$/i, ""), ...exam }));
 
-  const onManual = (questionCount: number) => {
+  const onManual = (questionCount: number, rosters: ClassRoster[]) => {
     const doc = createDocument({ title: "", questionCount });
-    void start({ ...doc, sheets: [emptySheet(questionCount)] }, "answers");
+    const fromClasses = sheetsFromRosters(rosters, questionCount);
+    const sheets = fromClasses.length > 0 ? fromClasses : [emptySheet(questionCount)];
+    void start({ ...doc, sheets }, "answers");
   };
 
   const onOpenFile = async (file: File) => {

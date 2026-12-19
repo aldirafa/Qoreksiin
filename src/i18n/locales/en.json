@@ -5,6 +5,7 @@
   },
   "nav": {
     "grading": "Check",
+    "classes": "Classes",
     "about": "About"
   },
   "settings": {
@@ -44,7 +45,8 @@
       "unreadable": "The file could not be read. Make sure it is a valid Excel .xlsx file.",
       "noSheet": "This workbook has no sheets.",
       "tooFewRows": "There must be at least 3 rows: column headers, the answer key, and at least one student.",
-      "noQuestions": "The first row has no question-number columns."
+      "noQuestions": "The first row has no question-number columns.",
+      "noStudents": "No student names in this file. Make sure it has a Name column."
     }
   },
   "template": {
@@ -265,6 +267,75 @@
       "duplicateName": "The name \"{{name}}\" (row {{row}}) is already in the same class.",
       "answerInvalid": "Row {{row}}, question {{question}}: \"{{value}}\" is not an option A–E and counts as wrong."
     }
+  },
+  "classes": {
+    "title": "Classes",
+    "subtitle": "Save each class's students once, then reuse them in every test and answer sheet.",
+    "name": "Class name",
+    "namePlaceholder": "e.g. VII-A",
+    "unnamed": "Unnamed class",
+    "studentCount_one": "{{count}} student",
+    "studentCount_other": "{{count}} students",
+    "add": {
+      "title": "Add a class",
+      "description": "Create an empty class, import one from Excel, or take the students of a saved test.",
+      "new": "New class",
+      "excel": "Import from Excel",
+      "exam": "Take from an old test",
+      "create": "Create class",
+      "excelHint": "Columns read: No (attendance number), Name and Class. One file may hold several classes when it has a Class column.",
+      "chooseExcel": "Choose Excel file",
+      "examHint": "Students are grouped by the class column of that test.",
+      "chooseExam": "Choose a test",
+      "takeStudents": "Take students",
+      "noExams": "No saved test has students yet.",
+      "examEmpty": "That test has no student names yet.",
+      "found_one": "Found {{count}} class. Check its name, then save.",
+      "found_other": "Found {{count}} classes. Check their names, then save.",
+      "include": "Save class {{name}}",
+      "merges": "Added to the existing class",
+      "nameNeeded": "Give every chosen class a name.",
+      "saveClasses_one": "Save {{count}} class",
+      "saveClasses_other": "Save {{count}} classes",
+      "saved_one": "{{count}} class saved.",
+      "saved_other": "{{count}} classes saved."
+    },
+    "template": {
+      "download": "Download template",
+      "fileName": "Qoreksiin class list template.xlsx",
+      "sheetName": "Class list",
+      "absen": "No"
+    },
+    "savedTitle": "Saved classes",
+    "savedDescription": "Click a class to change its name and students.",
+    "savedEmpty": "No classes yet. Add your first class above.",
+    "remove": "Delete class",
+    "removeNamed": "Delete class {{name}}",
+    "confirmRemove": "Yes, delete",
+    "back": "Back to classes",
+    "editTitle": "Edit class",
+    "editDescription": "Changes are saved automatically. Attendance numbers are used to match blank answer sheets.",
+    "paste": {
+      "open": "Paste names",
+      "hint": "One student per line, optionally starting with the attendance number, e.g. \"1. Ani Rahmawati\". You can also paste straight from Excel.",
+      "placeholder": "1. Ani Rahmawati\n2. Budi Santoso",
+      "add_one": "Add {{count}} student",
+      "add_other": "Add {{count}} students"
+    },
+    "sort": "Sort & number",
+    "sortHint": "Sort by attendance number and number the students who have none.",
+    "duplicateAbsen": "Attendance numbers used by more than one student: {{numbers}}.",
+    "absenOf": "Attendance number of {{name}}",
+    "studentName": "Student name",
+    "studentNameOf": "Name of student number {{n}}",
+    "removeStudent": "Remove {{name}}",
+    "addStudent": "Add student",
+    "fillFrom": "Fill in students from classes",
+    "addFromClasses": "Add from classes",
+    "addFromClassesHint": "Students already in this test are not added again.",
+    "addChosen": "Add students",
+    "addedStudents_one": "{{count}} student added.",
+    "addedStudents_other": "{{count}} students added."
   },
   "analysis": {
     "title": "Item analysis",

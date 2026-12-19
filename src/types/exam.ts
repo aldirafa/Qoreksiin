@@ -12,6 +12,11 @@ export interface AnswerSheet {
   /** Class the student belongs to (e.g. "VII-A"). Empty when the source has no class column. */
   className: string;
   /**
+   * Attendance number (nomor absen) in the class, 1–99, when known (from a saved class list).
+   * Blank answer sheets are matched to students by it.
+   */
+  absen?: number;
+  /**
    * The chosen option for each question, in order. An empty string means the question was left
    * blank; any other value that is not an option letter is kept as is and counts as wrong.
    * Length equals `Exam.answerKey.length`.

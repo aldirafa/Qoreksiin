@@ -1,17 +1,19 @@
-import { ClipboardCheck, Info } from "lucide-react";
+import { ClipboardCheck, Info, Users } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BrandMark } from "@/components/brand-mark";
 import { LanguageSelect } from "@/components/language-select";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AboutPage } from "@/features/about/about-page";
+import { ClassesPage } from "@/features/classes/classes-page";
 import { GradingPage } from "@/features/grading/grading-page";
 import { cn } from "@/lib/utils";
 
-export type Page = "grading" | "about";
+export type Page = "grading" | "classes" | "about";
 
 const NAV: { page: Page; icon: typeof Info }[] = [
   { page: "grading", icon: ClipboardCheck },
+  { page: "classes", icon: Users },
   { page: "about", icon: Info },
 ];
 
@@ -53,7 +55,13 @@ export default function App() {
 
         <main className="flex-1 overflow-y-auto">
           <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-6">
-            {page === "grading" ? <GradingPage /> : <AboutPage />}
+            {page === "grading" ? (
+              <GradingPage />
+            ) : page === "classes" ? (
+              <ClassesPage />
+            ) : (
+              <AboutPage />
+            )}
           </div>
         </main>
       </div>

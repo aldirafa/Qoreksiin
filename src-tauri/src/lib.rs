@@ -3,7 +3,7 @@ mod ai;
 use serde::Serialize;
 use tauri_plugin_sql::{Migration, MigrationKind};
 
-/// SQLite database for saved exams, in the app's config folder.
+/// SQLite database for saved exams and class lists, in the app's config folder.
 const DATABASE_URL: &str = "sqlite:qoreksiin.db";
 
 #[derive(Debug, Serialize)]
@@ -23,13 +23,15 @@ fn app_info(app: tauri::AppHandle) -> AppInfo {
     }
 }
 
-/// Database schema changes, applied in order when the frontend opens the database.
+/// Database schema changes, applied in order when the frontend opens the database. Never edit a
+/// migration that has shipped (its checksum is stored); add a new one instead.
 fn migrations() -> Vec<Migration> {
-    vec![Migration {
-        version: 1,
-        description: "create exams",
-        // Columns other than `data` are copies of fields in it, kept for listing and sorting.
-        sql: "CREATE TABLE exams (
+    vec![
+        Migration {
+            version: 1,
+            description: "create exams",
+            // Columns other than `data` are copies of fields in it, kept for listing and sorting.
+            sql: "CREATE TABLE exams (
             id TEXT PRIMARY KEY NOT NULL,
             title TEXT NOT NULL,
             subject TEXT NOT NULL DEFAULT '',
@@ -42,8 +44,23 @@ fn migrations() -> Vec<Migration> {
             data TEXT NOT NULL
         );
         CREATE INDEX exams_updated_at ON exams (updated_at);",
-        kind: MigrationKind::Up,
-    }]
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 2,
+            description: "create classes",
+            // Saved class lists; `name` and `student_count` are copies of fields in `data`.
+            sql: "CREATE TABLE classes (
+                id TEXT PRIMARY KEY NOT NULL,
+                name TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                student_count INTEGER NOT NULL DEFAULT 0,
+                data TEXT NOT NULL
+            );",
+            kind: MigrationKind::Up,
+        },
+    ]
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
