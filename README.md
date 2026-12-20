@@ -2,9 +2,11 @@
 
 Aplikasi desktop untuk membantu guru **mengoreksi dan menganalisis ulangan pilihan ganda** (A–D atau A–E), langsung di laptop guru. Data siswa tidak pernah meninggalkan perangkat.
 
-> **Status:** awal pengembangan (Fase 2). Sudah bisa membaca jawaban dari Excel, menilai dengan aturan penilaian yang bisa diatur, menampilkan soal tersulit, dan membuat laporan Word per siswa. Lihat [rencana pengembangan](docs/PLAN.md).
+> **Status:** semua fase rencana awal sudah selesai: impor Excel, ketik manual, LJK dengan pembaca offline, baca foto dengan AI, aturan penilaian, analisis butir soal, analisis per TP, dan ekspor Excel/Word/PDF. Lihat [rencana pengembangan](docs/PLAN.md).
+>
+> **Panduan pemakaian** untuk guru ada di [wiki](https://github.com/aldirafa/Qoreksiin/wiki).
 
-_A desktop app that helps teachers check and analyze multiple-choice tests, fully on their own laptop. Early development; see [docs/PLAN.md](docs/PLAN.md) (Indonesian)._
+_A desktop app that helps teachers check and analyze multiple-choice tests, fully on their own laptop. Developer documentation (English) is in the [wiki](https://github.com/aldirafa/Qoreksiin/wiki/Developer-Guide)._
 
 Saudara Qoreksiin: **Qoreksian**, untuk menilai jawaban esai berdasarkan rubrik.
 
@@ -108,12 +110,18 @@ src/                  React + TypeScript (Vite)
   types/              tipe data (ujian, lembar jawaban, hasil)
 src-tauri/            backend Rust (Tauri 2)
 docs/PLAN.md          rencana & arsitektur
+docs/RELEASING.md     cara merilis versi baru
+docs/wiki/            isi wiki (panduan guru dan developer)
 ```
 
 ### CI
 
 - **CI** (`.github/workflows/ci.yml`): lint, typecheck, test, build frontend; `fmt`, `clippy`, dan `test` untuk Rust.
 - **Build installers** (`.github/workflows/build.yml`): jalankan manual dari tab _Actions_ untuk mendapatkan installer Windows/macOS/Linux sebagai artifact, atau push tag `v*` untuk membuat draft release. Cara merilis dan menyiapkan kunci pembaruan otomatis: [`docs/RELEASING.md`](docs/RELEASING.md).
+
+### Wiki
+
+Panduan guru (Bahasa Indonesia) dan panduan developer (English) ditulis di [`docs/wiki/`](docs/wiki) dan disalin otomatis ke [wiki GitHub](https://github.com/aldirafa/Qoreksiin/wiki) oleh workflow **Wiki** (`.github/workflows/wiki.yml`) setiap ada perubahan di `main`. Ubah halamannya lewat pull request, bukan lewat editor wiki, karena perubahan di sana akan tertimpa. Gambar ada di `docs/wiki/images/`.
 
 ## Lisensi
 

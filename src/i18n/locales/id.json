@@ -119,6 +119,7 @@
     "runtimeBrowser": "Pratinjau browser (tanpa fitur desktop)",
     "privacy": "Semua data siswa diproses dan disimpan hanya di perangkat ini. Pengecualiannya hanya kalau Anda memakai fitur baca foto dengan AI: foto dikirim ke layanan AI yang Anda pilih, setelah Anda setujui.",
     "license": "Perangkat lunak bebas dengan lisensi GNU AGPL-3.0: boleh dipakai, dipelajari, diubah, dan dibagikan.",
+    "guide": "Panduan pemakaian",
     "source": "Kode sumber di GitHub",
     "sister": "Saudara Qoreksiin: Qoreksian, untuk menilai jawaban esai berdasarkan rubrik."
   },

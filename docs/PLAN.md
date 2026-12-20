@@ -1,6 +1,6 @@
 # Qoreksiin: Rencana Pengembangan
 
-> Status: **Fase 7 selesai** (AI online untuk foto bebas). Semua fase rencana awal sudah selesai. Sedang dikerjakan: fitur lanjutan (daftar kelas tersimpan ✅, analisis per TP ✅, pembaruan otomatis ✅, panduan di wiki).
+> Status: **Fase 7 selesai** (AI online untuk foto bebas). Semua fase rencana awal sudah selesai. Fitur lanjutan juga selesai: daftar kelas tersimpan ✅, analisis per TP ✅, pembaruan otomatis ✅, panduan di wiki ✅.
 >
 > Keputusan yang sudah diambil:
 >
@@ -121,3 +121,9 @@ Pendekatan teori tes klasik, seperti ANATES:
 - Update wajib ditandatangani. Public key dimasukkan saat build dari variable `TAURI_UPDATER_PUBKEY`, private key dari secret `TAURI_SIGNING_PRIVATE_KEY`; tanpa itu, build tetap jalan tanpa fitur update. Langkahnya ada di [`docs/RELEASING.md`](RELEASING.md).
 - Tag `v*` membuat draft release (bukan pre-release lagi); update sampai ke guru setelah draft dipublikasikan.
 - Sekalian menyelaraskan versi crate Tauri dengan paket npm (tauri 2.13, plugin sql 2.7, dialog 2.9, fs 2.8), karena `tauri build` menolak versi yang tidak cocok.
+
+### Panduan di wiki ✅
+
+- [Wiki GitHub](https://github.com/aldirafa/Qoreksiin/wiki): panduan guru dalam Bahasa Indonesia (pasang, mulai koreksi, daftar kelas, LJK, AI, aturan penilaian, hasil dan unduhan, ABS, analisis per TP, simpan dan pindah data, pembaruan, tanya jawab), dengan tangkapan layar; panduan developer dalam English (setup, arsitektur, format file dan LJK, kontribusi dan rilis).
+- Sumbernya di `docs/wiki/`, ikut di-review lewat PR. Workflow `wiki.yml` menyalinnya ke repo wiki setiap ada perubahan di `main`.
+- Halaman Tentang punya tautan **Panduan pemakaian** ke wiki.
