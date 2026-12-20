@@ -3,7 +3,7 @@ mod ai;
 use serde::Serialize;
 use tauri_plugin_sql::{Migration, MigrationKind};
 
-/// SQLite database for saved exams and class lists, in the app's config folder.
+/// SQLite database for saved exams, class lists and TP banks, in the app's config folder.
 const DATABASE_URL: &str = "sqlite:qoreksiin.db";
 
 #[derive(Debug, Serialize)]
@@ -56,6 +56,21 @@ fn migrations() -> Vec<Migration> {
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL,
                 student_count INTEGER NOT NULL DEFAULT 0,
+                data TEXT NOT NULL
+            );",
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 3,
+            description: "create objective banks",
+            // Saved learning objectives (bank TP) per subject; other columns copy fields in `data`.
+            sql: "CREATE TABLE objective_banks (
+                id TEXT PRIMARY KEY NOT NULL,
+                subject TEXT NOT NULL DEFAULT '',
+                label TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                objective_count INTEGER NOT NULL DEFAULT 0,
                 data TEXT NOT NULL
             );",
             kind: MigrationKind::Up,

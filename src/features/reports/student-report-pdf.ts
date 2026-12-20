@@ -67,7 +67,48 @@ function studentContent(
       },
       fontSize: 9,
     },
+    ...objectiveContent(result, labels),
     { text: labels.footer, style: "footer" },
+  ];
+}
+
+function objectiveContent(result: StudentResult, labels: StudentReportLabels): Content[] {
+  const o = labels.objectives;
+  const rows = o ? o.rows(result) : [];
+  if (!o || rows.length === 0) return [];
+  return [
+    { text: o.title, style: "heading" },
+    {
+      table: {
+        headerRows: 1,
+        widths: ["auto", "*", "auto", "auto"],
+        body: [
+          o.headers.map((h) => ({ text: h, bold: true, fillColor: "#FFEDD5" })),
+          ...rows.map(({ cells: [code, description, percent, status], achieved }) => [
+            { text: code, bold: true },
+            description,
+            { text: percent, alignment: "center" as const },
+            {
+              text: status,
+              bold: true,
+              alignment: "center" as const,
+              ...(achieved === null
+                ? {}
+                : achieved
+                  ? { color: "#15803D", fillColor: "#DCFCE7" }
+                  : { color: "#B91C1C", fillColor: "#FEE2E2" }),
+            },
+          ]),
+        ],
+      },
+      layout: {
+        hLineColor: () => "#D4D4D8",
+        vLineColor: () => "#D4D4D8",
+        hLineWidth: () => 0.5,
+        vLineWidth: () => 0.5,
+      },
+      fontSize: 9,
+    },
   ];
 }
 

@@ -182,6 +182,8 @@ export function ExamWorkspace({
           rules={doc.rules}
           draft={rulesDraft}
           onRulesChange={changeRules}
+          objectives={doc.objectives}
+          onObjectivesChange={(objectives) => setDoc((d) => ({ ...d, objectives }))}
         />
       ) : (
         <Alert variant="destructive">

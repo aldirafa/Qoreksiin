@@ -1,5 +1,7 @@
 import { defaultRules } from "@/features/grading/rules";
+import { readObjectives } from "@/features/objectives/objectives";
 import type { AnswerSheet, ExamDocument, LjkCodes, ScoringRules } from "@/types/exam";
+import type { ExamObjectives } from "@/types/objectives";
 import { MAX_QUESTIONS, newId, normalizeAnswer } from "./document";
 
 /** Extension of exam files, without the dot. */
@@ -106,7 +108,12 @@ export function parseExam(text: string, { keepIds = false } = {}): ExamDocument 
     sheets,
     rules: readRules(exam.rules, defaultRules({ answerKey, sheets }), count),
     ...readLjk(exam.ljk, renamed),
+    ...withObjectives(readObjectives(exam.objectives, count)),
   };
+}
+
+function withObjectives(objectives: ExamObjectives | undefined): { objectives?: ExamObjectives } {
+  return objectives ? { objectives } : {};
 }
 
 function readLjk(raw: unknown, renamed: Map<string, string>): { ljk?: LjkCodes } {
