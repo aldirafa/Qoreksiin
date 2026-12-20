@@ -16,6 +16,7 @@ Saudara Qoreksiin: **Qoreksian**, untuk menilai jawaban esai berdasarkan rubrik.
 - **Baca foto bebas dengan AI (opsional, online):** jawaban tulisan tangan, LJK format lain, atau lembar soal yang dilingkari dibaca oleh Google Gemini, OpenRouter, Anthropic (Claude), atau server OpenAI-compatible (termasuk Ollama di komputer sendiri), memakai API key milik guru. Key disimpan di keychain sistem, dan foto baru dikirim setelah guru menyetujui. Hasilnya selalu diperiksa guru dulu.
 - **Daftar kelas tersimpan:** nama siswa per kelas (dengan nomor absen) disimpan sekali, diisi lewat ketik, tempel, impor Excel, atau dari ujian lama. Dipakai untuk mengisi daftar siswa ujian baru, dan nomor absennya untuk mencocokkan LJK kosong.
 - **Analisis per TP (Kurikulum Merdeka):** simpan TP per mapel di Bank TP, hubungkan soal ke TP (rentang nomor atau per soal), lalu lihat ketercapaian per TP per kelas dan per siswa, dengan predikat dan daftar remedial. Bisa diunduh sebagai Excel, Word, PDF, dan masuk ke laporan per siswa.
+- **Pembaruan otomatis:** aplikasi memberi tahu kalau ada versi baru; guru memilih kapan memasangnya.
 - **Ujian tersimpan otomatis** di komputer (SQLite) dan bisa dibuka lagi kapan saja. Ujian juga bisa disimpan sebagai file `.qoreksiin` untuk cadangan, pindah laptop, atau dibagikan ke guru lain.
 - **Aturan penilaian yang bisa diatur:** default benar 1, salah dan kosong 0, lalu diskalakan ke rentang nilai (misalnya 0–100). Tersedia preset +4/−1/0, koreksi tebakan, dan +1/−1/0, atau poin buatan sendiri yang bisa disimpan. Bobot bisa diatur per soal.
 - **KKM opsional:** status tuntas/belum tuntas, plus ringkasan rata-rata, nilai tertinggi, dan terendah.
@@ -95,6 +96,7 @@ src/                  React + TypeScript (Vite)
     exams/            ujian tersimpan, editor jawaban, file .qoreksiin
     classes/          daftar kelas tersimpan: editor, impor Excel, tempel nama
     objectives/       bank TP, pemetaan soal ke TP, analisis ketercapaian per TP
+    updates/          pemeriksaan dan pemasangan pembaruan
     ljk/              cetak LJK, pembaca OMR (Web Worker), periksa hasil bacaan
     ai/               baca foto dengan AI online: penyedia, prompt, pengaturan
     analysis/         analisis butir soal (ABS)
@@ -111,7 +113,7 @@ docs/PLAN.md          rencana & arsitektur
 ### CI
 
 - **CI** (`.github/workflows/ci.yml`): lint, typecheck, test, build frontend; `fmt`, `clippy`, dan `test` untuk Rust.
-- **Build installers** (`.github/workflows/build.yml`): jalankan manual dari tab _Actions_ untuk mendapatkan installer Windows/macOS/Linux sebagai artifact, atau push tag `v*` untuk membuat draft release.
+- **Build installers** (`.github/workflows/build.yml`): jalankan manual dari tab _Actions_ untuk mendapatkan installer Windows/macOS/Linux sebagai artifact, atau push tag `v*` untuk membuat draft release. Cara merilis dan menyiapkan kunci pembaruan otomatis: [`docs/RELEASING.md`](docs/RELEASING.md).
 
 ## Lisensi
 

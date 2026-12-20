@@ -8,6 +8,7 @@ import { AboutPage } from "@/features/about/about-page";
 import { ClassesPage } from "@/features/classes/classes-page";
 import { GradingPage } from "@/features/grading/grading-page";
 import { BanksPage } from "@/features/objectives/banks-page";
+import { UpdateBanner } from "@/features/updates/update-banner";
 import { cn } from "@/lib/utils";
 
 export type Page = "grading" | "classes" | "banks" | "about";
@@ -57,6 +58,7 @@ export default function App() {
 
         <main className="flex-1 overflow-y-auto">
           <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-6">
+            <UpdateBanner />
             {page === "grading" ? (
               <GradingPage />
             ) : page === "classes" ? (

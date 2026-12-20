@@ -21,3 +21,4 @@ coverage/
 
 # Excel lock files
 ~$*
+src-tauri/tauri.updater.conf.json

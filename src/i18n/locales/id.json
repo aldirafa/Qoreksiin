@@ -731,5 +731,28 @@
       "server": "Layanan AI mengembalikan galat.",
       "badReply": "Jawaban AI tidak bisa dibaca. Coba lagi atau pakai model lain."
     }
+  },
+  "updates": {
+    "title": "Pembaruan",
+    "available": "Qoreksiin {{version}} sudah tersedia",
+    "availableHint": "Pasang sekarang atau nanti saja. Ujian dan kelas yang tersimpan tidak hilang. Aplikasi akan dimulai ulang setelah dipasang.",
+    "notes": "Apa yang baru",
+    "install": "Pasang sekarang",
+    "later": "Nanti",
+    "downloading": "Mengunduh Qoreksiin {{version}}…",
+    "downloadingPercent": "Mengunduh Qoreksiin {{version}}… {{percent}}%",
+    "keepOpen": "Jangan tutup aplikasi sampai selesai.",
+    "restarting": "Memasang dan memulai ulang aplikasi…",
+    "installFailed": "Pembaruan gagal dipasang.",
+    "checkFailed": "Tidak bisa memeriksa pembaruan. Periksa koneksi internet.",
+    "retry": "Coba lagi",
+    "checkNow": "Periksa pembaruan",
+    "status": {
+      "idle": "Pembaruan diperiksa setiap kali aplikasi dibuka (butuh internet).",
+      "unsupported": "Versi ini tidak bisa diperbarui otomatis. Unduh versi terbaru dari halaman rilis GitHub.",
+      "checking": "Memeriksa pembaruan…",
+      "upToDate": "Ini versi terbaru.",
+      "installing": "Sedang memasang pembaruan…"
+    }
   }
 }

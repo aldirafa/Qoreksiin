@@ -23,6 +23,19 @@ fn app_info(app: tauri::AppHandle) -> AppInfo {
     }
 }
 
+/// Whether this build can check for updates: release builds get the updater's public key from
+/// the build workflow; local and unsigned builds have none.
+#[tauri::command]
+fn updater_configured(app: tauri::AppHandle) -> bool {
+    app.config()
+        .plugins
+        .0
+        .get("updater")
+        .and_then(|u| u.get("pubkey"))
+        .and_then(|k| k.as_str())
+        .is_some_and(|k| !k.trim().is_empty())
+}
+
 /// Database schema changes, applied in order when the frontend opens the database. Never edit a
 /// migration that has shipped (its checksum is stored); add a new one instead.
 fn migrations() -> Vec<Migration> {
@@ -84,6 +97,8 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations(DATABASE_URL, migrations())
@@ -91,6 +106,7 @@ pub fn run() {
         )
         .invoke_handler(tauri::generate_handler![
             app_info,
+            updater_configured,
             ai::ai_key_status,
             ai::ai_key_save,
             ai::ai_key_delete,
