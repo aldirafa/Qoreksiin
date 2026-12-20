@@ -1,0 +1,1 @@
+Qoreksiin · [GNU AGPL-3.0](https://github.com/aldirafa/Qoreksiin/blob/main/LICENSE) · Halaman wiki ini dibuat dari folder [`docs/wiki`](https://github.com/aldirafa/Qoreksiin/tree/main/docs/wiki) di repo; perbaikan lewat pull request.

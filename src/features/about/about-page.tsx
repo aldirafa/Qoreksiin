@@ -1,4 +1,4 @@
-import { ExternalLink, Scale, ShieldCheck } from "lucide-react";
+import { BookOpen, ExternalLink, Scale, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BrandMark } from "@/components/brand-mark";
@@ -7,6 +7,7 @@ import { UpdateStatus } from "@/features/updates/update-banner";
 import { type AppInfo, getAppInfo, inDesktop } from "@/lib/tauri";
 
 export const REPO_URL = "https://github.com/aldirafa/Qoreksiin";
+export const GUIDE_URL = `${REPO_URL}/wiki`;
 
 export function AboutPage() {
   const { t } = useTranslation();
@@ -63,6 +64,15 @@ export function AboutPage() {
             <Scale className="size-5 shrink-0 text-primary" aria-hidden />
             {t("about.license")}
           </p>
+          <a
+            href={GUIDE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 font-medium text-primary underline-offset-4 hover:underline"
+          >
+            <BookOpen className="size-4" aria-hidden />
+            {t("about.guide")}
+          </a>
           <a
             href={REPO_URL}
             target="_blank"

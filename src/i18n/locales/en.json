@@ -119,6 +119,7 @@
     "runtimeBrowser": "Browser preview (no desktop features)",
     "privacy": "All student data is processed and stored on this device only. The one exception is reading photos with AI: photos go to the AI service you choose, after you agree.",
     "license": "Free software under the GNU AGPL-3.0: you may use, study, change and share it.",
+    "guide": "User guide (Indonesian)",
     "source": "Source code on GitHub",
     "sister": "Qoreksiin's sibling: Qoreksian, for grading essay answers against a rubric."
   },
