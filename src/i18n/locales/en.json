@@ -731,5 +731,28 @@
       "server": "The AI service returned an error.",
       "badReply": "The AI's answer could not be read. Try again or use another model."
     }
+  },
+  "updates": {
+    "title": "Updates",
+    "available": "Qoreksiin {{version}} is available",
+    "availableHint": "Install it now or later. Saved tests and classes are kept. The app restarts after installing.",
+    "notes": "What's new",
+    "install": "Install now",
+    "later": "Later",
+    "downloading": "Downloading Qoreksiin {{version}}…",
+    "downloadingPercent": "Downloading Qoreksiin {{version}}… {{percent}}%",
+    "keepOpen": "Keep the app open until it finishes.",
+    "restarting": "Installing and restarting…",
+    "installFailed": "The update could not be installed.",
+    "checkFailed": "Could not check for updates. Check the internet connection.",
+    "retry": "Try again",
+    "checkNow": "Check for updates",
+    "status": {
+      "idle": "Updates are checked each time the app opens (needs internet).",
+      "unsupported": "This version cannot update itself. Download the latest version from the GitHub releases page.",
+      "checking": "Checking for updates…",
+      "upToDate": "This is the latest version.",
+      "installing": "Installing the update…"
+    }
   }
 }

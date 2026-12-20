@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BrandMark } from "@/components/brand-mark";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { UpdateStatus } from "@/features/updates/update-banner";
 import { type AppInfo, getAppInfo, inDesktop } from "@/lib/tauri";
 
 export const REPO_URL = "https://github.com/aldirafa/Qoreksiin";
@@ -40,6 +41,17 @@ export function AboutPage() {
           </dl>
         </CardContent>
       </Card>
+
+      {inDesktop() && (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("updates.title")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <UpdateStatus />
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardContent className="flex flex-col gap-4 text-sm">

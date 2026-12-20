@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permissions for the main window. Files are written only to paths the teacher picks in a save dialog, which the dialog plugin adds to the fs scope. Saved exams live in a local SQLite database.",
+  "description": "Permissions for the main window. Files are written only to paths the teacher picks in a save dialog, which the dialog plugin adds to the fs scope. Saved exams live in a local SQLite database. The updater downloads signed updates from the app's GitHub releases.",
   "windows": ["main"],
   "permissions": [
     "core:default",
@@ -10,6 +10,8 @@
     "fs:allow-write-file",
     "opener:allow-open-url",
     "sql:default",
-    "sql:allow-execute"
+    "sql:allow-execute",
+    "updater:default",
+    "process:allow-restart"
   ]
 }

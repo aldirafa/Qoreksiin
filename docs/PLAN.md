@@ -1,6 +1,6 @@
 # Qoreksiin: Rencana Pengembangan
 
-> Status: **Fase 7 selesai** (AI online untuk foto bebas). Semua fase rencana awal sudah selesai. Sedang dikerjakan: fitur lanjutan (daftar kelas tersimpan ✅, analisis per TP ✅, pembaruan otomatis, panduan di wiki).
+> Status: **Fase 7 selesai** (AI online untuk foto bebas). Semua fase rencana awal sudah selesai. Sedang dikerjakan: fitur lanjutan (daftar kelas tersimpan ✅, analisis per TP ✅, pembaruan otomatis ✅, panduan di wiki).
 >
 > Keputusan yang sudah diambil:
 >
@@ -113,3 +113,11 @@ Pendekatan teori tes klasik, seperti ANATES:
 - Di tab Hasil, bagian **Analisis per TP**: rekap per TP (rata-rata, predikat, tercapai/belum, nama yang belum), tabel siswa × TP, dan kolom TP yang perlu remedial. Mengikuti filter kelas. Bisa diunduh sebagai Excel, Word, dan PDF.
 - Laporan per siswa (Word/PDF/ZIP) mendapat tabel ketercapaian TP bila ujian punya TP.
 - Penyimpanan bank dan daftar kelas memakai satu modul bersama (`src/lib/record-store.ts`).
+
+### Pembaruan otomatis ✅
+
+- Plugin `tauri-plugin-updater` + `tauri-plugin-process`. Saat aplikasi dibuka, aplikasi memeriksa `latest.json` di rilis GitHub terbaru (butuh internet; gagal diam-diam kalau offline).
+- Bila ada versi baru, muncul banner **"Qoreksiin x.y.z sudah tersedia"** dengan catatan rilis, tombol **Pasang sekarang** dan **Nanti**. Setelah dipasang, aplikasi dimulai ulang. Halaman Tentang punya tombol **Periksa pembaruan**.
+- Update wajib ditandatangani. Public key dimasukkan saat build dari variable `TAURI_UPDATER_PUBKEY`, private key dari secret `TAURI_SIGNING_PRIVATE_KEY`; tanpa itu, build tetap jalan tanpa fitur update. Langkahnya ada di [`docs/RELEASING.md`](RELEASING.md).
+- Tag `v*` membuat draft release (bukan pre-release lagi); update sampai ke guru setelah draft dipublikasikan.
+- Sekalian menyelaraskan versi crate Tauri dengan paket npm (tauri 2.13, plugin sql 2.7, dialog 2.9, fs 2.8), karena `tauri build` menolak versi yang tidak cocok.
