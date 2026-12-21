@@ -120,6 +120,7 @@ Pendekatan teori tes klasik, seperti ANATES:
 - Bila ada versi baru, muncul banner **"Qoreksiin x.y.z sudah tersedia"** dengan catatan rilis, tombol **Pasang sekarang** dan **Nanti**. Setelah dipasang, aplikasi dimulai ulang. Halaman Tentang punya tombol **Periksa pembaruan**.
 - Update wajib ditandatangani. Public key dimasukkan saat build dari variable `TAURI_UPDATER_PUBKEY`, private key dari secret `TAURI_SIGNING_PRIVATE_KEY`; tanpa itu, build tetap jalan tanpa fitur update. Langkahnya ada di [`docs/RELEASING.md`](RELEASING.md).
 - Tag `v*` membuat draft release (bukan pre-release lagi); update sampai ke guru setelah draft dipublikasikan.
+- Catatan rilis ditulis di `docs/releases/vX.Y.Z.md` sebelum tag dibuat. Workflow memakainya untuk deskripsi rilis dan `latest.json` (yang ditampilkan aplikasi sebagai "Apa yang baru"), karena `latest.json` ditulis saat build dan tidak ikut berubah kalau rilis diedit di GitHub.
 - Sekalian menyelaraskan versi crate Tauri dengan paket npm (tauri 2.13, plugin sql 2.7, dialog 2.9, fs 2.8), karena `tauri build` menolak versi yang tidak cocok.
 
 ### Panduan di wiki ✅

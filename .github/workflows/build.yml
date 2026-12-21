@@ -73,6 +73,32 @@ jobs:
             echo "No updater signing key; building without update support."
           fi
 
+      # The release notes become both the release description and the "notes" in latest.json,
+      # which the app shows as "Apa yang baru". latest.json is written here, at build time, so
+      # editing the release on GitHub afterwards does not change what the app shows.
+      - name: Release notes
+        id: notes
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          file="docs/releases/${TAG}.md"
+          delimiter="QOREKSIIN_RELEASE_NOTES_EOF"
+          {
+            echo "body<<${delimiter}"
+            if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ -f "$file" ]; then
+              cat "$file"
+            else
+              if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+                echo "::warning::No $file; using the default release notes." >&2
+              fi
+              echo "Qoreksiin ${TAG}"
+              echo
+              echo "Installer belum ditandatangani. Cara memasangnya: https://github.com/aldirafa/Qoreksiin/wiki/Memasang-Qoreksiin"
+            fi
+            echo "${delimiter}"
+          } >> "$GITHUB_OUTPUT"
+
       - uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -88,11 +114,6 @@ jobs:
           # Only create a (draft) release for tag pushes.
           tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
           releaseName: "Qoreksiin ${{ github.ref_name }}"
-          releaseBody: |
-            Installers are not code-signed yet.
-            - Windows: on the SmartScreen warning, click "More info" then "Run anyway".
-            - macOS: move the app to Applications, then run
-              `xattr -cr "/Applications/Qoreksiin.app"` in Terminal.
-            See README for details.
+          releaseBody: ${{ steps.notes.outputs.body }}
           releaseDraft: true
           prerelease: false
