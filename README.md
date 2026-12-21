@@ -1,34 +1,69 @@
-# Qoreksiin
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Qoreksiin: koreksi dan analisis ulangan pilihan ganda, langsung di laptop guru">
+</p>
 
-Aplikasi desktop untuk membantu guru **mengoreksi dan menganalisis ulangan pilihan ganda** (A–D atau A–E), langsung di laptop guru. Data siswa tidak pernah meninggalkan perangkat.
+<p align="center">
+  <a href="https://github.com/aldirafa/Qoreksiin/releases/latest"><img src="https://img.shields.io/github/v/release/aldirafa/Qoreksiin?label=rilis&color=f97316" alt="Rilis terbaru"></a>
+  <a href="https://github.com/aldirafa/Qoreksiin/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/aldirafa/Qoreksiin/ci.yml?branch=main&label=CI" alt="Status CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/lisensi-AGPL--3.0-9333ea" alt="Lisensi AGPL-3.0"></a>
+  <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-desktop-17141c" alt="Windows, macOS, Linux">
+</p>
 
-> **Status:** semua fase rencana awal sudah selesai: impor Excel, ketik manual, LJK dengan pembaca offline, baca foto dengan AI, aturan penilaian, analisis butir soal, analisis per TP, dan ekspor Excel/Word/PDF. Lihat [rencana pengembangan](docs/PLAN.md).
->
-> **Panduan pemakaian** untuk guru ada di [wiki](https://github.com/aldirafa/Qoreksiin/wiki).
+<p align="center">
+  <a href="https://github.com/aldirafa/Qoreksiin/releases/latest"><img src="./assets/readme/download.svg" width="300" alt="Unduh Qoreksiin untuk Windows, macOS, dan Linux"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/aldirafa/Qoreksiin/wiki"><b>Panduan pemakaian</b></a> ·
+  <a href="https://github.com/aldirafa/Qoreksiin/wiki/Memasang-Qoreksiin">Cara memasang</a> ·
+  <a href="https://github.com/aldirafa/Qoreksiin/wiki/Developer-Guide">Developer guide</a>
+</p>
+
+**Qoreksiin** membantu guru **mengoreksi dan menganalisis ulangan pilihan ganda** (A–D atau A–E), langsung di laptop. Jawaban bisa diimpor dari Excel, diketik, atau difoto dari LJK. Nilai, analisis butir soal, dan ketercapaian TP langsung jadi, siap diunduh sebagai Excel, Word, atau PDF. Data siswa tidak pernah meninggalkan perangkat.
 
 _A desktop app that helps teachers check and analyze multiple-choice tests, fully on their own laptop. Developer documentation (English) is in the [wiki](https://github.com/aldirafa/Qoreksiin/wiki/Developer-Guide)._
 
 Saudara Qoreksiin: **Qoreksian**, untuk menilai jawaban esai berdasarkan rubrik.
 
+<p align="center">
+  <img src="./assets/readme/showcase.png" width="100%" alt="Tangkapan layar Qoreksiin: rekap nilai, analisis butir soal, pembacaan LJK dari foto, dan analisis per TP">
+</p>
+
+## Cara kerja
+
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="Empat langkah: isi jawaban, nilai dihitung otomatis, analisis, lalu unduh hasil">
+</p>
+
 ## Fitur
+
+### Memasukkan jawaban
 
 - **Impor dari Excel:** satu file boleh berisi satu kelas atau beberapa kelas sekaligus. Template kosong bisa diunduh dari aplikasi, sesuai jumlah soal. Baris yang bermasalah (kunci kosong, jawaban bukan A–E, nama kosong) tidak ditolak, tapi ditandai supaya bisa dibetulkan langsung di aplikasi.
 - **Ketik jawaban manual:** kunci dan jawaban tiap siswa diketik sebagai deret huruf (`ABCDA-BC`, `-` untuk kosong), dengan kotak per soal untuk mengecek. Enter lanjut ke siswa berikutnya.
 - **LJK + baca otomatis (offline):** cetak LJK A4 sampai 100 soal, bernama (langsung cocok ke siswanya) atau kosong (pakai no. absen). Baca kembali dari banyak foto sekaligus, PDF hasil scanner, atau kamera laptop, tanpa internet. Soal dengan jawaban ganda atau tanda samar ditandai untuk dicek sebelum disimpan.
 - **Baca foto bebas dengan AI (opsional, online):** jawaban tulisan tangan, LJK format lain, atau lembar soal yang dilingkari dibaca oleh Google Gemini, OpenRouter, Anthropic (Claude), atau server OpenAI-compatible (termasuk Ollama di komputer sendiri), memakai API key milik guru. Key disimpan di keychain sistem, dan foto baru dikirim setelah guru menyetujui. Hasilnya selalu diperiksa guru dulu.
 - **Daftar kelas tersimpan:** nama siswa per kelas (dengan nomor absen) disimpan sekali, diisi lewat ketik, tempel, impor Excel, atau dari ujian lama. Dipakai untuk mengisi daftar siswa ujian baru, dan nomor absennya untuk mencocokkan LJK kosong.
-- **Analisis per TP (Kurikulum Merdeka):** simpan TP per mapel di Bank TP, hubungkan soal ke TP (rentang nomor atau per soal), lalu lihat ketercapaian per TP per kelas dan per siswa, dengan predikat dan daftar remedial. Bisa diunduh sebagai Excel, Word, PDF, dan masuk ke laporan per siswa.
-- **Pembaruan otomatis:** aplikasi memberi tahu kalau ada versi baru; guru memilih kapan memasangnya.
-- **Ujian tersimpan otomatis** di komputer (SQLite) dan bisa dibuka lagi kapan saja. Ujian juga bisa disimpan sebagai file `.qoreksiin` untuk cadangan, pindah laptop, atau dibagikan ke guru lain.
+
+### Menilai dan menganalisis
+
 - **Aturan penilaian yang bisa diatur:** default benar 1, salah dan kosong 0, lalu diskalakan ke rentang nilai (misalnya 0–100). Tersedia preset +4/−1/0, koreksi tebakan, dan +1/−1/0, atau poin buatan sendiri yang bisa disimpan. Bobot bisa diatur per soal.
 - **KKM opsional:** status tuntas/belum tuntas, plus ringkasan rata-rata, nilai tertinggi, dan terendah.
 - **Rekap nilai** semua siswa, dengan filter per kelas.
 - **Soal tersulit:** soal yang paling sedikit dijawab benar, lengkap dengan siapa memilih opsi apa.
 - **Analisis butir soal (ABS):** tingkat kesukaran, daya pembeda (kelompok atas/bawah 27%, atau 50% untuk kelas kecil), point-biserial, efektivitas pengecoh, reliabilitas KR-20 dan KR-21, serta rekomendasi diterima/direvisi/dibuang per soal. Laporan bisa diunduh sebagai Excel, Word, atau PDF.
+- **Analisis per TP (Kurikulum Merdeka):** simpan TP per mapel di Bank TP, hubungkan soal ke TP (rentang nomor atau per soal), lalu lihat ketercapaian per TP per kelas dan per siswa, dengan predikat dan daftar remedial. Bisa diunduh sebagai Excel, Word, PDF, dan masuk ke laporan per siswa.
 - **Analisis per siswa:** jawaban dibandingkan dengan kunci, soal demi soal.
+
+### Hasil dan lainnya
+
 - **Unduh hasil:** rekap nilai ke Excel (satu sheet per kelas, atau semua kelas dalam satu sheet; plus sheet jawaban per soal), Word, atau PDF, dengan peringkat opsional (per kelas atau seangkatan). Laporan per siswa dalam satu file Word/PDF (satu halaman per siswa) atau ZIP Word per siswa.
 - **Salin sebagai gambar** untuk ditempel di chat atau dokumen.
+- **Ujian tersimpan otomatis** di komputer (SQLite) dan bisa dibuka lagi kapan saja. Ujian juga bisa disimpan sebagai file `.qoreksiin` untuk cadangan, pindah laptop, atau dibagikan ke guru lain.
+- **Pembaruan otomatis:** aplikasi memberi tahu kalau ada versi baru; guru memilih kapan memasangnya.
 - Bahasa Indonesia dan English, tema terang dan gelap.
+
+Penjelasan lengkap tiap fitur, dengan gambar, ada di [panduan pemakaian](https://github.com/aldirafa/Qoreksiin/wiki).
 
 ## Format file Excel
 
@@ -40,7 +75,9 @@ Saudara Qoreksiin: **Qoreksian**, untuk menilai jawaban esai berdasarkan rubrik.
 
 Jawaban kosong atau `-` dihitung tidak menjawab. Huruf kecil otomatis dianggap huruf besar.
 
-## Platform
+## Unduh dan pasang
+
+Unduh installer dari [halaman rilis terbaru](https://github.com/aldirafa/Qoreksiin/releases/latest).
 
 | OS                                | Format installer            |
 | --------------------------------- | --------------------------- |
@@ -112,6 +149,7 @@ src-tauri/            backend Rust (Tauri 2)
 docs/PLAN.md          rencana & arsitektur
 docs/RELEASING.md     cara merilis versi baru
 docs/wiki/            isi wiki (panduan guru dan developer)
+assets/readme/        gambar README (SVG bisa diedit; showcase.png dari tangkapan layar)
 ```
 
 ### CI
