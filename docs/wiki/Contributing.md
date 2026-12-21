@@ -36,9 +36,9 @@
 The full steps, including the one-time signing key setup, are in [`docs/RELEASING.md`](https://github.com/aldirafa/Qoreksiin/blob/main/docs/RELEASING.md) (Indonesian). In short:
 
 1. One time: generate an updater signing key with `bun run tauri signer generate`, store the private key and its password as the `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` repository secrets, and the public key as the `TAURI_UPDATER_PUBKEY` repository variable. Back up the private key: without it, installed apps cannot receive further updates.
-2. Bump `version` in `package.json` and commit to `main`.
-3. Push a tag `vX.Y.Z`. The build workflow creates a **draft** release with the installers, their `.sig` signatures, and `latest.json`.
-4. Check the installers, write the release notes (shown in the app as "Apa yang baru"), and publish the release. Do not mark it as a pre-release.
+2. Write the release notes in `docs/releases/vX.Y.Z.md` (named after the tag), in Indonesian plain text with `- ` lists: the app shows them verbatim as "Apa yang baru", so Markdown headings, bold, or links would show as punctuation. Bump `version` in `package.json` and merge both to `main`.
+3. Push a tag `vX.Y.Z`. The build workflow creates a **draft** release with the installers, their `.sig` signatures, and `latest.json`; the notes file becomes both the release description and the `notes` in `latest.json`.
+4. Check the installers and publish the release. Do not mark it as a pre-release. Editing the description on GitHub does not change `latest.json`, which was written at build time; to fix the notes in the app, delete the draft and the tag, fix the file, and tag again.
 
 Installed apps offer the update the next time they are opened.
 

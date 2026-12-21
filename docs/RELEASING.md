@@ -27,8 +27,11 @@ Tanpa ketiganya, workflow tetap membuat installer seperti biasa, tapi aplikasi h
 
 ## Setiap rilis
 
-1. Naikkan `version` di `package.json` (mis. `0.2.0`), commit ke `main`.
-2. Buat dan push tag yang sama:
+1. Tulis catatan rilis di `docs/releases/vX.Y.Z.md` (nama file sama dengan tag, mis. `docs/releases/v0.2.0.md`). Isinya menjadi deskripsi rilis di GitHub **dan** catatan "Apa yang baru" di aplikasi.
+   - Pakai teks polos dan daftar `- `. Aplikasi menampilkan teks apa adanya, jadi judul `##`, huruf tebal, atau tautan Markdown akan terlihat sebagai tanda baca. Tautan ditulis sebagai alamat biasa.
+   - Lihat [`docs/releases/v0.1.0.md`](releases/v0.1.0.md) sebagai contoh.
+2. Naikkan `version` di `package.json` (mis. `0.2.0`). Commit keduanya, lalu merge ke `main`.
+3. Buat dan push tag yang sama dari `main`:
 
    ```bash
    git tag v0.2.0
@@ -38,8 +41,9 @@ Tanpa ketiganya, workflow tetap membuat installer seperti biasa, tapi aplikasi h
    git push origin v0.2.0
    ```
 
-3. Workflow **Build installers** membuat **draft release** berisi installer Windows, macOS, Linux, file tanda tangan `.sig`, dan `latest.json`.
-4. Cek installernya, tulis catatan rilis (ditampilkan di aplikasi sebagai "Apa yang baru"), lalu klik **Publish release**. Jangan tandai sebagai pre-release.
-5. Begitu rilis terbit, aplikasi guru yang dibuka (dan terhubung internet) menawarkan pembaruan.
+4. Workflow **Build installers** membuat **draft release** berisi installer Windows, macOS, Linux, file tanda tangan `.sig`, dan `latest.json`. Kalau file catatan untuk tag itu tidak ada, dipakai catatan bawaan yang singkat (dan workflow memberi peringatan).
+5. Cek installernya, lalu klik **Publish release**. Jangan tandai sebagai pre-release.
+   - Mengedit deskripsi rilis di GitHub hanya mengubah halaman rilis. Catatan di aplikasi diambil dari `latest.json`, yang ditulis saat build. Kalau catatannya perlu diperbaiki sebelum terbit: hapus draft dan tag-nya, perbaiki file catatan, lalu tag ulang.
+6. Begitu rilis terbit, aplikasi guru yang dibuka (dan terhubung internet) menawarkan pembaruan.
 
 Catatan: versi yang dipasang sebelum kunci disiapkan tidak bisa memperbarui diri. Versi bertanda tangan pertama perlu dipasang manual sekali.
